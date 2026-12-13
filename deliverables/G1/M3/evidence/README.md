@@ -1,0 +1,24 @@
+# M3 证据目录（G1）
+
+本目录保存 2026-12-13 的实际执行输出，供 L0 复验。所有数字均来自
+`python -B proto/*.py` 的真实运行，不是手写。
+
+| 文件 | 对应命令 | 内容 |
+|---|---|---|
+| `demo_run.txt` | `python proto/assign_proto.py --demo` | LP 状态、320 变量计数、MSA、C1–C4、耗时、取整、assign |
+| `infeasible.txt` | `python proto/assign_proto.py --infeasible` | P1/P2 失败、INFEASIBLE、诊断、A/B/C 三策略 |
+| `detour_check.txt` | `python proto/detour_check.py --demo` | 三态 + 分段 + self-test |
+| `coverage.txt` | `python proto/coverage.py --demo` | 30 m 边界、网格、c0 三档 |
+| `sensitivity.csv` | `python proto/sensitivity.py` | 7 个 ±20% case 的数字 |
+| `sensitivity.svg` | 同上 | 目标/排队人时图 |
+| `assign_demo.json` | `python proto/assign_proto.py --demo --emit-assign ...` | 23 条记录、10,000 人、audit |
+
+说明：
+
+1. `demo_run.txt` 省略了 320 行变量明细；`--demo` 默认会打印 320 行，L0
+   复跑即可看到。`assign_demo.json` 的 `audit` 保留变量计数、目标、MSA、
+   `assign_hash`；四项自检的逐行数字在 `demo_run.txt` 与报告 §4.1。
+2. 本机 Python 3.13 的包索引缺少 OR-Tools 的 `protobuf` 依赖，`--demo` 走
+   `builtin-simplex` 后备路径；按 `requirements.txt` 安装 OR-Tools 后自动走
+   GLOP。两条路径解同一个 LP，状态与目标一致（见报告 §3.0）。
+3. 所有场景标 `synthetic=true`，不参与正式结论。

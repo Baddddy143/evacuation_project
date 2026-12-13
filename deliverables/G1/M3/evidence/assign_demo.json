@@ -1,0 +1,262 @@
+{
+  "format_version": "1.0",
+  "contract_id": "IC-ASSIGN-01",
+  "contract_version": "1.0",
+  "assign_id": "ASG-SYNTH-20261213T225256-18127258",
+  "scenario_id": "SYNTH",
+  "synthetic": true,
+  "data_status": "synthetic",
+  "created_at": "2026-12-13T22:52:56+08:00",
+  "config_hash": "c6ccaa37a84a18a72fa9b42b95d17807a9327e20eb7b4b025ace8409276a40d2",
+  "graph_hash": "18127258d8f13ab6eed31c4e58b37465ec4fcdfa0dcb4792dd57b30d435f81c8",
+  "clearance_time_s": 1800.0,
+  "detour_limit": 1.2,
+  "c0": 0.3,
+  "total_flow": 10000,
+  "records": [
+    {
+      "zone_id": "Z01",
+      "gate_id": "G_INNER_1",
+      "route_id": "R:Z01:G_INNER_1:home",
+      "mode": "home",
+      "flow": 210,
+      "guide_point": null,
+      "guide_count": 0,
+      "compliance": 0.3
+    },
+    {
+      "zone_id": "Z01",
+      "gate_id": "G_NORTH",
+      "route_id": "R:Z01:G_NORTH:metro",
+      "mode": "metro",
+      "flow": 490,
+      "guide_point": null,
+      "guide_count": 0,
+      "compliance": 0.3
+    },
+    {
+      "zone_id": "Z02",
+      "gate_id": "G_NORTH",
+      "route_id": "R:Z02:G_NORTH:metro",
+      "mode": "metro",
+      "flow": 750,
+      "guide_point": "GP_02",
+      "guide_count": 188,
+      "compliance": 0.475
+    },
+    {
+      "zone_id": "Z03",
+      "gate_id": "G_NORTH",
+      "route_id": "R:Z03:G_NORTH:metro",
+      "mode": "metro",
+      "flow": 750,
+      "guide_point": "GP_03",
+      "guide_count": 375,
+      "compliance": 0.65
+    },
+    {
+      "zone_id": "Z04",
+      "gate_id": "G_NORTH",
+      "route_id": "R:Z04:G_NORTH:metro",
+      "mode": "metro",
+      "flow": 800,
+      "guide_point": "GP_04",
+      "guide_count": 600,
+      "compliance": 0.825
+    },
+    {
+      "zone_id": "Z05",
+      "gate_id": "G_INNER_1",
+      "route_id": "R:Z05:G_INNER_1:home",
+      "mode": "home",
+      "flow": 90,
+      "guide_point": "GP_05",
+      "guide_count": 90,
+      "compliance": 1.0
+    },
+    {
+      "zone_id": "Z05",
+      "gate_id": "G_SOUTH",
+      "route_id": "R:Z05:G_SOUTH:bus",
+      "mode": "bus",
+      "flow": 400,
+      "guide_point": "GP_05",
+      "guide_count": 400,
+      "compliance": 1.0
+    },
+    {
+      "zone_id": "Z05",
+      "gate_id": "G_SOUTH",
+      "route_id": "R:Z05:G_SOUTH:lodging",
+      "mode": "lodging",
+      "flow": 10,
+      "guide_point": "GP_05",
+      "guide_count": 10,
+      "compliance": 1.0
+    },
+    {
+      "zone_id": "Z06",
+      "gate_id": "G_SOUTH",
+      "route_id": "R:Z06:G_SOUTH:bus",
+      "mode": "bus",
+      "flow": 500,
+      "guide_point": null,
+      "guide_count": 0,
+      "compliance": 0.3
+    },
+    {
+      "zone_id": "Z07",
+      "gate_id": "G_SOUTH",
+      "route_id": "R:Z07:G_SOUTH:bus",
+      "mode": "bus",
+      "flow": 500,
+      "guide_point": "GP_07",
+      "guide_count": 125,
+      "compliance": 0.475
+    },
+    {
+      "zone_id": "Z08",
+      "gate_id": "G_INNER_1",
+      "route_id": "R:Z08:G_INNER_1:home",
+      "mode": "home",
+      "flow": 125,
+      "guide_point": "GP_08",
+      "guide_count": 63,
+      "compliance": 0.65
+    },
+    {
+      "zone_id": "Z08",
+      "gate_id": "G_SOUTH",
+      "route_id": "R:Z08:G_SOUTH:bus",
+      "mode": "bus",
+      "flow": 375,
+      "guide_point": "GP_08",
+      "guide_count": 187,
+      "compliance": 0.65
+    },
+    {
+      "zone_id": "Z09",
+      "gate_id": "G_INNER_1",
+      "route_id": "R:Z09:G_INNER_1:home",
+      "mode": "home",
+      "flow": 600,
+      "guide_point": "GP_09",
+      "guide_count": 450,
+      "compliance": 0.825
+    },
+    {
+      "zone_id": "Z10",
+      "gate_id": "G_INNER_1",
+      "route_id": "R:Z10:G_INNER_1:home",
+      "mode": "home",
+      "flow": 600,
+      "guide_point": "GP_10",
+      "guide_count": 600,
+      "compliance": 1.0
+    },
+    {
+      "zone_id": "Z11",
+      "gate_id": "G_INNER_1",
+      "route_id": "R:Z11:G_INNER_1:home",
+      "mode": "home",
+      "flow": 650,
+      "guide_point": null,
+      "guide_count": 0,
+      "compliance": 0.3
+    },
+    {
+      "zone_id": "Z12",
+      "gate_id": "G_INNER_1",
+      "route_id": "R:Z12:G_INNER_1:home",
+      "mode": "home",
+      "flow": 650,
+      "guide_point": "GP_12",
+      "guide_count": 162,
+      "compliance": 0.475
+    },
+    {
+      "zone_id": "Z13",
+      "gate_id": "G_INNER_2",
+      "route_id": "R:Z13:G_INNER_2:taxi",
+      "mode": "taxi",
+      "flow": 575,
+      "guide_point": "GP_13",
+      "guide_count": 288,
+      "compliance": 0.65
+    },
+    {
+      "zone_id": "Z13",
+      "gate_id": "G_SOUTH",
+      "route_id": "R:Z13:G_SOUTH:bus",
+      "mode": "bus",
+      "flow": 25,
+      "guide_point": "GP_13",
+      "guide_count": 12,
+      "compliance": 0.65
+    },
+    {
+      "zone_id": "Z14",
+      "gate_id": "G_INNER_2",
+      "route_id": "R:Z14:G_INNER_2:taxi",
+      "mode": "taxi",
+      "flow": 600,
+      "guide_point": "GP_14",
+      "guide_count": 450,
+      "compliance": 0.825
+    },
+    {
+      "zone_id": "Z15",
+      "gate_id": "G_INNER_2",
+      "route_id": "R:Z15:G_INNER_2:lodging",
+      "mode": "lodging",
+      "flow": 25,
+      "guide_point": "GP_15",
+      "guide_count": 25,
+      "compliance": 1.0
+    },
+    {
+      "zone_id": "Z15",
+      "gate_id": "G_INNER_2",
+      "route_id": "R:Z15:G_INNER_2:taxi",
+      "mode": "taxi",
+      "flow": 625,
+      "guide_point": "GP_15",
+      "guide_count": 625,
+      "compliance": 1.0
+    },
+    {
+      "zone_id": "Z16",
+      "gate_id": "G_INNER_2",
+      "route_id": "R:Z16:G_INNER_2:home",
+      "mode": "home",
+      "flow": 325,
+      "guide_point": null,
+      "guide_count": 0,
+      "compliance": 0.3
+    },
+    {
+      "zone_id": "Z16",
+      "gate_id": "G_INNER_2",
+      "route_id": "R:Z16:G_INNER_2:lodging",
+      "mode": "lodging",
+      "flow": 325,
+      "guide_point": null,
+      "guide_count": 0,
+      "compliance": 0.3
+    }
+  ],
+  "audit": {
+    "solver_status": "OPTIMAL",
+    "variables_total": 320,
+    "variables_allowed": 81,
+    "variables_fixed_zero": 239,
+    "objective_person_seconds": 1935133.581946,
+    "walk_person_seconds": 1840700.0,
+    "queue_person_seconds": 94433.581946,
+    "msa_rounds": 2,
+    "converged": true,
+    "T95_hat_proxy_s": 1950.0,
+    "T95_is_proxy": true,
+    "assign_hash": "3bf28ce408ecb591bb0a33ed0053c0d035b01e1a2aa5eb7aeb00bc40e3eb0c15"
+  }
+}

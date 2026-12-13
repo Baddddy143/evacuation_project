@@ -26,6 +26,11 @@
 **结论**：三份契约全部停留在 **v0.1 草稿**，不具备冻结条件；门禁第 11 项因此判 **FAIL**（预审）。
 **L0 已规定的口径冲突（待起草人落笔前解决）**：门 ID 编码 `{N,S,G1,G2}` 中的 `G1/G2` 与阶段名"G1"同名，须在 IC-RESULTS-01 冻结前按 Q-02 裁定（见 `deliverables/G1/L0/G1_口径评审记录.md` §2）。
 
+> **2026-12-13 22:xx 更新（M3 落盘，不改上文预审快照）**：IC-ASSIGN-01 正文
+> `docs/assign_contract.md`、`docs/assign_model.md`、`docs/assign_feasibility.md` 已落盘，
+> 分配 JSON 格式 v1.0 见 `docs/assign_contract.md` §5；M3 已在 §5 签署，待 M1/M2 会签、L0 批准。
+> 上一段"三份契约全部停留在 v0.1 草稿"是 2026-12-13 11:44 预审时点的事实，保留不改。
+
 ---
 
 ## 1. 契约总表
@@ -34,9 +39,9 @@
 |---|---|---|---|---|---|---|---|---|---|
 | **IC-GRAPH-01** | 图数据契约（graph） | M1 古政然 | M2、M3 | 2026-12-18 18:00 | v0.1 | 草稿 | L0 批准；数据字段变更需 M1 会签 + M2/M3 影响评估 | `data/SCHEMA.md`、`data/processed/nodes.geojson`、`data/processed/edges.geojson`、`data/processed/sinks.csv`、`data/processed/gate_walktimes.csv` | 4、5、6、7、12 |
 | **IC-RESULTS-01** | 运行记录契约（results） | M2 刘鑫 | M3、L0 | 2026-12-17 12:00 | v0.1 | 草稿 | L0 批准；字段变更需 M2 起草 + M3 会签 | `results/run_record.schema.json`、`docs/metrics_spec.md`、`docs/kernel_api.md` | 10、12 |
-| **IC-ASSIGN-01** | 分配契约（assign） | M3 邓佩 | M2、L0 | 2026-12-17 18:00 | v0.1 | 草稿 | L0 批准；字段变更需 M3 起草 + M1/M2 会签 | `docs/assign_contract.md`、`docs/assign_model.md`、assign JSON 字段定义 | 11、12 |
+| **IC-ASSIGN-01** | 分配契约（assign） | M3 邓佩 | M2、L0 | 2026-12-17 18:00 | v1.0-rc1 | 评审中（M3 已签，待 M1/M2/L0） | L0 批准；字段变更需 M3 起草 + M1/M2 会签 | `docs/assign_contract.md`、`docs/assign_model.md`、`docs/assign_feasibility.md` | 11、12 |
 
-**状态取值**：草稿 → 评审中 → 冻结（v1.0）→ 变更中（v1.x）。三份契约当前均为**草稿**，冻结前不得作为"已定稿"对外引用。
+**状态取值**：草稿 → 评审中 → 冻结（v1.0）→ 变更中（v1.x）。当前 IC-GRAPH-01、IC-RESULTS-01 仍为**草稿**；IC-ASSIGN-01 已进入**评审中**（v1.0-rc1），冻结前不得作为"已定稿"对外引用。
 
 ---
 
@@ -75,7 +80,7 @@
 | 目的 | 定义分配器输入（谁供、何时有、缺了怎么办）与输出分配方案 JSON，供 M2 做带方案仿真 |
 | 供方 | M3（正文）；M1（数据字段）、M2（实测阻抗格式） |
 | 需方 | M2（按 assign 方案仿真）、L0（答辩口径） |
-| 正文位置 | `docs/assign_contract.md`、`docs/assign_model.md` |
+| 正文位置 | `docs/assign_contract.md`（输入 + assign JSON）、`docs/assign_model.md`（数学模型）、`docs/assign_feasibility.md`（可行性/降级） |
 | L0 规定的**最低内容下限** | 输入：分区人口、分区默认出口、门通行能力、汇点容量与服务率、门到汇点步行时间、区到门步行时间、默认路径步行时间；输出：`zone_id,gate_id,route_id,mode,flow,guide_point,guide_count,compliance` |
 | 单位与空值 | 人数 人、时间 s、能力 人/s；缺失字段必须有**显式降级分支**，不得静默默认 |
 | 冻结判据 | 每个字段可指到供方与时点；M1、M2、M3 三方签署；G1 后字段名冻结 |
@@ -110,9 +115,9 @@
 | 需求单号 | 提出人 | 接收人 | 需求内容 | 回复（能/不能/替代） | 状态 | 证据 |
 |---|---|---|---|---|---|---|
 | FR-001 | M2 | M1 | 边 `width/length/type/slope/direction/capacity`；节点 `type/level/coordinate/is_exit`；汇点 `capacity/service_rate/batch_size/headway`；需求区人口与层 | 〔待回复〕 | 待回复 | `docs/data_requirements_M1.md` |
-| FR-002 | M3 | M1 | 出口通行能力表、汇点容量与服务率、门到汇点步行时间、区到门步行时间、默认路径步行时间 | 〔待回复〕 | 待回复 | `docs/assign_contract.md` |
-| FR-003 | M3 | M2 | 每 30 s 实测阻抗快照：`edge_id, mean_travel_time_s, density, sample_count` | 〔待回复〕 | 待回复 | `docs/edge_time_exchange.md` |
-| FR-004 | M2 | M3 | assign JSON 输出格式（`zone_id,gate_id,route_id,mode,flow,guide_point,guide_count,compliance`） | 〔待回复〕 | 待回复 | `docs/assign_contract.md` |
+| FR-002 | M3 | M1 | 出口通行能力表、汇点容量与服务率、门到汇点步行时间、区到门步行时间、默认路径步行时间 | M3 已提交 7 项字段需求（见 `assign_contract.md` §8.1）；M1 预答复"能提供/替代方案"见 `deliverables/G1/M1/INTERFACE_CONTRACTS_M1预答复.md`；正式逐条回复与签署待 M1 | 已提交，待 M1 正式回复 | `docs/assign_contract.md` §8.1 |
+| FR-003 | M3 | M2 | 每 30 s 实测阻抗快照：`edge_id, mean_travel_time_s, density, sample_count` | M2 已于 2026-12-13 签署发送端；M3 已于 2026-12-13 回签接收端（`edge_time_exchange.md` §6） | 已双向签署 | `docs/edge_time_exchange.md` §6 |
+| FR-004 | M2 | M3 | assign JSON 输出格式（`zone_id,gate_id,route_id,mode,flow,guide_point,guide_count,compliance`） | M3 已交付 v1.0 格式（`assign_contract.md` §5，8 字段 + 顶层 envelope + V1–V15 校验）；待 M2 回签"可按此开工" | 已交付，待 M2 回签 | `docs/assign_contract.md` §5 |
 
 ---
 
@@ -124,7 +129,7 @@
 |---|---|---|---|---|
 | IC-GRAPH-01 | M1 古政然：〔待签〕 日期：〔待填〕 | M2 刘鑫：〔待签〕 M3 邓佩：〔待签〕 | L0：〔待签〕 | 〔待填〕 |
 | IC-RESULTS-01 | M2 刘鑫：〔待签〕 日期：〔待填〕 | M3 邓佩：〔待签〕 | L0：〔待签〕 | 〔待填〕 |
-| IC-ASSIGN-01 | M3 邓佩：〔待签〕 日期：〔待填〕 | M1 古政然：〔待签〕 M2 刘鑫：〔待签〕 | L0：〔待签〕 | 〔待填〕 |
+| IC-ASSIGN-01 | M3 邓佩：已签 日期：2026-12-13 | M1 古政然：〔待签，预答复见 M1 目录〕 M2 刘鑫：〔待签，V1–V15 待确认〕 | L0：〔待登记 v1.0-rc1〕 | 〔待填〕 |
 
 ---
 

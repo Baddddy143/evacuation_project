@@ -1,0 +1,516 @@
+# 散场 · 分配器输入契约与 assign JSON 格式（IC-ASSIGN-01）
+
+| 项 | 内容 |
+|---|---|
+| 契约编号 | IC-ASSIGN-01 |
+| 版本 | **v1.0-rc1（评审稿；三方签署后冻结为 v1.0）** |
+| 起草人 | M3 邓佩（优化与决策算法） |
+| 消费者 | M2 刘鑫（带方案仿真）、L0 组长（门禁与答辩口径） |
+| 数据供方 | M1 古政然（图、需求区、汇点、步行时间）、M2 刘鑫（实测阻抗、情景参数） |
+| 关联门禁 | G1 门禁第 11、12 项；验收标准第 5 条 |
+| 关联文件 | `docs/assign_model.md`、`docs/assign_feasibility.md`、`proto/assign_proto.py`、`data/SCHEMA.md`、`docs/kernel_api.md`、`docs/edge_time_exchange.md` |
+| 冻结时点 | 2026-12-17 18:00（契约字段）；数据值最迟 2026-12-18 18:00 到位 |
+
+> **冻结的含义**：v1.0 冻结的是**字段名、类型、单位、空值语义、文件结构**，不是数据值。数据值可以在冻结后继续由 M1 以 `UNVERIFIED` / `DERIVED` / `VERIFIED` 状态回填；字段名不得再改。
+>
+> **一句话**：M2 拿到本文件的 §5 就能写 `--assign` 加载器；M1 拿到 §3 就知道要交哪几张表、每个字段什么单位、缺了怎么办。
+
+---
+
+## 0. 为什么需要这份契约
+
+分配器是 A 段（评估）与 B 段（调度）之间的唯一决策接口：
+
+```
+M1 数据 ──┐
+          ├─→ M3 分配器（本契约 §2–§4）──→ assign JSON（本契约 §5）──→ M2 带方案仿真 ──→ run_record
+M2 阻抗 ──┘                                      │
+                                                 └─→ L0 复核 Q8/Q9/Q10/Q12
+```
+
+- 输入侧：M3 只读 M1/M2 的文件，不修改 `data/`、`config/`、`sim/`。
+- 输出侧：M2 只按 §5 解析 assign JSON；G1 定死后，G2–G4 不再改字段名。
+- 本契约不规定 M1 表的全部字段，只规定**分配器实际读取的字段**；其余字段以 `data/SCHEMA.md` 为准。
+
+---
+
+## 1. 单位、命名与总体约定
+
+### 1.1 单位
+
+| 量 | 单位 | 记号 | 说明 |
+|---|---|---|---|
+| 人数 / 流量 | 人 | `pop`, `flow` | 整数；LP 内部允许小数，写出前取整 |
+| 时间 / 时长 | 秒 | `s` | 计划清空时间、步行时间、排队时间 |
+| 通行能力 | 人/秒 | `人/s` | 门、汇点服务率 |
+| 比流量 | 人/(米·秒) | `人/(m·s)` | 仅用于从净宽反推门能力 |
+| 距离 | 米 | `m` | 步行距离 |
+| 目标值 | 人·秒 | `人·s` | 总人时 = Σ 人数 × 秒数 |
+| 比例 | 无量纲 | `[0,1]` | `compliance`, `cov_z`, 利用率 |
+
+### 1.2 标识符（沿用 D015）
+
+| 对象 | 取值 | 来源 |
+|---|---|---|
+| 需求区 | `Z01`…`Z16` | M1 `zones.csv` |
+| 门 | `G_NORTH`、`G_SOUTH`、`G_INNER_1`、`G_INNER_2` | D015；M1 节点 `is_exit=true` |
+| 汇点类型 | `metro`、`bus`、`taxi`、`lodging`、`walk_home` | M1 `sinks.csv.type` |
+| 分配方式 | `metro`、`bus`、`taxi`、`lodging`、`home` | 本契约；`home` ↔ `walk_home`（唯一映射） |
+| 路线 | `R:{zone_id}:{gate_id}:{mode}`，如 `R:Z01:G_NORTH:metro` | 本契约 §5.3 |
+| 门到汇点路线 | `GS:{gate_id}:{mode}`，如 `GS:G_NORTH:metro` | 本契约 §3.4 |
+
+### 1.3 空值与状态
+
+1. 数值字段不得为空字符串、`NaN`、`Infinity`。CSV 空单元格表示**缺测**；JSON 用 `null`。
+2. 缺测不等于 0。`0` 只表示**已知为零**（例如某 OD 确实不可达时，流量为 0 是结论，不是缺测）。
+3. 每张 M1 表必须带 `status`：`VERIFIED` / `DERIVED` / `UNVERIFIED`。分配器把状态原样写入审计信息，不把 `UNVERIFIED` 当已核实。
+4. `UNVERIFIED` 行必须同时有 `assumed_value`、`sensitivity_range`、`verification_plan` 三件套（D017/RL-1）；缺三件套按空值处理并走 §4 降级。
+
+### 1.4 分配器的四个输入块
+
+| 块 | 内容 | 必需性 |
+|---|---|---|
+| 需求 | 区人口、默认门、默认汇点、默认路径步行时间 | 必需 |
+| 能力 | 门通行能力、汇点服务率（及批次参数）、计划清空时间 | 必需 |
+| 阻抗 | 区→门步行时间、门→汇点步行时间 | 必需 |
+| 执行 | `cov_z`、`c0`、引导点位、绕行上限 | 必需（G1 可合成） |
+
+---
+
+## 2. 输入文件总表
+
+分配器**只读**以下 7 张表 + 1 组情景参数。文件名、字段名在 v1.0 冻结。
+
+| # | 文件（仓库相对路径） | 供方 | 字段数 | 最迟到位 | 当前状态（2026-12-13） |
+|---|---|---|---|---|---|
+| F1 | `data/processed/zones.csv` | M1 | 见 §3.1 | 2026-12-16 18:00 | 已有 16 行；`pop` 合计 10,000；全部 `UNVERIFIED` |
+| F2 | `data/processed/gate_capacity.csv` | M1 | 见 §3.2 | 2026-12-18 18:00 | **尚无此文件**；M1 预答复"出口能力表 能提供" |
+| F3 | `data/processed/sinks.csv` | M1 | 见 §3.3 | 2026-12-18 18:00 | 已有 5 行；能力/服务率均 `UNVERIFIED` |
+| F4 | `data/processed/gate_walktimes.csv` | M1 | 见 §3.4 | 2026-12-18 18:00 | 64 个门×区键值齐全；`walk_time_s` 为 0/64 |
+| F5 | `data/processed/gate_sink_walktimes.csv` | M1 | 见 §3.5 | 2026-12-18 18:00 | **尚无此文件**；M1 预答复"门到汇点步行时间 能提供" |
+| F6 | `data/processed/default_paths.csv` | M1 | 见 §3.6 | 2026-12-18 18:00 | **尚无此文件**；缺省时由 §4.6 派生 |
+| F7 | `data/processed/guide_points.csv` | M1 | 见 §3.7 | 2026-12-18 18:00 | 已有 20 个候选；坐标/可站人数待现场核 |
+| F8 | 情景参数（`config/scenarios/S*.yaml` 或运行参数） | M2 / L0 | 见 §3.8 | 2026-12-16 18:00 | `clearance_time_s` 尚未在 config 中出现，G1 用 900 s 合成值 |
+| F9 | `data/processed/zone_coverage.csv` | **M3**（由 F7 计算） | 见 §3.9 | 2026-12-19 18:00 | 由 `proto/coverage.py` 生成 |
+
+> 说明：F2/F5/F6 是本契约**新增**的三张表，已通过 FR-002 向 M1 提出（§8）。在它们到位前，分配器按 §4 的降级分支工作，但降级结果必须标 `DEGRADED_*`，不得进入正式结论。
+
+---
+
+## 3. 逐字段定义
+
+### 3.1 F1 分区人口 `zones.csv`（M1）
+
+| 字段 | 类型 | 单位 | 必填 | 来源/口径 | 缺失或非法时的降级 |
+|---|---|---|---|---|---|
+| `zone_id` | string | — | 是 | `Z01`…`Z16`，唯一 | 缺行 → 该区不参与分配，报 `E_ZONE_KEY`；不得静默补 0 |
+| `pop` | integer | 人 | 是 | 情景人数；M2 映射为 `population` | 缺失 → 退回读 `seats`（同值）；两者都缺 → **fail-fast `E_POP`** |
+| `default_gate` | string | — | 是 | A 段默认出口，D015 四门 ID | 缺失/非法 → 按区→门步行时间取最小者（tie 按门 ID 码点序），标 `DERIVED_DEFAULT_GATE` |
+| `level` | string | — | 否 | 楼层；仅诊断用 | 缺失 → `UNKNOWN`，不影响求解 |
+| `status` | enum | — | 是 | `VERIFIED/DERIVED/UNVERIFIED` | 缺失 → 按 `UNVERIFIED` 处理并记录 |
+
+**校验**：16 行；`Σpop = 10,000`；每区 400–900（D016）；`zone_id` 唯一。任一不满足 → `E_POP_TOTAL` / `E_POP_RANGE`，不进入 LP。
+
+### 3.2 F2 门通行能力 `gate_capacity.csv`（M1，新增）
+
+| 字段 | 类型 | 单位 | 必填 | 来源/口径 | 缺失或非法时的降级 |
+|---|---|---|---|---|---|
+| `gate_id` | string | — | 是 | 四门 ID，唯一 | 缺行 → 该门不可用，相关 OD 置 0 并告警 |
+| `capacity_persons_per_s` | number | 人/s | 是 | 门的持续通行能力；按门口有向边净宽 × 比流量（门 1.2 人/(m·s)）计算或实测 | 缺失/≤0 → 用 `width_m × flow_per_m_s`；两者也缺/≤0 → **fail-fast `E_GATE_CAP`** |
+| `width_m` | number | m | 条件必填 | 门有效净宽，>0 | 缺失但 `capacity` 有 → 可缺 |
+| `flow_per_m_s` | number | 人/(m·s) | 条件必填 | 门比流量，默认 1.2 | 缺失 → 用 1.2 并标 `DEFAULT_FLOW_RATE` |
+| `status` | enum | — | 是 | 同上 | 缺失 → `UNVERIFIED` |
+| `evidence_ref` | string | — | 是 | 图纸/实测/推导路径 | 缺失 → `NO_EVIDENCE`，只允许合成/联调 |
+| `assumed_value` / `sensitivity_range` / `verification_plan` | JSON/string | — | `UNVERIFIED` 时必填 | 三件套 | 缺 → 按空值走降级 |
+
+**共享物理段**：若两扇门共用同一段通道，M1 必须在 `evidence_ref` 说明；分配器按**门级能力**相加会高估，此时须由 M1 提供已扣减的 `capacity_persons_per_s`。本契约不自行拆分共享段。
+
+### 3.3 F3 汇点容量与服务率 `sinks.csv`（M1）
+
+| 字段 | 类型 | 单位 | 必填 | 来源/口径 | 缺失或非法时的降级 |
+|---|---|---|---|---|---|
+| `sink_id` | string | — | 是 | 唯一；与 `sink` 节点同名 | 缺行 → 该方式不可用，相关 OD 置 0 |
+| `type` | enum | — | 是 | `metro/bus/taxi/lodging/walk_home`；五类各至少一个 | 缺类 → 该 `mode` 无可行 OD；若某区唯一的默认方式缺失 → 该区不可行 |
+| `capacity` | integer | 人 | 是 | **同一时刻**可容纳/等候人数（D017），不是累计 | 缺失 → `service_rate × 60 s`（D017 等效缓冲），标 `DEFAULT_CAPACITY_60S` |
+| `service_rate` | number | 人/s | 是 | 持续吸收率；批次类 = `batch_size / headway` | 缺失/≤0 → 若有 `batch_size` 与 `headway` 则计算；否则 **fail-fast `E_SINK_RATE`** |
+| `batch_size` | number | 人/批 | 批次类必填 | 地铁/公交等 | 缺失 → 该汇点按连续服务处理，标 `BATCH_MISSING` |
+| `headway` | number | s/批 | 批次类必填 | 发车间隔 | 同上 |
+| `status` | enum | — | 是 | 同上 | 缺失 → `UNVERIFIED` |
+| `evidence_ref` | string | — | 是 | 同上 | 缺失 → `NO_EVIDENCE` |
+
+**约束③使用的量**：只使用 `service_rate`（人/s）× 计划清空时间（s）。`capacity`（人）**不进入**约束③；它只进入 M/D/1 排队估计的上限校核（§4.8）和仿真队列模块。
+
+### 3.4 F4 区→门步行时间 `gate_walktimes.csv`（M1）
+
+| 字段 | 类型 | 单位 | 必填 | 来源/口径 | 缺失或非法时的降级 |
+|---|---|---|---|---|---|
+| `zone_id` | string | — | 是 | 引用 F1 | 未知 ID → 忽略该行并告警 |
+| `gate_id` | string | — | 是 | 引用 D015 四门 | 未知 ID → 忽略该行并告警 |
+| `walk_time_s` | number | s | 是 | 从区到门的**有向**步行时间，含楼梯；>0 | 缺失 → §4.5 的三级派生；仍无 → 该 OD 不可用（不是 0） |
+| `distance_m` | number | m | 否 | 路径长度 | 缺失 → 仅诊断，不影响时间 |
+| `status` | enum | — | 是 | 同上 | 缺失 → `UNVERIFIED` |
+| `evidence_ref` | string | — | 是 | 路线/实测/推导 | 缺失 → `NO_EVIDENCE` |
+
+**唯一性**：`(zone_id, gate_id)` 唯一；64 行完整。重复 → 取第一条并告警。
+
+### 3.5 F5 门→汇点步行时间 `gate_sink_walktimes.csv`（M1，新增）
+
+| 字段 | 类型 | 单位 | 必填 | 来源/口径 | 缺失或非法时的降级 |
+|---|---|---|---|---|---|
+| `gate_id` | string | — | 是 | 四门 | 缺行 → 该门到该汇点不可用 |
+| `sink_id` | string | — | 是 | 引用 F3 | 缺行 → 同上 |
+| `walk_time_s` | number | s | 是 | 从门到汇点的有向步行时间；>0 | 缺失 → §4.5 派生；仍无 → OD 不可用 |
+| `distance_m` | number | m | 否 | 路径长度 | 缺失 → 仅诊断 |
+| `route_id` | string | — | 是 | `GS:{gate_id}:{mode}`，mode 由 sink 类型映射 | 缺失 → 按规则生成 |
+| `status` | enum | — | 是 | 同上 | 缺失 → `UNVERIFIED` |
+| `evidence_ref` | string | — | 是 | 同上 | 缺失 → `NO_EVIDENCE` |
+
+**唯一性**：`(gate_id, sink_id)` 唯一；20 行完整（4×5）。
+
+### 3.6 F6 默认路径 `default_paths.csv`（M1，新增）
+
+| 字段 | 类型 | 单位 | 必填 | 来源/口径 | 缺失或非法时的降级 |
+|---|---|---|---|---|---|
+| `zone_id` | string | — | 是 | 引用 F1 | 缺行 → 逐区派生 |
+| `default_gate` | string | — | 是 | 通常等于 F1 的 `default_gate` | 缺失 → 取 F1 |
+| `default_sink_id` | string | — | 是 | A 段默认目的汇点 | 缺失 → 从默认门出发的最近汇点（tie 按 `sink_id` 码点序），标 `DERIVED_DEFAULT_SINK` |
+| `default_mode` | enum | — | 是 | `home` ↔ `walk_home` | 缺失 → 由 `default_sink_id` 的 `type` 映射 |
+| `default_walk_time_s` | number | s | 是 | **默认路径**步行时间 = 区→默认门 + 默认门→默认汇点；>0 | 缺失 → 由 F4+F5 相加；仍缺 → **fail-fast `E_DEFAULT_PATH`** |
+| `route_id` | string | — | 是 | `R:{zone_id}:{default_gate}:{default_mode}` | 缺失 → 按规则生成 |
+| `status` | enum | — | 是 | 同上 | 缺失 → `UNVERIFIED` |
+
+**为什么单列**：绕行上限 1.2 是拿**默认路径**做分母。若临时用“当前最短路径”代替默认路径，S1 关北门后分母会变，Q10 就无法复算。默认路径必须来自 A 段同一情景的固定表。
+
+### 3.7 F7 引导点位 `guide_points.csv`（M1）
+
+| 字段 | 类型 | 单位 | 必填 | 来源/口径 | 缺失或非法时的降级 |
+|---|---|---|---|---|---|
+| `point_id` | string | — | 是 | 唯一，如 `SURVEY_OSM_01` | 缺行 → 该点不可选 |
+| `x` / `y` | number | 度（WGS84） | 是 | 经度/纬度 | 缺失 → 该点不可选 |
+| `standing_staff` | integer | 人 | 是 | 每点位可站人数，默认 2 | 缺失 → 2，标 `DEFAULT_STAFF` |
+| `coverage_radius_m` | number | m | 是 | 默认 30 | 缺失 → 30，标 `DEFAULT_RADIUS` |
+| `status` | enum | — | 是 | 同上 | 缺失 → `UNVERIFIED` |
+
+### 3.8 F8 情景参数（M2 / L0）
+
+| 参数 | 类型 | 单位 | 默认 | 来源 | 缺失时 |
+|---|---|---|---|---|---|
+| `clearance_time_s` | number | s | **900** | L0 批准的“计划清空时间”；M2 情景文件 | 用 900，标 `DEFAULT_CLEARANCE_900`；敏感性 600/900/1200。**G1 合成原型取 1800 s**，只为在合理能力下演示重分配，不改契约默认值 |
+| `c0` | number | — | **0.3** | 配置 `guidance.c0` | 用 0.3；敏感性 0.1/0.3/0.5 |
+| `detour_limit` | number | 倍 | **1.2** | 配置 `max_detour_fraction=0.2` → 1.2 | **fail-fast**（安全参数，不静默） |
+| `coverage_radius_m` | number | m | 30 | 配置 | 用 30 |
+| `guide_point_budget` | integer | 个 | 20 | 配置 | 用 20 |
+| `v0` | number | m/s | 1.34 | 配置 `walking_speed_m_s.v0` | 用 1.34（派生步行时间时） |
+
+### 3.9 F9 `zone_coverage.csv`（M3 输出，供 assign 使用）
+
+| 字段 | 类型 | 单位 | 必填 | 口径 |
+|---|---|---|---|---|
+| `zone_id` | string | — | 是 | 引用 F1 |
+| `pop` | integer | 人 | 是 | 与 F1 一致 |
+| `covered_pop` | integer | 人 | 是 | 30 m 内被至少一个选中的点位覆盖的去重人口 |
+| `cov_z` | number | — | 是 | `covered_pop / pop`，[0,1] |
+| `c_z` | number | — | 是 | `c0 + (1−c0) × cov_z`，[c0,1] |
+| `c0` | number | — | 是 | 本次使用的自发服从率 |
+| `guide_point_id` | string / null | — | 是 | 该区最近覆盖点位；无覆盖为 `null` |
+| `status` | enum | — | 是 | `SYNTHETIC` / `UNVERIFIED` / `DERIVED` |
+
+---
+
+## 4. 缺失、冲突与降级（逐条可执行）
+
+> 总原则：**缺失必须显式降级或 fail-fast，不得静默补 0、不得静默用“看起来合理”的数**。每一个降级都写进 `audit.degradations[]`，格式 `{"code","field","action","affected","impact"}`。
+
+### 4.1 分区人口缺失
+
+顺序：`pop` → `seats` → fail-fast `E_POP`。不允许用 `audience / 16` 均分。
+
+### 4.2 默认门缺失
+
+顺序：`zones.default_gate` → `default_paths.default_gate` → 按 F4 取该区步行时间最小的门（tie 按门 ID 码点序）→ fail-fast `E_DEFAULT_GATE`。派生时标 `DERIVED_DEFAULT_GATE`。
+
+### 4.3 门能力缺失
+
+顺序：`capacity_persons_per_s` → `width_m × flow_per_m_s`（默认 1.2）→ fail-fast `E_GATE_CAP`。派生时标 `DERIVED_GATE_CAP`。**不允许**用全场总能力均分。
+
+### 4.4 汇点服务率缺失
+
+顺序：`service_rate` → `batch_size / headway` → fail-fast `E_SINK_RATE`。**不允许**用 `capacity / T` 反推（`capacity` 是同时等候人数，语义不同）。
+
+### 4.5 步行时间缺失
+
+对 `(zone, gate)` 与 `(gate, sink)` 的每一对：
+
+1. 读表值（>0 且有限）。
+2. 表值缺失 → 用冻结图 `graph.json` 的最短路：`walk_time_s = distance_m / v0 + stair_penalty_s`；`v0=1.34 m/s`；楼梯按 M1 的 `stairs_up/stairs_down` 与梯宽计（G1 无图时跳过）。
+3. 仍缺 → 若有 WGS84 坐标：`distance_m = 1.3 × 直线距离`（1.3 为路径迂回系数），`walk_time_s = distance_m / v0`，标 `ESTIMATED_GEODESIC`。
+4. 仍缺 → 该 OD **不可用**（`x` 固定为 0），标 `OD_UNREACHABLE`。不可用不是 0 秒；不得据此认为“很近”。
+
+单区所有 OD 都不可用 → 该区无法分配，LP 不可行；进入 `docs/assign_feasibility.md` 的降级分支。
+
+### 4.6 默认路径缺失
+
+顺序：`default_paths.default_walk_time_s` → `F4(z, default_gate) + F5(default_gate, default_sink)` → fail-fast `E_DEFAULT_PATH`。
+默认汇点缺失：从默认门出发取 `F5` 最小者；tie 按 `sink_id` 码点序。
+
+**分母保护**：若 `default_walk_time_s ≤ 0`，置 `max(default_walk_time_s, 1.0)` 并标 `DEFAULT_PATH_FLOOR_1S`，同时打印告警。合成/正式数据不得出现 0；此保护只防除零。
+
+### 4.7 覆盖数据缺失
+
+`F9` 缺失 → `cov_z = 0`、`c_z = c0`，所有 `guide_point = null`、`guide_count = 0`，标 `NO_COVERAGE_DATA`。此时 `compliance` 仍写出 `c0`，不得写 1.0。
+
+### 4.8 汇点同时容量校核
+
+`capacity` 不进入约束③，但求解后必须做一次**排队校核**：若某汇点的预计峰值队列 `L_s = ρ_s/(1−ρ_s)` 超过 `capacity`，打印 `QUEUE_CAPACITY_WARNING`，并在 `audit` 记录 `sink_id`、`L_s`、`capacity`。这是告警，不改变 LP 可行性；是否升级为硬约束由 L0 在 G2 决定。
+
+### 4.9 冲突优先级
+
+| 冲突 | 处理 |
+|---|---|
+| `zones.default_gate` 与 `default_paths.default_gate` 不一致 | 以 `default_paths` 为准（它绑定 A 段默认路径），标 `DEFAULT_GATE_CONFLICT` |
+| 同一 `(zone,gate,sink)` 多行 | 取第一条，标 `DUPLICATE_ROW`；不求和（求和会重复计能力） |
+| `status=VERIFIED` 但三件套缺失 | 降级为 `UNVERIFIED` 并告警（宁可保守） |
+| `Σpop ≠ 10,000` | fail-fast `E_POP_TOTAL`；不改数、不缩放 |
+| 某区无可行 OD | fail-fast `E_ZONE_UNREACHABLE`；进入可行性降级 |
+
+---
+
+## 5. 输出：assign JSON v1.0（**G1 冻结，G4 不再改**）
+
+### 5.1 文件与编码
+
+- 编码 UTF-8，无 BOM；JSON 对象；建议文件名 `assign_{assign_id}.json`。
+- 数值不得为 `NaN`/`Infinity`；整数不得写成字符串。
+- 记录按 `(zone_id, gate_id, mode)` 的 Unicode 码点升序排列。
+- 只写 `flow > 0` 的记录；零流量不写记录（但求解器的 320 个变量仍全部保留在 `audit.variables` / 原型输出中）。
+
+### 5.2 顶层结构
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| `format_version` | string | 是 | 固定 `"1.0"` |
+| `contract_id` | string | 是 | 固定 `"IC-ASSIGN-01"` |
+| `contract_version` | string | 是 | 固定 `"1.0"` |
+| `assign_id` | string | 是 | `ASG-{scenario_id}-{YYYYMMDDTHHMMSS}-{8hex}`，全局唯一 |
+| `scenario_id` | string | 是 | `S0`…`S3` 或 `SYNTH` |
+| `synthetic` | boolean | 是 | 合成数据必须 `true`；正式数据 `false` |
+| `data_status` | enum | 是 | `synthetic` / `unverified` / `verified`；与 run_record 口径一致（D017） |
+| `created_at` | string | 是 | ISO 8601 带时区，如 `2026-12-13T22:00:00+08:00` |
+| `config_hash` | string | 是 | 本次加载配置原始字节的 SHA-256，64 位小写十六进制（D021） |
+| `graph_hash` | string | 是 | 本次路网/合成路网规格的 SHA-256，64 位小写十六进制 |
+| `clearance_time_s` | number | 是 | 计划清空时间，s |
+| `detour_limit` | number | 是 | 固定 `1.2`；写出便于 M2 复核 |
+| `c0` | number | 是 | 本次自发服从率 |
+| `total_flow` | integer | 是 | 必须等于 `Σpop` = 10,000 |
+| `records` | array | 是 | 见 §5.3 |
+| `audit` | object | 否 | 求解器状态、目标值、降级、变量表；M2 可忽略 |
+
+### 5.3 记录（record）— 8 个冻结字段
+
+| # | 字段 | JSON 类型 | 单位 | 约束 | 说明 |
+|---|---|---|---|---|---|
+| 1 | `zone_id` | string | — | 引用 F1，16 区之一 | 需求区 |
+| 2 | `gate_id` | string | — | 引用 D015 四门 | 出口 |
+| 3 | `route_id` | string | — | 必须等于 `R:{zone_id}:{gate_id}:{mode}` | 区→门→汇点的路线键 |
+| 4 | `mode` | enum | — | `metro/bus/taxi/lodging/home` | 汇点方式；与汇点类型一一映射 |
+| 5 | `flow` | integer | 人 | `1…10,000`；同区求和 = `pop` | 分配人数 |
+| 6 | `guide_point` | string / null | — | 引用 F7 `point_id`；无则 `null` | 引导点位 |
+| 7 | `guide_count` | integer | 人 | `0…flow`；`guide_point=null` 时必须为 0 | 受该点位引导的人数 |
+| 8 | `compliance` | number | — | `[0,1]`；同区所有记录相同 | 该区有效服从率 `c_z` |
+
+**唯一键**：`(zone_id, gate_id, mode)` 唯一；不得出现两条相同键的记录。
+
+**方式与汇点**：`mode` 决定汇点类型，`home` ↔ `walk_home`。G1/G2 的 `sinks.csv` 每类恰有一个汇点，因此 `mode → sink_id` 唯一解析；若同一 `mode` 出现多个汇点，本 assign 文件**不合法**，必须先升版契约（见 §7），不得由 M2 猜测。
+
+> **与 `data/SCHEMA.md` 草稿的差异（需 L0 知悉）**：M1 的 `assign` 草稿表把 `sink_id` 列为字段；本契约按 L0 最低内容下限的 8 字段为准，JSON **不写** `sink_id`，由 `mode` 唯一解析。若 M2 的加载器需要显式 `sink_id`，它应作为**派生字段**（`mode→sinks.type→sink_id`）存在于内存，不得要求 JSON 增字段；确实需要多汇点同类型时走 v2.0。
+
+### 5.4 不变量（M2 加载器必须逐条校验）
+
+| 编号 | 不变量 | 校验方式 | 违反时 |
+|---|---|---|---|
+| V1 | `format_version == "1.0"` | 字符串相等 | 拒绝文件 |
+| V2 | `Σ records.flow == total_flow == Σ zones.pop` | 整数求和 | 拒绝 |
+| V3 | 每个 `zone_id` 的 `Σ flow == pop_z` | 按区求和 | 拒绝 |
+| V4 | 每条记录 `route_id == R:{zone}:{gate}:{mode}` | 字符串拼接 | 拒绝 |
+| V5 | `mode` 在五类内且汇点类型存在 | 查 F3 | 拒绝 |
+| V6 | `(zone_id, gate_id, mode)` 唯一 | 集合大小 | 拒绝 |
+| V7 | `flow > 0` 且为整数 | 类型/范围 | 拒绝 |
+| V8 | `guide_count ≤ flow`；`guide_point=null → guide_count=0` | 逐条 | 拒绝 |
+| V9 | 每区 `compliance` 相同且在 `[0,1]` | 分组 | 拒绝 |
+| V10 | 每区正向流量满足 `t(z,g,s) ≤ 1.2 × default_walk_time_s[z]` | 用 F4/F5/F6 复算 | 拒绝（Q10） |
+| V11 | `Σ_{z,s} flow(z,g,·) ≤ C_g × clearance_time_s` | 按门求和 | 拒绝（C2 总量；Q9 的 15 分钟窗口另由仿真核验） |
+| V12 | `Σ_{z,g} flow(·,·,s) ≤ μ_s × clearance_time_s` | 按汇点求和 | 拒绝（C3 总量） |
+| V13 | 不同 `guide_point` 数 ≤ 20（配置预算） | 去重计数 | 拒绝 |
+| V14 | 无 `NaN`/`Infinity`/数字字符串 | 类型检查 | 拒绝 |
+| V15 | `assign_hash` 与规范序列化一致 | 见 §5.5 | 拒绝（运行记录对不上） |
+
+V10 是**硬约束**：等于 1.2 倍允许（“恰好等于上限允许”，与 `docs/kernel_api.md` §4 一致）。
+
+### 5.5 `assign_hash` 的规范算法
+
+M2 的 run_record 里 `assign_hash` 必须能复算。规范定义：
+
+```python
+canonical = json.dumps(records, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+assign_hash = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+```
+
+- 只对 `records` 数组做规范序列化；不包含顶层元数据（否则 `created_at` 变化会让哈希不稳定）。
+- `records` 必须先按 §5.1 排序；`sort_keys=True` 保证字段序无关。
+- 浮点 `compliance` 保留 6 位小数后写入，避免 `0.30000000000000004` 造成哈希漂移。
+
+### 5.6 字段示例（节选 2 条；不是完整文件）
+
+```json
+{
+  "format_version": "1.0",
+  "contract_id": "IC-ASSIGN-01",
+  "contract_version": "1.0",
+  "assign_id": "ASG-SYNTH-20261213T220000-1a2b3c4d",
+  "scenario_id": "SYNTH",
+  "synthetic": true,
+  "data_status": "synthetic",
+  "created_at": "2026-12-13T22:00:00+08:00",
+  "config_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "graph_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "clearance_time_s": 900,
+  "detour_limit": 1.2,
+  "c0": 0.3,
+  "total_flow": 700,
+  "records": [
+    {
+      "zone_id": "Z01",
+      "gate_id": "G_NORTH",
+      "route_id": "R:Z01:G_NORTH:metro",
+      "mode": "metro",
+      "flow": 620,
+      "guide_point": "SURVEY_OSM_01",
+      "guide_count": 310,
+      "compliance": 0.65
+    },
+    {
+      "zone_id": "Z01",
+      "gate_id": "G_NORTH",
+      "route_id": "R:Z01:G_NORTH:home",
+      "mode": "home",
+      "flow": 80,
+      "guide_point": "SURVEY_OSM_01",
+      "guide_count": 40,
+      "compliance": 0.65
+    }
+  ],
+  "audit": {
+    "solver_status": "OPTIMAL",
+    "objective_person_seconds": 0,
+    "degradations": []
+  }
+}
+```
+
+> 示例中的 `config_hash`/`graph_hash` 用 0 占位只为展示格式；真实文件必须是 64 位小写十六进制。
+> 本示例只截取 Z01 的 2 条记录（620+80=700），用于演示字段；**完整文件必须覆盖 16 区、`total_flow=10,000`**，否则违反 V2/V3，不得作为可加载文件。
+
+---
+
+## 6. 与 M2 的加载约定
+
+1. M2 用 `--assign <path>` 接收本文件；先按 V1–V15 校验，任一失败即拒绝，不部分加载。
+2. `mode → sink_id`：查 `sinks.csv` 中 `type` 对应的唯一汇点；`home` 查 `walk_home`。
+3. `route_id`：M2 按 `R:{zone}:{gate}:{mode}` 拆出区、门、方式，再按冻结图求 `zone→gate` 与 `gate→sink` 的有向路径；`route_id` 本身不携带边序列，边序列由 `graph_hash` 对应的图唯一决定（多解按边 ID 码点序决胜，见 `kernel_api.md` §4）。
+4. `compliance` 是**期望服从率**；实际分组由 `split_by_compliance(zone, c_z)` 用本次种子的随机数实现，Q12 比较实际比例与 `c_z`（允许 ±5 个百分点）。
+5. `guide_point`/`guide_count` 只用于引导覆盖统计与显示，不改变路由；`guide_count` 是“受该点位引导”的人数，不是点位数。
+6. 若 M2 的图与 `graph_hash` 不一致，拒绝加载并报告双方哈希。
+
+---
+
+## 7. 冻结与变更规则
+
+### 7.1 版本状态
+
+| 状态 | 版本 | 条件 |
+|---|---|---|
+| 草稿 | v0.x | 起草人可自行升版 |
+| 评审中 | v1.0-rc* | 正文完成，M1/M2/L0 评审 |
+| 冻结 | **v1.0** | M3 签署 + M1/M2 消费者签署 + L0 批准，登记 `INTERFACE_CONTRACTS.md` |
+| 变更中 | v1.x | 已批准变更实施期 |
+
+### 7.2 冻结后允许 / 不允许
+
+| 变更 | 是否允许 | 流程 |
+|---|---|---|
+| 改字段名、单位、空值语义、`mode` 枚举 | **不允许** | 只能新开 v2.0，G4 前不接受 |
+| 增删 8 个 record 字段 | **不允许** | 同上 |
+| 在 `audit` 增加诊断字段 | 允许 | 不影响 M2 解析，版本 +0.0（补注） |
+| 在顶层增加必填字段 | 不允许 | 会破坏 M2 加载器 |
+| 数据值从 `UNVERIFIED` → `VERIFIED` | 允许 | 不改 schema，走数据更新 |
+| 新增同类型汇点（同类多汇点） | 不允许 | 会破坏 `mode→sink_id` 唯一性；须 v2.0 |
+| 改 `route_id` 命名规则 | 不允许 | 下游无法对齐历史 assign |
+
+### 7.3 变更流程（沿用 `INTERFACE_CONTRACTS.md` §3）
+
+```
+提出 → 填 RFC-IC-ASSIGN-01-NN → M2/M1 影响评估（1 个工作日）
+→ L0 批准/驳回 → 版本 +0.1（草稿期）或 +1（冻结后大改）
+→ 更新登记表 → 通知下游 → 旧版本留档
+```
+
+**紧急变更**：站会口头同步 + 24 h 内补书面；未补书面按未批准处理。
+
+---
+
+## 8. 字段需求单（FR-002 / FR-003 / FR-004）
+
+### 8.1 FR-002：M3 → M1
+
+| 需求 | 文件/字段 | 用途 | 最迟到位 | M1 预答复（2026-12-13） | 状态 |
+|---|---|---|---|---|---|
+| R1 | `zones.csv`: `zone_id,pop,default_gate,level,status` | 需求守恒、默认门 | 2026-12-16 | 能提供（已有；`pop` 合计 10,000） | 已收到，待正式签署 |
+| R2 | `gate_capacity.csv`: `gate_id,capacity_persons_per_s,width_m,flow_per_m_s,status,evidence_ref` | 约束② | 2026-12-18 | 能提供（待门口边/净宽核对） | **新提**，待建表 |
+| R3 | `sinks.csv`: `sink_id,type,capacity,service_rate,batch_size,headway,status` | 约束③、排队估计 | 2026-12-18 | 替代方案（现有五类底表，数值待核） | 已收到，待正式签署 |
+| R4 | `gate_walktimes.csv`: `gate_id,zone_id,walk_time_s,status` | 约束④、目标 | 2026-12-18 | 替代方案（64 格键值齐全，数值待踏勘） | 已收到，待正式签署 |
+| R5 | `gate_sink_walktimes.csv`: `gate_id,sink_id,walk_time_s,route_id,status` | 目标、约束④ | 2026-12-18 | 能提供（待室外图和汇点接入） | **新提**，待建表 |
+| R6 | `default_paths.csv`: `zone_id,default_gate,default_sink_id,default_walk_time_s,status` | 约束④分母 | 2026-12-18 | 能提供（可由 F4+F5 派生） | **新提**，待建表 |
+| R7 | `guide_points.csv`: `point_id,x,y,standing_staff,coverage_radius_m,status` | `cov_z`、`c_z` | 2026-12-18 | 替代方案（20 个候选，待现场核） | 已收到，待正式签署 |
+
+**M1 回复栏**：请逐条填“能提供 / 不能提供 / 替代方案”，并给替代方案的字段映射。M1 预答复已记录在 `deliverables/G1/M1/INTERFACE_CONTRACTS_M1预答复.md`，本表不替代正式签署。
+
+### 8.2 FR-003：M3 → M2（实测阻抗格式）
+
+| 需求 | 文件/字段 | 用途 | 时点 | 状态 |
+|---|---|---|---|---|
+| R8 | `realized_edge_times.json`：`edge_id,mean_travel_time_s,density,sample_count`，30 s 快照 | MSA 第 2 轮起的路由成本 | G4 正式使用；G1 只定格式 | 格式 `docs/edge_time_exchange.md` v1.0 已由 M2 签署；**M3 于 2026-12-13 回签** |
+
+### 8.3 FR-004：M2 → M3（assign JSON）
+
+| 需求 | 内容 | 状态 |
+|---|---|---|
+| R9 | 按 §5 解析 assign；`mode→sink_id`；`route_id` 拆解；V1–V15 校验 | 本契约已交付；**待 M2 回签“可按此开工”** |
+
+---
+
+## 9. 签署
+
+| 角色 | 姓名 | 确认范围 | 签名 | 日期 | 状态 |
+|---|---|---|---|---|---|
+| M3 起草 | 邓佩 | 输入字段、降级分支、assign JSON v1.0 | 邓佩 | 2026-12-13 | **已签** |
+| M1 数据供方 | 古政然 | F1–F7 可供性与字段映射 | 〔待签〕 | 〔待填〕 | 待签 |
+| M2 消费者 | 刘鑫 | §5 格式可解析、V1–V15 可校验 | 〔待签〕 | 〔待填〕 | 待签 |
+| L0 批准/冻结 | L0 组长 | 冻结 v1.0、登记变更控制 | 〔待签〕 | 〔待填〕 | 待批准 |
+
+> 签署即表示已读本契约、认领对应责任、同意 §7 变更规则。M1/M2 签署前，本文件为 **v1.0-rc1**，不得对外称“已冻结”。
+
+---
+
+## 10. 冻结检查清单（逐项打勾）
+
+- [x] 每个输入字段有字段名、类型、单位、必填性、供方、到位时点
+- [x] 每个缺失分支有明确默认或 fail-fast，且降级有 `code`
+- [x] 输出 8 个 record 字段与 L0 最低内容下限逐字一致
+- [x] `mode → sink_id` 唯一解析规则写明
+- [x] `assign_hash` 规范算法写明
+- [x] 四约束在输出侧的校验（V2/V3/V10/V11/V12）写明
+- [x] 合成数据必须 `synthetic=true`、`data_status=synthetic`
+- [x] 冻结后变更规则与 RFC 流程写明
+- [ ] M1 正式签署（待）
+- [ ] M2 正式签署（待）
+- [ ] L0 批准并登记 v1.0（待）
