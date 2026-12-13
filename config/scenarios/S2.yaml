@@ -1,0 +1,7 @@
+{
+  "scenario_id": "S2",
+  "name": "北门事故",
+  "strategy": "default",
+  "status": "PENDING_DEFINITION",
+  "incident": {"location_hint": "北门", "gate_id": "G_NORTH", "center_node_id": null, "parameter_ref": "config.yaml#incident"}
+}
