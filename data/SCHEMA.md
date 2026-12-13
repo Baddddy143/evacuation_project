@@ -104,6 +104,7 @@ D017 的住宿容量按前台或入口等候空间计。床位配额放入 `assu
 
 ## 补测表
 
-- `gate_walktimes.csv` 每门×每区一行，测量方向为需求区 → 门，待团队确认。`distance_m`、`stair_width_m`、`walk_time_s` 单位分别为 m、m、s。`stairs_up` / `stairs_down` 暂按楼梯级数登记，路线另附梯段数。`slope` 为沿路线净升高 ÷ 水平路程。无楼梯时 `stair_width_m` 无适用值。
+- `gate_walktimes.csv` 每门×每区一行，方向为需求区 → 门。`distance_m`、`stair_width_m`、`walk_time_s` 单位分别为 m、m、s。`stairs_up` / `stairs_down` 暂按楼梯级数登记，路线另附梯段数。`slope` 为沿路线净升高 ÷ 水平路程。无楼梯时 `stair_width_m` 无适用值。
+- D023 的 `reachable` 用文本 `true` / `false`。待建图行留空；`true` 须有距离和时间。`false` 行状态为 `UNREACHABLE`，距离和时间留空，`evidence_ref` 指向同一行 `derivation_inputs` 中的图摘要、可达节点及出边清单，`verification_plan` 记现场复核方式。`UNREACHABLE` 仅用于此矩阵，表示指定图上的拓扑判定。
 - `scripts/derive_gate_walktimes.py` 使用有效基准图的有向最短路线按长度计算。估计行追加 `calculation_status=DERIVED`，路线使用任一 `UNVERIFIED` 节点或边时，整行证据状态仍为 `UNVERIFIED`。`derivation_inputs` 留图版本摘要、图规模、配置指纹前 12 位、速度和边 ID 序列。上下阶、净宽和坡度仍按路线实测记录回填。
 - `guide_points.csv` 记录 `point_id, x, y, standing_staff, coverage_radius_m` 与通用证据字段。30 m 与 2 人/点来自模型配置。点位必须定位并核查实际可站人数，覆盖方式和 `cov_z` 口径与 M3 确认。

@@ -4,7 +4,7 @@ import argparse
 import hashlib
 import json
 import sys
-from collections import defaultdict, deque
+from collections import Counter, defaultdict, deque
 from decimal import Decimal
 from pathlib import Path
 
@@ -20,11 +20,11 @@ def read_json(path):
     return json.loads(path.read_text(encoding="utf-8-sig"), parse_float=Decimal)
 
 
-def read_features(path):
+def read_collection(path):
     collection = read_json(path)
     if collection["type"] != "FeatureCollection" or not isinstance(collection["features"], list):
         raise ValueError(f"Expected a FeatureCollection in {path}")
-    return collection["features"]
+    return collection
 
 
 def numeric(value):
@@ -115,6 +115,9 @@ def parse_edge(feature, nodes, flow, data_width, active_width):
     controlled = properties.get("width_controlled", False)
     if type(controlled) is not bool or (controlled and properties["width"] != data_width):
         raise ValueError("Invalid width_controlled value or source width does not match data_variant")
+    if controlled and (properties.get("ring") is not None or not isinstance(properties.get("derivation_inputs"), dict)
+                       or not properties["derivation_inputs"]):
+        raise ValueError("A width-controlled passage requires indoor source inputs")
     expected = Decimal(properties["width"]) * flow[properties["type"]]
     if properties["capacity"] != expected:
         raise ValueError(f"{properties['edge_id']} capacity {properties['capacity']} != {expected}")
@@ -154,9 +157,39 @@ def graph_stats(nodes, edges):
     exits_connected = (gates == GATE_IDS
                        and gates <= (gates_in_component & from_zones & to_sinks)
                        and zones == ZONE_IDS and zones <= reachable(incoming, gates))
+    type_counts = Counter(node["type"] for node in nodes.values())
+    road_edges = [edge for edge in edges.values()
+                  if nodes[edge["from"]]["type"] == nodes[edge["to"]]["type"] == "road"]
+    indoor_segments = {edge["segment_id"] for edge in edges.values()
+                       if (nodes[edge["from"]]["type"] != "road" or nodes[edge["to"]]["type"] != "road")
+                       and isinstance(edge.get("derivation_inputs"), dict) and edge["derivation_inputs"]}
+    controlled = [edge for edge in edges.values() if edge.get("width_controlled")]
+    controlled_zones = {edge["from"] for edge in controlled if edge["from"] in ZONE_IDS}
     return {"nodes": len(nodes), "edges": len(edges),
             "isolated": sum(not neighbors for neighbors in weak_neighbors.values()),
-            "exits_connected": exits_connected}
+            "exits_connected": exits_connected,
+            "node_types": {kind: type_counts[kind] for kind in sorted(NODE_TYPES)},
+            "outdoor_edges_500m": sum(edge.get("ring") == 500 for edge in road_edges),
+            "outdoor_edges_1000m": sum(edge.get("ring") in (500, 1000) for edge in road_edges),
+            "indoor_physical_segments": len(indoor_segments), "width_controlled_edges": len(controlled),
+            "zones_without_width_controlled_edge": sorted(ZONE_IDS - controlled_zones)}
+
+
+def check_g1_thresholds(stats):
+    counts = stats["node_types"]
+    requirements = (
+        (all(counts.values()), "All seven node types are required"),
+        (stats["nodes"] >= 120 and stats["edges"] >= 330, "D022 requires at least 120 nodes and 330 directed edges"),
+        (stats["isolated"] == 0 and stats["exits_connected"], "Isolated nodes or incomplete directed exit connectivity"),
+        (counts["stair"] >= 16 and counts["corridor"] >= 24 and counts["plaza"] == 4 and counts["sink"] == 5,
+         "Expected at least 16 stair and 24 corridor nodes, four plazas, and five sinks"),
+        (stats["outdoor_edges_500m"] >= 90, "D022 requires at least 90 outdoor edges in the 500 m main ring"),
+        (stats["outdoor_edges_1000m"] >= 150, "D022 requires at least 150 outdoor edges in the 1000 m full ring"),
+        (stats["indoor_physical_segments"] >= 90, "D022 requires at least 90 source-backed indoor or venue access segments"),
+        (stats["width_controlled_edges"] >= 16, "D022 requires at least 16 width-controlled edges"),
+        (not stats["zones_without_width_controlled_edge"], "Every zone needs an outgoing width-controlled passage"),
+    )
+    return [message for passed, message in requirements if not passed]
 
 
 def serialize(value):
@@ -187,22 +220,23 @@ def main():
         data_width = variants["variants"][variants["data_variant"]]
         if not all(numeric(width) and width > 0 for width in (active_width, data_width)):
             raise ValueError("Active and source stand passage widths must be positive")
-        nodes, node_errors = collect_records(read_features(args.data_dir / "nodes.geojson"),
-                                             "node_id", parse_node)
-        edges, edge_errors = collect_records(read_features(args.data_dir / "edges.geojson"),
+        node_collection = read_collection(args.data_dir / "nodes.geojson")
+        edge_collection = read_collection(args.data_dir / "edges.geojson")
+        synthetic = node_collection.get("synthetic", False)
+        if type(synthetic) is not bool or edge_collection.get("synthetic", False) is not synthetic:
+            raise ValueError("Node and edge collections must agree on the synthetic marker")
+        baseline = ROOT / "data" / "processed"
+        if synthetic and (args.data_dir.resolve() == baseline.resolve()
+                          or (args.output and args.output.resolve() == (baseline / "graph.json").resolve())):
+            raise ValueError("Keep synthetic graphs outside the baseline data paths")
+        nodes, node_errors = collect_records(node_collection["features"], "node_id", parse_node)
+        edges, edge_errors = collect_records(edge_collection["features"],
                                              "edge_id", lambda feature: parse_edge(feature, nodes, flow,
                                                                                   data_width, active_width))
         stats = graph_stats(nodes, edges)
+        stats["synthetic"] = synthetic
         print(json.dumps(stats))
-        errors = node_errors + edge_errors
-        if {node["type"] for node in nodes.values()} != NODE_TYPES:
-            errors.append("All seven node types are required")
-        if stats["nodes"] < 120 or stats["edges"] < 400:
-            errors.append("At least 120 nodes and 400 directed edges are required")
-        if stats["isolated"] or not stats["exits_connected"]:
-            errors.append("Isolated nodes or incomplete directed exit connectivity")
-        if not any(edge.get("width_controlled") for edge in edges.values()):
-            errors.append("No stand passage edges marked for the width comparison")
+        errors = node_errors + edge_errors + check_g1_thresholds(stats)
         if errors:
             print("\n".join(errors), file=sys.stderr)
             return 1
@@ -211,6 +245,8 @@ def main():
                      "config_sha256": hashlib.sha256(config_bytes).hexdigest(),
                      "stand_passage_width_variant": variants["active"],
                      "freeze_status": config["freeze_status"]}
+            if synthetic:
+                graph["synthetic"] = True
             args.output.write_text(json.dumps(graph, ensure_ascii=False, default=serialize) + "\n", encoding="utf-8")
     except (OSError, ValueError, KeyError, TypeError) as error:
         print(error, file=sys.stderr)

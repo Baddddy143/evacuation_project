@@ -1,6 +1,13 @@
 {
   "basis": "D020 草案；取公开活动导引所指一侧、OSM 体育场轮廓外的既有步行路网节点作接入参考。体育场实际门槛和至接入点的距离待图纸及踏勘确认。",
   "verification_plan": "G2 前逐门复测实体门槛、楼层、活动日方向、到首个室外路网接点的实际步行线及长度，替换代理锚点并重算等时圈。",
+  "r20_resolution": {
+    "status": "UNVERIFIED",
+    "evidence_ref": "CITIC-SITE;CITIC-2F;CITIC-4F;C2-CONCERT-20261120;OSM-OUTDOOR-20261213;way/692771164",
+    "assumed_value": {"south_access_distinct_points_supported": 1, "inner_gates": "1#、2# 暂共用南侧室外接入参考，实体定位待补"},
+    "sensitivity_range": {"position_envelope_m": [205, 255], "maximum_diagonal_m_approx": 327, "basis": "从 OSM 体育场外轮廓经纬包络边及对角做 Haversine 距离；仅当两门槛均在该外轮廓包络内时适用"},
+    "verification_plan": "取得可配准首层及层间疏散图，核对 1#、2# 标识与实体门槛，分别标注跨层路径和连接到南广场的路线。"
+  },
   "anchors": {
     "G_NORTH": {
       "road_node_id": "OSM_N13801184203",
