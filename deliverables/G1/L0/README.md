@@ -19,6 +19,9 @@
 | `deliverables/G1/L0/G1_口径裁定_2026-12-13.md` | W4 | Q-01 / Q-03 / 原始资料 / 返工提交四项裁定（D016–D019），含 M1 回填清单 |
 | `deliverables/G1/L0/G1_M1_PR1审阅_2026-12-13.md` | W5 | M1 PR #1 逐文件审阅、BLOCKER 3 条、整改 C-1～C-10 |
 | `deliverables/G1/L0/M1_返工提示词_PR1_2026-12-13.md` | W5 | 可直接下发给 M1 的返工单（P0/P1/P2、完成信号、禁止事项） |
+| `deliverables/G1/L0/G1_M1_PR2复验_2026-12-13.md` | W5 | PR #2 复验：P0/P1 关闭、P2 未达标；含 12 项状态表 |
+| `deliverables/G1/L0/G1_M1_PR3复验_2026-12-13.md` | W5 | PR #3 复验：准备性交付；OSM 抽取口径瓶颈证据（548 way → 27 段） |
+| `deliverables/G1/L0/M1_返工提示词_PR2_2026-12-13.md` | W5 | 第二份返工单：建真图、64 格派生、标签对账、流程要求 |
 | `docs/config_freeze_note.md` | W4 | 冻结见证记录（当前为空白模板，明确"未冻结"） |
 | `deliverables/G1/L0/evidence/G1-00_产物存在性审计.txt` | W5 | 产物存在性审计（命令原样输出） |
 | `deliverables/G1/L0/evidence/G1-01_16区人数核算.txt` | W4 / W5 | 16 区人数核算（sum=10000，Z02=300 越界） |
