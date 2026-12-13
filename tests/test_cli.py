@@ -1,5 +1,6 @@
 """从仓库外启动各脚本，防止依赖调用者的工作目录。"""
 
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -55,3 +56,18 @@ def test_bad_arguments_fail_before_simulation(tmp_path, args, expected):
     assert expected in result.stderr
     assert not result.stdout
     assert not list(tmp_path.iterdir())
+
+
+def test_qa_emits_utf8_json_with_gbk_stdout(tmp_path):
+    # 仅在测试子进程模拟 GBK，确保密度单位中的 ² 能原样输出。
+    result = subprocess.run(
+        [sys.executable, "-B", str(SCRIPTS / "qa_group.py"), "--group", "E1"],
+        cwd=tmp_path,
+        capture_output=True,
+        env={**os.environ, "PYTHONIOENCODING": "gbk:strict"},
+        timeout=10,
+    )
+    assert result.returncode == 0, result.stderr
+    report = json.loads(result.stdout.decode("utf-8"))
+    assert "人/m²" in report["checks"]["Q3"]["detail"]
+    assert report["summary"] == {"pass": 5, "fail": 0, "not_implemented": 2}
