@@ -23,7 +23,9 @@ G1 / W1 · M2（SIM）· v1.1 · 适用于 A 评估与 B 调度的单次仿真 �
 
 ## 运行身份与数据来源
 
-[项目台账](https://github.com/Baddddy143/evacuation_project/blob/f376b7c276e88adc8046f1dbf3b99738e68918af/docs/PROJECT_LEDGER.md) 的 D015 和 D017 适用于本版。八项指标的名称和单位保持不变。运行记录另含身份、分组、来源、方案、吸收计数和配置哈希，合计 19 个必填键。`draft_of` 与兼容标记 `synthetic` 为可选键。
+[项目台账](https://github.com/Baddddy143/evacuation_project/blob/f376b7c276e88adc8046f1dbf3b99738e68918af/docs/PROJECT_LEDGER.md) 的 D015 和 D017 适用于本版。八项指标的名称和单位保持不变。运行记录另含身份、分组、来源、方案、吸收计数和配置哈希，合计 19 个必填键。`draft_of`、`run_fingerprint` 与兼容标记 `synthetic` 为可选键。
+
+按 [PR #5 复验](https://github.com/Baddddy143/evacuation_project/pull/5) 的 D021 要求，`config_hash` 为本次实际读取的配置文件原始字节的 SHA-256，默认路径为 `config/config.yaml`。不得转换行尾、移除 BOM 或重新序列化后再计算。合成运行另用 `run_fingerprint` 区分有效图和配置组合。两者均为 64 位小写十六进制。质检使用相同的配置和图复算，任何不一致都拒绝。
 
 | `data_status`（必填） | 记录要求 | 使用边界 |
 | --- | --- | --- |

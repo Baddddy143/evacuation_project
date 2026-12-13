@@ -25,8 +25,8 @@ def invoke(cwd, script, *args):
 @pytest.mark.parametrize(
     ("script", "flags"),
     [
-        ("run_sim.py", ("--graph", "--seed", "--duration", "--group", "--strategy", "--assign", "--dry")),
-        ("qa_group.py", ("--group", "--record")),
+        ("run_sim.py", ("--graph", "--config", "--seed", "--duration", "--group", "--strategy", "--assign", "--dry")),
+        ("qa_group.py", ("--group", "--record", "--config")),
         ("aggregate.py", ("--group",)),
         ("check_config.py", ("--config", "--expect-hash")),
     ],

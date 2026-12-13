@@ -1,5 +1,6 @@
 """W4-2 合成闭环。输出一律重定向到 pytest 的临时目录。"""
 
+from hashlib import sha256
 import json
 from pathlib import Path
 
@@ -97,7 +98,10 @@ def test_cutoffs_and_replay(output_dir):
 def test_control_groups_use_identical_wide_aisle(output_dir):
     original = GRAPH.read_bytes()
     e1, e2, b1 = [json.loads(run(group=g).read_bytes()) for g in ("E1", "E2", "B1")]
-    assert e1["config_hash"] != e2["config_hash"] == b1["config_hash"]
+    expected = sha256((GRAPH.parents[2] / "config/config.yaml").read_bytes()).hexdigest()
+    assert e1["config_hash"] == e2["config_hash"] == b1["config_hash"] == expected
+    assert e1["run_fingerprint"] != e2["run_fingerprint"] == b1["run_fingerprint"]
+    assert e1["T95_s"] != e2["T95_s"]
     assert e2["T95_s"] == b1["T95_s"]
     assert GRAPH.read_bytes() == original
 

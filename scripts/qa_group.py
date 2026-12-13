@@ -12,8 +12,8 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from sim import runner
+from sim.config import DEFAULT_CONFIG, load_config
 from sim.metrics import step_observations
-from sim.synthetic import DT
 
 MINI_GRAPH = Path(__file__).resolve().parents[1] / "tests/fixtures/mini_graph.json"
 
@@ -151,12 +151,13 @@ def check(function, *args):
         return {"status": "fail", "detail": str(exc)}
 
 
-def evaluate(graph, group, seed, duration, saved=None):
+def evaluate(graph, group, seed, duration, saved=None, *, config=DEFAULT_CONFIG):
     """两组共享同一张只读输入图。已保存的记录和轨迹仅用于 Q1–Q6。"""
     from jsonschema import Draft202012Validator
 
+    params = load_config(config, duration=duration)
     runs = {
-        key: runner.evaluate_graph(graph, group=key, seed=seed, duration=duration)
+        key: runner.evaluate_graph(graph, group=key, seed=seed, duration=duration, config=params)
         for key in dict.fromkeys(("E1", "E2", group))
     }
     record, state = runs[group]
@@ -164,11 +165,13 @@ def evaluate(graph, group, seed, duration, saved=None):
         rows = list(step_observations(state))
     else:
         source, rows = saved
-        for key in ("run_id", "group", "config_hash", "data_status"):
+        for key in ("config_hash", "run_id", "group", "data_status"):
             if record[key] != source[key]:
-                raise ValueError(f"{key} 与本次输入不符，请核对原始合成图和记录")
+                raise ValueError(f"{key} 与本次输入不符，请核对 --config、原始合成图和记录")
+        if "run_fingerprint" in source and source["run_fingerprint"] != record["run_fingerprint"]:
+            raise ValueError("run_fingerprint 与本次合成图和配置不符")
         record = source
-    if [row["time_s"] for row in rows] != list(range(0, duration + 1, DT)):
+    if [row["time_s"] for row in rows] != list(range(0, duration + 1, params.dt_s)):
         raise ValueError("轨迹缺步、乱序或未覆盖本次完整时段")
 
     schema = json.loads((runner.RESULTS / "run_record.schema.json").read_text(encoding="utf-8"))
@@ -218,6 +221,8 @@ def build_parser() -> argparse.ArgumentParser:
         allow_abbrev=False,
     )
     parser.add_argument("--graph", type=Path, default=MINI_GRAPH, help="合成图，默认使用 mini_graph.json")
+    parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG,
+                        help="与仿真相同的配置，默认使用仓库的 config/config.yaml")
     target = parser.add_mutually_exclusive_group()
     target.add_argument("--group", choices=("E1", "E2", "B1"), help="在内存中复跑的实验组")
     target.add_argument("--record", type=Path, help="已保存的合成记录，须有同目录 trace.jsonl")
@@ -229,6 +234,8 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+    from jsonschema import ValidationError
+
     saved = None
     try:
         graph = runner.load_graph(args.graph)
@@ -253,7 +260,9 @@ def main(argv: list[str] | None = None) -> int:
             group = args.group or "E1"
             seed = args.seed if args.seed is not None else 1
             duration = args.duration if args.duration is not None else 600
-        report = evaluate(graph, group, seed, duration, saved)
+        report = evaluate(graph, group, seed, duration, saved, config=args.config)
+    except ValidationError as exc:
+        parser.error(f"运行记录不符合 W3 约束 {exc.json_path} {exc.message}")
     except (OSError, KeyError, TypeError, ValueError) as exc:
         parser.error(str(exc))
 

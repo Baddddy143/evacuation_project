@@ -7,10 +7,8 @@ from collections import Counter
 from math import ceil, isfinite
 from random import Random
 
-DT = 5
-SPEED = 1.34
-FLOW = 1.3
-C0 = 0.3
+from .config import RunConfig
+
 GATES = ("G_NORTH", "G_SOUTH", "G_INNER_1", "G_INNER_2")
 MODES = ("metro", "bus", "taxi", "lodging", "home")
 
@@ -24,10 +22,11 @@ def _index(rows, key):
     return result
 
 
-def simulate(graph: dict, seed: int, duration: int) -> dict:
-    """按 5 秒步长采样至截止时刻，返回 W2 所需的完整合成观测。"""
+def simulate(graph: dict, seed: int, duration: int, config: RunConfig) -> dict:
+    """按本次配置的步长采样至截止时刻，返回 W2 所需的完整合成观测。"""
     if graph.get("synthetic") is not True or graph.get("data_status", "synthetic") != "synthetic":
         raise ValueError("G1 stub 只接收 synthetic=true 的合成图")
+    dt = config.dt_s
     population = graph["population"]
     if type(population) is not int or not 0 < population <= 10000:
         raise ValueError("合成人口必须为 1 至 10000 的整数")
@@ -51,7 +50,7 @@ def simulate(graph: dict, seed: int, duration: int) -> dict:
             raise ValueError(f"边长和净宽必须为正的有限数 {key}")
         if edge["from"] not in nodes or edge["to"] not in nodes:
             raise ValueError(f"边引用未知节点 {key}")
-        travel_steps[key] = ceil(length / (SPEED * DT))
+        travel_steps[key] = ceil(length / (config.v0 * dt))
         observed[key] = {"length": length, "width": width, "occupancy": []}
 
     entry = graph["entry_edge_id"]
@@ -83,7 +82,7 @@ def simulate(graph: dict, seed: int, duration: int) -> dict:
 
     # 仅在共同通道出口限流。第 i 人须等到累计通行名额达到 i。
     Random(seed).shuffle(people)
-    quota = edges[entry]["width"] * FLOW * DT
+    quota = edges[entry]["width"] * config.corridor_flow * dt
     active = [
         (travel_steps[entry] + ceil(i / quota) - 1, path, gate, mode)
         for i, (path, gate, mode) in enumerate(people, start=1)
@@ -91,7 +90,7 @@ def simulate(graph: dict, seed: int, duration: int) -> dict:
     by_gate = dict.fromkeys(GATES, 0)
     by_mode = dict.fromkeys(MODES, 0)
     absorbed = []
-    for step in range(duration // DT + 1):
+    for step in range(duration // dt + 1):
         remaining = []
         counts = Counter()
         for due, path, gate, mode in active:
@@ -110,8 +109,8 @@ def simulate(graph: dict, seed: int, duration: int) -> dict:
         absorbed.append(sum(by_gate.values()))
 
     return {
-        "population": population, "dt_s": DT, "duration_s": duration,
-        "zones": zones, "c0": C0, "edges": observed,
+        "population": population, "dt_s": dt, "duration_s": duration,
+        "zones": zones, "c0": config.c0, "edges": observed,
         "absorbed_cumulative": absorbed, "gate_ids": gates,
         "served_by_gate": by_gate, "served_by_mode": by_mode,
     }

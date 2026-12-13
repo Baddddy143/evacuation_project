@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 from . import synthetic
+from .config import DEFAULT_CONFIG, RunConfig, load_config
 from .metrics import compute_metrics, step_observations
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
@@ -61,6 +62,7 @@ def evaluate_graph(
     group: str,
     seed: int,
     duration: int,
+    config: RunConfig,
     strategy: str | None = None,
     assign: Path | None = None,
 ) -> tuple[dict, dict]:
@@ -73,8 +75,6 @@ def evaluate_graph(
         raise NotImplementedError("G1 stub 只支持无事故、无分配的 E1、E2 和 B1 合成测试")
     if type(seed) is not int or seed < 0:
         raise ValueError("随机种子须为非负整数")
-    if type(duration) is not int or not 0 <= duration <= 7200 or duration % synthetic.DT:
-        raise ValueError("时长须在 0 至 7200 秒内且为 5 的倍数")
 
     data = deepcopy(graph)
     try:
@@ -83,16 +83,14 @@ def evaluate_graph(
             for edge in data["edges"]:
                 if edge["edge_id"] == data["entry_edge_id"]:
                     edge["width"] = 5.1
-        state = synthetic.simulate(data, seed, duration)
+        state = synthetic.simulate(data, seed, duration, config)
     except (KeyError, TypeError) as exc:
         raise ValueError(f"合成图字段或引用无效 {exc}") from exc
-    config = {
-        "source": "stub", "graph": data, "dt_s": synthetic.DT,
-        "v0": synthetic.SPEED, "corridor_flow": synthetic.FLOW, "c0": synthetic.C0,
-    }
-    canonical = json.dumps(config, sort_keys=True, separators=(",", ":"), allow_nan=False)
-    digest = sha256(canonical.encode("utf-8")).hexdigest()
-    run_id = f"synthetic_{group}_s{seed}_t{duration}_{digest[:12]}"
+    # 同一份配置可用于多张图。将有效图纳入运行指纹，避免结果目录互相覆盖。
+    inputs = {"source": "stub", "graph": data, "config_hash": config.config_hash}
+    canonical = json.dumps(inputs, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    fingerprint = sha256(canonical.encode("utf-8")).hexdigest()
+    run_id = f"synthetic_{group}_s{seed}_t{duration}_{fingerprint[:12]}"
     record = {
         "run_id": run_id,
         "data_status": "synthetic",
@@ -106,7 +104,8 @@ def evaluate_graph(
         **compute_metrics(state),
         "served_by_gate": state["served_by_gate"],
         "served_by_mode": state["served_by_mode"],
-        "config_hash": digest,
+        "config_hash": config.config_hash,
+        "run_fingerprint": fingerprint,
     }
     schema = json.loads((RESULTS / "run_record.schema.json").read_text(encoding="utf-8"))
     Draft202012Validator(schema).validate(record)
@@ -122,11 +121,13 @@ def run_simulation(
     strategy: str,
     assign: Path | None,
     dry: bool,
+    config: Path = DEFAULT_CONFIG,
 ) -> Path | None:
     """返回通过 W3 校验的运行记录路径。干跑时不写记录并返回 None。"""
+    params = load_config(config, duration=duration)
     record, state = evaluate_graph(
         load_graph(graph), group=group, seed=seed, duration=duration,
-        strategy=strategy, assign=assign,
+        strategy=strategy, assign=assign, config=params,
     )
     payload = json.dumps(record, ensure_ascii=False, indent=2, allow_nan=False)
     if dry:

@@ -3,6 +3,8 @@ A project based on WebGIS
 
 ## 散场 · G1 仿真与实验（M2）
 
+该 fixture 只用于 `run_sim` 回归，不用于 `build_graph.py --check`。默认读取仓库的 `config/config.yaml`，`config_hash` 取该文件原始字节的 SHA-256。使用自定义配置时，仿真与质检须指定同一个 `--config` 文件。
+
 在仓库根目录的 PowerShell 中执行以下命令。首次使用时创建环境并安装依赖，已安装时可从设置 PATH 开始。
 
 ```powershell

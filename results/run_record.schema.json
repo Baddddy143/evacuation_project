@@ -147,7 +147,11 @@
       }
     },
     "config_hash": {
-      "description": "本次运行配置的 SHA-256，须与同一运行的阻抗交换文件一致。",
+      "description": "D021：本次运行所加载 config/config.yaml 的原始字节 SHA-256。显式指定 --config 时以该文件为准，不转换编码或行尾。须与同一运行的阻抗交换文件一致。",
+      "$ref": "#/$defs/sha256"
+    },
+    "run_fingerprint": {
+      "description": "可选的合成输入指纹，按有效图、config_hash 和 source=stub 计算 SHA-256，供区分同一配置下的不同图。",
       "$ref": "#/$defs/sha256"
     },
     "synthetic": {

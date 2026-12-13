@@ -2,11 +2,13 @@
 
 **G1 提供接口契约、合成迷你图仿真和 Q1–Q7 质检。** [迷你图](../../../tests/fixtures/mini_graph.json)含 100 人、3 扇门、2 个汇点和一段下行楼梯。输出仅用于核对数据流和指标，不能据此判断武汉五环体育中心的实际疏散能力。
 
+该 fixture 只用于 `run_sim` 回归，不用于 `build_graph.py --check`。请使用 M1 提供的建图校验样例检查图结构。
+
 ## G1 交付材料
 
 先看[门禁自查表](G1自查表.md)了解第 10、11 项的证据与待办，再按[验收运行记录](验收运行记录.md)逐条复跑。算法范围与待实现事项见[内核设计说明](内核设计说明.md)，上游数据映射见 [M1 字段需求单](../../../docs/data_requirements_M1.md)。
 
-本地版本已按队长台账 D015、D017 对齐。`served_by_gate` 使用 `G_NORTH`、`G_SOUTH`、`G_INNER_1` 和 `G_INNER_2`。`data_status` 必填，允许 `verified`、`unverified` 或 `synthetic`，`draft_of` 可选。本阶段仅执行合成图，不接受真实或未核数据作为输入。
+本版已按 D015、D017 和 PR #5 复验要求 D021 对齐。`served_by_gate` 使用 `G_NORTH`、`G_SOUTH`、`G_INNER_1` 和 `G_INNER_2`。`data_status` 必填，允许 `verified`、`unverified` 或 `synthetic`，`draft_of` 可选。本阶段仅执行合成图，不接受真实或未核数据作为输入。
 
 ## 一次复现
 
@@ -38,9 +40,10 @@ Get-Content -LiteralPath $record -Raw -Encoding utf8 | ConvertFrom-Json | Format
 
 - `results/synthetic/<run_id>/run_record.json` 通过 [W3 Schema](../../../results/run_record.schema.json) 校验后才会写入。合成记录写入 `data_status="synthetic"` 和 `synthetic=true`，不填 `draft_of`。相同组别、种子、时长和配置再次运行会更新同一路径。
 - 同目录的 `trace.jsonl` 每行保存一个时刻的累计吸收人数、在网人数、排队人数、各边人数、峰值密度和当步截断次数。包含 0 秒与终点快照，终点不额外计时。两个输出均由 Git 忽略。
-- `config_hash` 为本次合成图和模型参数的 SHA-256。运行器对有效图、步长、自由步速、走廊比流量、基线服从率和 `source=stub` 按键排序后序列化。组别、种子、时长及校验值前 12 位组成合成运行编号。
+- `config_hash` 是本次加载文件的原始字节 SHA-256。默认使用仓库的 `config/config.yaml`，可用 `--config` 指定其他 JSON 兼容的配置。步长、自由步速、走廊比流量和自发服从率均从文件读取。自定义测试仍须满足 W3 对时间和有效服从率的约束。
+- `run_fingerprint` 取有效图、`config_hash` 与 `source=stub` 的规范化 JSON 的 SHA-256。组别、种子、时长及该指纹前 12 位组成合成运行编号。同一配置下改变图会生成不同的记录目录。
 
-**M2 开发版复查记录**　上方的 600 s 命令以退出码 0 完成，复跑耗时约 0.3042 s。运行编号为 `synthetic_E1_s1_t600_36262d98192f`。从 0 至 600 s 共记录 121 个时刻，末时刻吸收 100 人，网络中与排队均为 0。相同种子两次运行的记录及轨迹分别通过 SHA-256 一致性比对。`pip check` 未发现冲突，`pytest -q` 通过 104 项测试。
+**D021 复查记录**　[demo 与 QA](demo_run.log) · [pytest 日志](pytest_run.log)。　上方的 600 s 命令以退出码 0 完成，复跑耗时约 0.3186 s。运行编号为 `synthetic_E1_s1_t600_c96fce03361c`。从 0 至 600 s 共记录 121 个时刻，末时刻吸收 100 人，网络中与排队均为 0。显式种子 1 与默认种子的 E1 记录相同，E1 和 E2 的轨迹各自与首版一致。`pip check` 未发现冲突，`pytest -q` 通过 122 项测试。
 
 | 合成记录中的指标 | 本次结果 |
 | --- | --- |
@@ -50,7 +53,7 @@ Get-Content -LiteralPath $record -Raw -Encoding utf8 | ConvertFrom-Json | Format
 | 出口基尼系数 | 0.2，三门人数分别为 50、30、20，补零的 `G_INNER_2` 不参与计算 |
 | 引导覆盖率 / 有效服从率 | 0 / 0.3，后者是模型期望 |
 
-旧版存档由 M2 本地保留，未随代码提交。使用新夹具重新运行即可生成新版记录，配置指纹和运行编号随图中门 ID 变化。不要直接编辑旧记录来补字段。新增的未核数据约束见[运行身份与数据来源](../../../docs/metrics_spec.md)，命令行的 `--dry` 仍只校验、不写文件。
+旧版存档由 M2 本地保留，未随代码提交。使用新夹具重新运行即可生成新版记录，运行指纹和运行编号随图中门 ID 变化，配置哈希只随配置文件字节变化。不要直接编辑旧记录来补字段。新增的未核数据约束见[运行身份与数据来源](../../../docs/metrics_spec.md)，命令行的 `--dry` 仍只校验、不写文件。
 
 ## G1 简化范围
 
@@ -66,10 +69,10 @@ Get-Content -LiteralPath $record -Raw -Encoding utf8 | ConvertFrom-Json | Format
 python scripts/qa_group.py --group E1 --seed 1 --duration 600
 ```
 
-复查已保存的运行时，用 `--record` 指向 `run_record.json`，同目录须有 `trace.jsonl`。种子和时长从 G1 合成运行编号还原。自定义合成图需同时传入原来的 `--graph`。脚本会比对配置哈希和完整的 5 秒时间序列，原始记录与轨迹不会被改写。
+复查已保存的运行时，用 `--record` 指向 `run_record.json`，同目录须有 `trace.jsonl`。种子和时长从 G1 合成运行编号还原。若曾指定 `--graph` 或 `--config`，复查时传入相同的图和配置。脚本会核对配置哈希、运行身份和按配置步长采样的完整时间序列，原始记录与轨迹不会被改写。
 
 ```powershell
-python scripts/qa_group.py --record results/synthetic/synthetic_E1_s1_t600_36262d98192f/run_record.json
+python scripts/qa_group.py --record results/synthetic/synthetic_E1_s1_t600_c96fce03361c/run_record.json
 ```
 
 两个入口均向标准输出写 JSON。`checks` 逐项给出 `status` 和 `detail`。`schema_errors` 单列 W3 格式问题，`width_comparison` 给出对照运行编号、实际宽度与 T95。退出码 0 表示没有失败项和格式错误，仍须查看 `not_implemented` 的数量。退出码 1 表示质检失败或格式错误，2 表示参数或证据文件无效。
@@ -103,6 +106,6 @@ Q7 在两种入口下都用同一张合成图、同一种子、同一时长和 `
 | 迷你图、实跑记录及轨迹 | [运行器](../../../sim/runner.py) | [闭环测试](../../../tests/test_runner.py) |
 | 参数与非法输入 | [命令行脚本](../../../scripts/) | [命令行测试](../../../tests/test_cli.py) |
 | Q1–Q7、缺测与失败判定 | [质检入口](../../../scripts/qa_group.py) | [质检测试](../../../tests/test_qa.py) |
-| M2 与 M3 每 30 秒的快照 | [阻抗交换规范](../../../docs/edge_time_exchange.md) | 双方待签，合成轨迹不作为正式 MSA 输入 |
+| M2 与 M3 每 30 秒的快照 | [阻抗交换规范](../../../docs/edge_time_exchange.md) | M2 已确认，M3 待签。合成轨迹不作为正式 MSA 输入 |
 
 四个脚本均支持 `--help`。当前 `aggregate.py` 和 `check_config.py` 仅提供参数入口。
