@@ -91,6 +91,7 @@
 | P-0016 | 2026-12-13 17:35 | L0 | 签收 | M1 | PR #4 `3a9ed96` 阶段签收：裁剪（500 m 41/98、1,000 m 69/158、11 截断点、边界 max 1000.0）与 B 类抽样框（134/438=30.6%）**签收通过**；完整 G1 不签收（`--check` exit 1、室内未接、受控边 0、矩阵 0/64）。裁定 D022（edges 门槛 400→330 + 四条质量约束）、D023（不可达区门组合记法） | `deliverables/G1/L0/G1_M1_PR4_阶段签收_2026-12-13.md` |
 | P-0017 | 2026-12-13 17:50 | L0 | 复验 | M2 | PR #5 `0bd37b8` 第二轮：D021 **整改通过**——`config_hash` 与 `sha256(config/config.yaml)` 逐字节相等（`d5b761c4ac06…`），`run_fingerprint` 独立；M2 已签阻抗契约，M3 待签；新增 1 个 GBK 控制台编码 bug（`qa_group` 遇 `人/m²` 崩溃），修掉即可合并 | `deliverables/G1/L0/G1_M2_PR5复验_第二轮_2026-12-13.md` |
 | P-0018 | 2026-12-13 17:55 | L0 | 复验 | M2 | PR #5 `79060b3` 第三轮：GBK 编码修复验证通过（默认控制台 `qa_group` exit 0，pass 5 / fail 0 / not_implemented 2，无 UnicodeEncodeError）；**合并条件满足**。门禁 #10 可判 PASS，#11 仍缺 M1/M3 签字 | `deliverables/G1/L0/G1_M2_PR5复验_第三轮_2026-12-13.md` |
+| P-0019 | 2026-12-13 18:05 | L0 | 复验 | M1 | PR #4 `c9b5fc9`：D022 门槛在 `build_graph.py` 落地且**三处主动加严**（每区必须有受控边、受控边须带室内 derivation_inputs、synthetic 图禁写基线）；D023 矩阵 `reachable` 列与不可达行落地；S0–S3 在合成图上全部可加载（S1 370→366、北门入边 2→0）。**图未变（69/158 全 road），`--check` 仍 exit 1 → 不能合并** | `deliverables/G1/L0/G1_M1_PR4复验_D022落地_2026-12-13.md` |
 
 ---
 
