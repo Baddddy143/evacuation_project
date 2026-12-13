@@ -92,6 +92,7 @@
 | P-0017 | 2026-12-13 17:50 | L0 | 复验 | M2 | PR #5 `0bd37b8` 第二轮：D021 **整改通过**——`config_hash` 与 `sha256(config/config.yaml)` 逐字节相等（`d5b761c4ac06…`），`run_fingerprint` 独立；M2 已签阻抗契约，M3 待签；新增 1 个 GBK 控制台编码 bug（`qa_group` 遇 `人/m²` 崩溃），修掉即可合并 | `deliverables/G1/L0/G1_M2_PR5复验_第二轮_2026-12-13.md` |
 | P-0018 | 2026-12-13 17:55 | L0 | 复验 | M2 | PR #5 `79060b3` 第三轮：GBK 编码修复验证通过（默认控制台 `qa_group` exit 0，pass 5 / fail 0 / not_implemented 2，无 UnicodeEncodeError）；**合并条件满足**。门禁 #10 可判 PASS，#11 仍缺 M1/M3 签字 | `deliverables/G1/L0/G1_M2_PR5复验_第三轮_2026-12-13.md` |
 | P-0019 | 2026-12-13 18:05 | L0 | 复验 | M1 | PR #4 `c9b5fc9`：D022 门槛在 `build_graph.py` 落地且**三处主动加严**（每区必须有受控边、受控边须带室内 derivation_inputs、synthetic 图禁写基线）；D023 矩阵 `reachable` 列与不可达行落地；S0–S3 在合成图上全部可加载（S1 370→366、北门入边 2→0）。**图未变（69/158 全 road），`--check` 仍 exit 1 → 不能合并** | `deliverables/G1/L0/G1_M1_PR4复验_D022落地_2026-12-13.md` |
+| P-0020 | 2026-12-13 20:45 | L0 | 复验 | M1 | PR #4 `531c6e5`：仅 +2 行文档（R20 共用锚点的影响说明），`nodes/edges` 零改动；`--check` 仍 exit 1（69/158、七类 0、室内 0、受控 0、16 区无受控边）。**连续两轮无可验收增量**，室内建图仍未开工，登记 R22 并设 12-15 18:00 里程碑 | `docs/PROJECT_LEDGER.md` R22 |
 
 ---
 
@@ -120,6 +121,7 @@
 | R19 | 仿真 `config_hash` 与 `config/config.yaml` 脱钩（哈希内存 stub 字典），冻结链在源头断裂 | **已确认** | 高 | 高 | D021：`run_sim` 读 config.yaml 作参数源，`config_hash` = config 文件字节 SHA-256；改完由 L0 现场比对一次 | M2/L0 | 整改中 |
 | R20 | 四门锚点只有 2 个不同参考点（南门与 1#、2# 共用"金山大道侧"），1#/2# 空间无法区分 | **已确认** | 中 | 高 | 1#、2# 内场通道必须各自锚定；否则 S1 关北门的空间意义与 B 段分配收益都会被稀释；12-18 前由 CITIC 图版 + 现场补齐 | M1 | 新开 |
 | R21 | `qa_group.py` 在 GBK 控制台崩溃（`人/m²` 的 `²` 无法编码），门禁证据在默认 Windows 控制台跑不出来 | **已修复** | 中 | 中 | `79060b3` 在 `__main__` 加 `sys.stdout.reconfigure(encoding="utf-8", errors="replace")`；L0 默认控制台复跑 exit 0 | M2 | **已关闭** |
+| R22 | 室内建图连续两轮零增量（`c9b5fc9`、`531c6e5` 均只改工具/文档），`--check` 始终 exit 1；G1 关键路径已压到 12-18 | **已确认** | 高 | 高 | ① 明确"拿到可配准图纸"不是开工前置：允许用 OSM 场馆轮廓 + 三层标高做几何近似，标 `UNVERIFIED` + 核实计划；② 12-15 18:00 里程碑：16 zone + 4 gate 必须进图；③ 逾期 1 个工作日触发范围裁剪评估（D007） | M1 / L0 | 新开 |
 
 ---
 
