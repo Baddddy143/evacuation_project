@@ -7,11 +7,14 @@ import json
 import math
 import re
 import xml.etree.ElementTree as ET
-from collections import Counter
+from collections import Counter, defaultdict
 from decimal import Decimal
 from pathlib import Path
 
+from clip_osm_walkshed import clip_walkshed
 
+
+ROOT = Path(__file__).resolve().parents[1]
 STADIUM_ID = "692771164"
 SOURCE_ID = "OSM-OUTDOOR-20261213"
 SOURCE_URL = "https://www.openstreetmap.org/copyright"
@@ -92,11 +95,12 @@ def osm_record(kind, item):
             "osm_version": item.get("version"), "osm_timestamp": item.get("timestamp")}
 
 
-def build_features(nodes, ways):
+def build_features(nodes, ways, anchor_refs=()):
     refs_count = Counter(ref for _, refs, _ in ways for ref in refs)
     junctions = {ref for ref, count in refs_count.items() if count > 1}
     junctions.update(ref for ref in refs_count if tags(nodes[ref]).get("highway") == "crossing")
     junctions.update(ref for _, refs, _ in ways for ref in (refs[0], refs[-1]))
+    junctions.update(anchor_refs)
     edge_features = []
     connected = set()
     for way, refs, way_tags in ways:
@@ -171,17 +175,56 @@ def candidate_rows(nodes, center, extracted_nodes):
                "verification_plan": "以该地图位置为踏勘参考，在不占用通行空间的侧边核对可站人数、视线及可布设性。"}
 
 
-def write_features(path, features):
+def write_features(path, features, derivation_inputs):
     collection = {"type": "FeatureCollection", "attribution": f"© OpenStreetMap contributors, ODbL 1.0, {SOURCE_URL}",
-                  "features": features}
+                  "derivation_inputs": derivation_inputs, "features": features}
     path.write_text(json.dumps(collection, ensure_ascii=False, separators=(",", ":")) + "\n",
                     encoding="utf-8", newline="\n")
+
+
+def write_audit_sample(path, source_edges, clipped_edges):
+    retained_parts = defaultdict(set)
+    for feature in clipped_edges:
+        inputs = feature["properties"]["derivation_inputs"]
+        refs = inputs["osm_node_ids"]
+        retained_parts[inputs["osm_way_id"]].update(zip(refs, refs[1:]))
+    retained = set()
+    strata = defaultdict(lambda: defaultdict(list))
+    for feature in source_edges:
+        row = feature["properties"]
+        if row["osm_walk_class"] == "B":
+            strata[row["osm_highway"]][row["segment_id"]].append(row)
+            inputs = row["derivation_inputs"]
+            refs = inputs["osm_node_ids"]
+            if any(part in retained_parts[inputs["osm_way_id"]] for part in zip(refs, refs[1:])):
+                retained.add(row["edge_id"])
+    with path.open("w", newline="", encoding="utf-8-sig") as output:
+        writer = csv.writer(output, lineterminator="\n")
+        writer.writerow(("edge_id", "osm_way_id", "highway", "抽样理由", "抽核方式(街景/卫星/实地)", "状态"))
+        for highway, segments in sorted(strata.items()):
+            minimum = math.ceil(sum(map(len, segments.values())) * 0.30)
+            ordered = sorted(segments.values(), key=lambda rows: (
+                not any(row["edge_id"] in retained for row in rows),
+                hashlib.sha256(rows[0]["segment_id"].encode()).hexdigest(),
+            ))
+            count = 0
+            for rows in ordered:
+                for row in rows:
+                    reason = "裁剪后保留段优先" if row["edge_id"] in retained else "裁剪前基线补足分层比例"
+                    writer.writerow((row["edge_id"], row["derivation_inputs"]["osm_way_id"], highway,
+                                     f"{reason}；同一物理段合并踏勘方向",
+                                     "街景核对人行道与过街连续性；缺影像或通行有疑问转实地", "UNVERIFIED"))
+                count += len(rows)
+                if count >= minimum:
+                    break
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--anchors", type=Path, default=ROOT / "data" / "mapping" / "gate_approach_anchors.json")
+    parser.add_argument("--audit-sample", type=Path, help="Write the stratified B-road review list for PR #4")
     parser.add_argument("--generate-guide-points", action="store_true", help="Also generate an optional survey candidate list")
     args = parser.parse_args()
     source = args.source.read_bytes()
@@ -199,10 +242,16 @@ def main():
         if (walk_class(way_tags) and len(refs) >= 2 and all(ref in nodes for ref in refs)
                 and any(distance_m(center, coordinates(nodes[ref])) <= 1_250 for ref in refs)):
             ways.append((way, refs, way_tags))
-    nodes_out, edges_out = build_features(nodes, ways)
+    anchor_data = json.loads(args.anchors.read_text(encoding="utf-8"))
+    anchor_refs = {item["road_node_id"].removeprefix("OSM_N") for item in anchor_data["anchors"].values()}
+    source_nodes, source_edges = build_features(nodes, ways, anchor_refs)
+    nodes_out, edges_out, derivation_inputs = clip_walkshed(source_nodes, source_edges, anchor_data, distance_m)
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    write_features(args.output_dir / "nodes.geojson", nodes_out)
-    write_features(args.output_dir / "edges.geojson", edges_out)
+    write_features(args.output_dir / "nodes.geojson", nodes_out, derivation_inputs)
+    write_features(args.output_dir / "edges.geojson", edges_out, derivation_inputs)
+    if args.audit_sample:
+        _, previous_edges = build_features(nodes, ways)
+        write_audit_sample(args.audit_sample, previous_edges, edges_out)
     if args.generate_guide_points:
         with (args.output_dir / "guide_points.csv").open("x", newline="", encoding="utf-8") as output:
             fields = ["point_id", "x", "y", "standing_staff", "coverage_radius_m", "evidence_ref", "status",
@@ -212,7 +261,10 @@ def main():
             writer.writerows(candidate_rows(nodes, center, nodes_out))
     physical = {edge["properties"]["segment_id"] for edge in edges_out}
     print(json.dumps({"outdoor_nodes": len(nodes_out), "outdoor_edges": len(edges_out),
-                      "physical_segments": len(physical)}))
+                      "physical_segments": len(physical),
+                      "primary_nodes": sum(f["properties"]["ring"] == 500 for f in nodes_out),
+                      "primary_edges": sum(f["properties"]["ring"] == 500 for f in edges_out),
+                      "expansion_boundary_nodes": sum(f["properties"]["boundary"] for f in nodes_out)}))
 
 
 if __name__ == "__main__":
