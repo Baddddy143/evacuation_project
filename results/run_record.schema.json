@@ -1,0 +1,249 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "散场 · G1 单次仿真运行记录",
+  "description": "A 评估与 B 调度共用的运行记录。八项指标遵循 docs/metrics_spec.md。键必须存在，观测无定义时按 W1 写 null 并在运行日志中说明原因。",
+  "$comment": "结构校验之外，运行器须对照本次观测和配置复核 T95_s ≤ T100_s ≤ H、人数守恒、实际门数、有效服从率公式，以及瓶颈边 ID 唯一性、排序与占比合计。Q3 截断次数另记日志。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_id",
+    "data_status",
+    "group",
+    "strategy",
+    "assign_hash",
+    "assign_file",
+    "iterations",
+    "converged",
+    "T95_s",
+    "T100_s",
+    "peak_density",
+    "high_risk_duration_s",
+    "bottleneck_top3",
+    "gate_gini",
+    "guide_coverage",
+    "effective_compliance",
+    "served_by_gate",
+    "served_by_mode",
+    "config_hash"
+  ],
+  "properties": {
+    "run_id": {
+      "description": "本次运行的唯一标识，关联组别、种子和相应的阻抗快照。",
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "data_status": {
+      "description": "D017 数据来源。verified 为已核实数据，unverified 为未核实的联调草稿，synthetic 为合成测试。只有 verified 可进入正式汇总。",
+      "type": "string",
+      "enum": ["verified", "unverified", "synthetic"]
+    },
+    "draft_of": {
+      "description": "可选，指向同一实验的正式 run_id。没有对应编号时省略，不能填写另一份草稿的编号。",
+      "type": "string",
+      "pattern": "\\S",
+      "not": { "pattern": "-dry$" }
+    },
+    "group": {
+      "type": "string",
+      "enum": [
+        "E1", "E2", "E3", "E4", "E5", "E6",
+        "E7", "E8", "E9", "E10", "E11", "E12",
+        "B1", "B2", "B3", "B4"
+      ]
+    },
+    "strategy": {
+      "description": "E1 至 E12 及 B1 使用 default，B2 使用 route，B3 与可选的 B4 使用 route+mode。",
+      "type": "string",
+      "enum": ["default", "route", "route+mode"]
+    },
+    "assign_hash": {
+      "description": "最终送入仿真的分配文件的 SHA-256。未加载方案时为 null。",
+      "anyOf": [
+        { "$ref": "#/$defs/sha256" },
+        { "type": "null" }
+      ]
+    },
+    "assign_file": {
+      "description": "与 assign_hash 对应的分配文件路径。未加载方案时为 null。",
+      "type": ["string", "null"],
+      "pattern": "\\S"
+    },
+    "iterations": {
+      "description": "已完成的分配迭代总轮数。未调用分配器时为 0。",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5
+    },
+    "converged": {
+      "description": "未调用分配器时为 null。已迭代时以实际收敛判据记录布尔值，达到轮数上限不等于收敛。",
+      "type": ["boolean", "null"]
+    },
+    "T95_s": {
+      "description": "累计被汇点吸收人数首次达到初始人口 95% 的时刻，单位 s。未达到或无法确定时为 null。",
+      "$ref": "#/$defs/observedSeconds"
+    },
+    "T100_s": {
+      "description": "全部初始观众被汇点吸收的首个时刻，单位 s。未清空或无法确定时为 null。",
+      "$ref": "#/$defs/observedSeconds"
+    },
+    "peak_density": {
+      "description": "所有行人边和采样时刻的最大受限密度，单位人/m²。",
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 5.4
+    },
+    "high_risk_duration_s": {
+      "description": "至少一条边密度严格大于 4 人/m² 的累计时长，单位 s。同一步只计一次。",
+      "$ref": "#/$defs/observedSeconds"
+    },
+    "bottleneck_top3": {
+      "description": "按全网通行人时占比降序排列，同占比按 edge_id 升序。无人占边时为空数组，缺测时为 null。",
+      "type": ["array", "null"],
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/bottleneck" }
+    },
+    "gate_gini": {
+      "description": "按已吸收者首次出场的门计算。四门上限为 0.75，实际建模 m 门时上限为 (m−1)/m，补零占位门不参与计算。",
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 0.75
+    },
+    "guide_coverage": {
+      "description": "被引导点覆盖的去重人数占初始人口的比例。",
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "effective_compliance": {
+      "description": "基线 c₀ 为 0.3。人口加权的模型期望等于 0.3 + 0.7 × guide_coverage，实际服从比例另作 Q12 检查。",
+      "type": ["number", "null"],
+      "minimum": 0.3,
+      "maximum": 1
+    },
+    "served_by_gate": {
+      "description": "已吸收者按首次出场的门归属，单位人。按 D015 依次为北门、南门、1 号和 2 号内场通道。未使用的门与迷你图占位门填 0。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["G_NORTH", "G_SOUTH", "G_INNER_1", "G_INNER_2"],
+      "properties": {
+        "G_NORTH":  { "$ref": "#/$defs/people" },
+        "G_SOUTH":  { "$ref": "#/$defs/people" },
+        "G_INNER_1": { "$ref": "#/$defs/people" },
+        "G_INNER_2": { "$ref": "#/$defs/people" }
+      }
+    },
+    "served_by_mode": {
+      "description": "已吸收者按最终汇点类别归属，单位人。合计须与 served_by_gate 一致。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["metro", "bus", "taxi", "lodging", "home"],
+      "properties": {
+        "metro":   { "$ref": "#/$defs/people" },
+        "bus":     { "$ref": "#/$defs/people" },
+        "taxi":    { "$ref": "#/$defs/people" },
+        "lodging": { "$ref": "#/$defs/people" },
+        "home":    { "$ref": "#/$defs/people" }
+      }
+    },
+    "config_hash": {
+      "description": "本次运行配置的 SHA-256，须与同一运行的阻抗交换文件一致。",
+      "$ref": "#/$defs/sha256"
+    },
+    "synthetic": {
+      "description": "兼容标记。若存在，须与 data_status 一致。G1 合成运行显式写 true，存放在 results/synthetic/。",
+      "type": "boolean"
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "data_status": { "const": "synthetic" } } },
+      "then": { "properties": { "synthetic": { "const": true } } },
+      "else": { "properties": { "synthetic": { "const": false } } }
+    },
+    {
+      "if": { "properties": { "data_status": { "const": "unverified" } } },
+      "then": {
+        "properties": { "run_id": { "pattern": "\\S.*-dry$" } }
+      },
+      "else": {
+        "properties": { "run_id": { "not": { "pattern": "-dry$" } } }
+      }
+    },
+    {
+      "if": { "properties": { "data_status": { "const": "verified" } } },
+      "then": { "not": { "required": ["draft_of"] } }
+    },
+    {
+      "if": { "properties": { "group": { "enum": ["B2", "B3", "B4"] } } },
+      "then": {
+        "properties": {
+          "assign_hash": { "type": "string" },
+          "assign_file": { "type": "string" },
+          "iterations": { "minimum": 1 },
+          "converged": { "type": "boolean" }
+        },
+        "if": { "properties": { "group": { "const": "B2" } } },
+        "then": { "properties": { "strategy": { "const": "route" } } },
+        "else": { "properties": { "strategy": { "const": "route+mode" } } }
+      },
+      "else": {
+        "properties": {
+          "strategy": { "const": "default" },
+          "assign_hash": { "type": "null" },
+          "assign_file": { "type": "null" },
+          "iterations": { "const": 0 },
+          "converged": { "type": "null" }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "T95_s": { "type": "null" } } },
+      "then": { "properties": { "T100_s": { "type": "null" } } }
+    },
+    {
+      "if": { "properties": { "peak_density": { "type": "number", "maximum": 4 } } },
+      "then": { "properties": { "high_risk_duration_s": { "enum": [0, null] } } }
+    },
+    {
+      "if": { "properties": { "guide_coverage": { "type": "null" } } },
+      "then": { "properties": { "effective_compliance": { "type": "null" } } }
+    }
+  ],
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "observedSeconds": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "maximum": 7200,
+      "multipleOf": 5
+    },
+    "people": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "bottleneck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["edge_id", "travel_time_share"],
+      "properties": {
+        "edge_id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "travel_time_share": {
+          "description": "该边占全部行人边通行人时的比例。",
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        }
+      }
+    }
+  }
+}
