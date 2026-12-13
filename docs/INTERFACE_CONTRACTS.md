@@ -1,0 +1,139 @@
+# 接口契约总表（INTERFACE_CONTRACTS）
+
+| 项 | 内容 |
+|---|---|
+| 版本 | **v0.1（草稿登记版）** |
+| 建立日期 | 2026-12-13 |
+| 维护人 | L0 组长（唯一可写人） |
+| 适用范围 | G1 数据基线冻结期至 G2 启动；G1 结束时三份契约必须达到 v1.0「冻结」 |
+| 关联门禁 | 第 4、5、6、7、10、11、12 项 |
+
+> 本文件是**契约登记与变更控制**的总表，不是契约正文。契约正文由起草人维护；L0 只登记责任人、冻结时点、状态与变更审批。
+> 规则：**谁起草、谁维护正文；谁冻结、谁批准变更**。冻结后字段名、单位、空值语义不得改名。
+
+---
+
+## 0. 登记状态审计（2026-12-13，L0）
+
+| 检查 | 结果 | 证据 |
+|---|---|---|
+| IC-GRAPH-01 正文 | **未落盘**（`data/SCHEMA.md` 不存在） | `G1-00_产物存在性审计.txt` §1 |
+| IC-RESULTS-01 正文 | **未落盘**（`results/run_record.schema.json`、`docs/metrics_spec.md`、`docs/kernel_api.md` 均不存在） | 同上 |
+| IC-ASSIGN-01 正文 | **未落盘**（`docs/assign_contract.md` 等均不存在） | 同上 |
+| 需求单 FR-001～FR-004 | **均为"待回复"**，无一条有供方回复 | 本文件 §4 |
+| 签署区 | **0 签字**（三份契约起草人/消费者/冻结签署全部〔待签〕） | 本文件 §5 |
+
+**结论**：三份契约全部停留在 **v0.1 草稿**，不具备冻结条件；门禁第 11 项因此判 **FAIL**（预审）。
+**L0 已规定的口径冲突（待起草人落笔前解决）**：门 ID 编码 `{N,S,G1,G2}` 中的 `G1/G2` 与阶段名"G1"同名，须在 IC-RESULTS-01 冻结前按 Q-02 裁定（见 `deliverables/G1/L0/G1_口径评审记录.md` §2）。
+
+---
+
+## 1. 契约总表
+
+| 契约ID | 契约名称 | 起草人 | 消费者 | 冻结时点 | 当前版本 | 状态 | 变更审批 | 载体文件 | 关联门禁项 |
+|---|---|---|---|---|---|---|---|---|---|
+| **IC-GRAPH-01** | 图数据契约（graph） | M1 古政然 | M2、M3 | 2026-12-18 18:00 | v0.1 | 草稿 | L0 批准；数据字段变更需 M1 会签 + M2/M3 影响评估 | `data/SCHEMA.md`、`data/processed/nodes.geojson`、`data/processed/edges.geojson`、`data/processed/sinks.csv`、`data/processed/gate_walktimes.csv` | 4、5、6、7、12 |
+| **IC-RESULTS-01** | 运行记录契约（results） | M2 刘鑫 | M3、L0 | 2026-12-17 12:00 | v0.1 | 草稿 | L0 批准；字段变更需 M2 起草 + M3 会签 | `results/run_record.schema.json`、`docs/metrics_spec.md`、`docs/kernel_api.md` | 10、12 |
+| **IC-ASSIGN-01** | 分配契约（assign） | M3 邓佩 | M2、L0 | 2026-12-17 18:00 | v0.1 | 草稿 | L0 批准；字段变更需 M3 起草 + M1/M2 会签 | `docs/assign_contract.md`、`docs/assign_model.md`、assign JSON 字段定义 | 11、12 |
+
+**状态取值**：草稿 → 评审中 → 冻结（v1.0）→ 变更中（v1.x）。三份契约当前均为**草稿**，冻结前不得作为"已定稿"对外引用。
+
+---
+
+## 2. 契约登记卡
+
+### 2.1 IC-GRAPH-01 图数据契约
+
+| 项 | 内容 |
+|---|---|
+| 目的 | 定义 M2 仿真内核与 M3 分配器读取的图、需求区、汇点、步行时间数据 |
+| 供方 | M1 |
+| 需方 | M2（边/节点/汇点字段）、M3（门能力、汇点容量与服务率、门到汇点步行时间） |
+| 正文位置 | `data/SCHEMA.md`（v0.1）；数据字典 `docs/DATA_DICTIONARY_v1.0.md` |
+| L0 规定的**最低内容下限** | ① 节点：`id,type,x,y,level,is_exit`；② 边：`id,from,to,width,length,type,slope,direction,capacity`；③ 汇点：`sink_id,type,x,y,capacity,service_rate,batch_size,headway,status`；④ 需求区：`zone_id,pop,level,default_gate`；⑤ 步行时间：`gate_id,zone_id,distance_m,stairs_up,stairs_down,stair_width_m,slope,walk_time_s,status` |
+| 单位与空值 | 长度 m、时间 s、容量 人/s 或 人、比流量 人/(m·s)；**必填字段不得为空**，未知值用 `UNVERIFIED` + 假定值表达，不得留空 |
+| 冻结判据 | 字段名/类型/单位/必填性经 M2、M3 确认；`build_graph.py --check` 通过；M1 在本文档签署 |
+| 变更影响 | 字段增删或改名 → M2 解析、M3 分配输入同时返工；G1 冻结后一律走变更流程 |
+
+### 2.2 IC-RESULTS-01 运行记录契约
+
+| 项 | 内容 |
+|---|---|
+| 目的 | 定义一次仿真的结构化运行记录，使 A 段结论可追溯、可复算 |
+| 供方 | M2 |
+| 需方 | M3（MSA 迭代取实测阻抗与 T95）、L0（门禁与结论核验） |
+| 正文位置 | `results/run_record.schema.json`（JSON Schema）；`docs/metrics_spec.md`；`docs/kernel_api.md` |
+| L0 规定的**最低内容下限** | `run_id, group, strategy, assign_hash, assign_file, iterations, converged, T95_s, peak_density, gate_gini, guide_coverage, effective_compliance, served_by_gate{N,S,G1,G2}, served_by_mode{metro,bus,taxi,lodging,home}, config_hash` |
+| 单位与空值 | 时间 s、密度 人/m²、比例 0–1；`config_hash` 必填且为 64 位十六进制 |
+| 冻结判据 | schema 能校验 demo 输出；字段与 `metrics_spec.md` 一一对应；A 段 `strategy=default`；M2 在本文档签署 |
+| 变更影响 | 字段改名 → M3 迭代与历史结果对比失效；`config_hash` 语义变化 → 红线 RL-3 |
+
+### 2.3 IC-ASSIGN-01 分配契约
+
+| 项 | 内容 |
+|---|---|
+| 目的 | 定义分配器输入（谁供、何时有、缺了怎么办）与输出分配方案 JSON，供 M2 做带方案仿真 |
+| 供方 | M3（正文）；M1（数据字段）、M2（实测阻抗格式） |
+| 需方 | M2（按 assign 方案仿真）、L0（答辩口径） |
+| 正文位置 | `docs/assign_contract.md`、`docs/assign_model.md` |
+| L0 规定的**最低内容下限** | 输入：分区人口、分区默认出口、门通行能力、汇点容量与服务率、门到汇点步行时间、区到门步行时间、默认路径步行时间；输出：`zone_id,gate_id,route_id,mode,flow,guide_point,guide_count,compliance` |
+| 单位与空值 | 人数 人、时间 s、能力 人/s；缺失字段必须有**显式降级分支**，不得静默默认 |
+| 冻结判据 | 每个字段可指到供方与时点；M1、M2、M3 三方签署；G1 后字段名冻结 |
+| 变更影响 | 输出字段变更 → M2 带方案仿真与 G4 结论返工；输入字段变更 → 上游 M1 返工 |
+
+---
+
+## 3. 变更控制流程（冻结后适用）
+
+```
+提出（任何人） → 填《契约变更单》 → 影响评估（受影响方 1 个工作日内）
+→ L0 批准/驳回 → 版本 +0.1（草稿期）/ +1（冻结后大改）→ 更新本表 → 通知下游 → 旧版本留档
+```
+
+- **草稿期（v0.x）**：起草人可自行升版本，但每次升版须在本表"当前版本"列更新并通知消费者。
+- **冻结后（v1.0+）**：任何字段名、单位、空值语义变更均须 L0 批准；未批准变更视为无效，下游有权拒接。
+- **紧急变更**：允许先口头（站会）同步、24 小时内补书面；未补书面按未批准处理。
+- **变更单编号**：`RFC-IC-{契约编号}-{NN}`；在下方登记。
+
+### 变更登记表
+
+| 变更单号 | 契约ID | 提出人 | 变更内容 | 影响评估 | 批准人 | 批准日期 | 新版本 |
+|---|---|---|---|---|---|---|---|
+| 〔暂无〕 | — | — | — | — | — | — | — |
+
+---
+
+## 4. 字段需求单登记
+
+> 需求单是"消费方要字段、供方回复能否提供"的凭据；门禁第 11 项要求分配器输入契约与字段需求单有 M1、M2（及起草方 M3）签字行。
+
+| 需求单号 | 提出人 | 接收人 | 需求内容 | 回复（能/不能/替代） | 状态 | 证据 |
+|---|---|---|---|---|---|---|
+| FR-001 | M2 | M1 | 边 `width/length/type/slope/direction/capacity`；节点 `type/level/coordinate/is_exit`；汇点 `capacity/service_rate/batch_size/headway`；需求区人口与层 | 〔待回复〕 | 待回复 | `docs/data_requirements_M1.md` |
+| FR-002 | M3 | M1 | 出口通行能力表、汇点容量与服务率、门到汇点步行时间、区到门步行时间、默认路径步行时间 | 〔待回复〕 | 待回复 | `docs/assign_contract.md` |
+| FR-003 | M3 | M2 | 每 30 s 实测阻抗快照：`edge_id, mean_travel_time_s, density, sample_count` | 〔待回复〕 | 待回复 | `docs/edge_time_exchange.md` |
+| FR-004 | M2 | M3 | assign JSON 输出格式（`zone_id,gate_id,route_id,mode,flow,guide_point,guide_count,compliance`） | 〔待回复〕 | 待回复 | `docs/assign_contract.md` |
+
+---
+
+## 5. 签署区
+
+> 签署即表示：已读本契约总表、认领对应契约的起草/消费责任、同意变更控制规则。签署行必须有姓名与日期。
+
+| 契约ID | 起草人签署 | 消费者签署 | L0 登记 | 冻结签署（v1.0） |
+|---|---|---|---|---|
+| IC-GRAPH-01 | M1 古政然：〔待签〕 日期：〔待填〕 | M2 刘鑫：〔待签〕 M3 邓佩：〔待签〕 | L0：〔待签〕 | 〔待填〕 |
+| IC-RESULTS-01 | M2 刘鑫：〔待签〕 日期：〔待填〕 | M3 邓佩：〔待签〕 | L0：〔待签〕 | 〔待填〕 |
+| IC-ASSIGN-01 | M3 邓佩：〔待签〕 日期：〔待填〕 | M1 古政然：〔待签〕 M2 刘鑫：〔待签〕 | L0：〔待签〕 | 〔待填〕 |
+
+---
+
+## 6. L0 冻结检查清单（每份契约冻结时逐项打勾）
+
+- [ ] 字段名、类型、单位、必填性齐全，无"待定"
+- [ ] 空值/未知值语义明确（`UNVERIFIED` + 假定值，非留空）
+- [ ] 至少一个真实样例（demo 输出或手工样例）可被 schema/解析器接受
+- [ ] 消费方（M2/M3）书面确认"可按此开工"
+- [ ] 变更控制条款已写入正文
+- [ ] 本表"状态"改为「冻结」、版本改为 v1.0、冻结时点填写实际时间
+- [ ] 冻结版本哈希记入 `docs/config_freeze_note.md` 或本表附注

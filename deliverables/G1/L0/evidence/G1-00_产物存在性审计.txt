@@ -1,0 +1,83 @@
+# G1-00 产物存在性审计（预审证据）
+
+| 项 | 内容 |
+|---|---|
+| 记录人 | L0 组长 |
+| 执行时点 | 2026-12-13 11:44（Asia/Shanghai） |
+| 执行环境 | Windows / PowerShell 7，仓库根目录 `D:\Course_Exercise\evacuation_project` |
+| 用途 | G1 门禁**预审**（2026-12-13）证据；正式门禁评审（2026-12-25）必须重跑本审计并覆盖本文件 |
+| 结论 | **上游产物 0/17 存在**；G1 门禁 12 项均无证据可核 |
+
+## 1. 关键产物逐项存在性
+
+命令（原样）：
+
+```powershell
+'data\SCHEMA.md','config\config.yaml','config\config.sha256','scripts\build_graph.py','scripts\run_sim.py','results\run_record.schema.json','tests\fixtures\mini_graph.json','proto\assign_proto.py' | % { '{0} {1}' -f (Test-Path -LiteralPath $_), $_ }
+```
+
+输出（原样粘贴）：
+
+```
+False data\SCHEMA.md
+False config\config.yaml
+False config\config.sha256
+False scripts\build_graph.py
+False scripts\run_sim.py
+False results\run_record.schema.json
+False tests\fixtures\mini_graph.json
+False proto\assign_proto.py
+```
+
+## 2. 顶层目录存在性
+
+命令（原样）：
+
+```powershell
+'data','config','results','tests','proto','sim','scripts','frozen\G1','deliverables\G1\L0' | % { if (Test-Path -LiteralPath $_) { 'EXISTS ' + $_ } else { 'MISSING ' + $_ } }
+```
+
+输出（原样）：
+
+```
+MISSING data
+MISSING config
+MISSING results
+MISSING tests
+MISSING proto
+MISSING sim
+EXISTS scripts
+EXISTS frozen\G1
+EXISTS deliverables\G1\L0
+```
+
+> 说明：`scripts/`、`frozen/G1/`、`deliverables/G1/L0/` 为空目录，不含任何脚本或产物文件。
+
+## 3. 仓库现有文件全量清单
+
+命令：`Get-ChildItem -Recurse -Force -File`（已排除 `.git/`；本清单为 11:44 快照，11:50 之后新增的 L0 管理件不属于本次审计对象）
+
+```
+.gitignore
+LICENSE
+README.md
+deliverables\G1\G1_任务提示词_四人.md
+deliverables\G1\G1_门禁验收单.md
+docs\config_freeze_note.md
+docs\INTERFACE_CONTRACTS.md
+docs\PROJECT_LEDGER.md
+docs\散场_15组实验执行手册V0.2.docx
+docs\散场_总体方案交接.md
+docs\散场_技术方案V0.2_评估与调度.docx
+```
+
+## 4. 预审结论（可复核）
+
+1. M1 侧产物全部缺失：`data/`、`config/` 整个目录不存在，`scripts/build_graph.py` 不存在。
+2. M2 侧产物全部缺失：`sim/`、`tests/`、`results/` 不存在，`run_sim.py` 不存在。
+3. M3 侧产物全部缺失：`proto/` 不存在。
+4. 现存 11 个文件均为**设计文档与 L0 管理件**，不含可被判定的数据、代码或运行记录。
+
+因此：G1 门禁 12 项在本时点**全部无证据路径**，按《G1_门禁验收单》§8 第 2 条与门禁判定规则，逐项判 `FAIL`（证据缺失），整单 `打回`。
+
+> 复跑命令（任何人可在任意时点复核）：打开仓库根目录，执行 §1、§2 两条命令，比对输出。
