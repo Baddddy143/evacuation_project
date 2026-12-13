@@ -93,6 +93,7 @@
 | P-0018 | 2026-12-13 17:55 | L0 | 复验 | M2 | PR #5 `79060b3` 第三轮：GBK 编码修复验证通过（默认控制台 `qa_group` exit 0，pass 5 / fail 0 / not_implemented 2，无 UnicodeEncodeError）；**合并条件满足**。门禁 #10 可判 PASS，#11 仍缺 M1/M3 签字 | `deliverables/G1/L0/G1_M2_PR5复验_第三轮_2026-12-13.md` |
 | P-0019 | 2026-12-13 18:05 | L0 | 复验 | M1 | PR #4 `c9b5fc9`：D022 门槛在 `build_graph.py` 落地且**三处主动加严**（每区必须有受控边、受控边须带室内 derivation_inputs、synthetic 图禁写基线）；D023 矩阵 `reachable` 列与不可达行落地；S0–S3 在合成图上全部可加载（S1 370→366、北门入边 2→0）。**图未变（69/158 全 road），`--check` 仍 exit 1 → 不能合并** | `deliverables/G1/L0/G1_M1_PR4复验_D022落地_2026-12-13.md` |
 | P-0020 | 2026-12-13 20:45 | L0 | 复验 | M1 | PR #4 `531c6e5`：仅 +2 行文档（R20 共用锚点的影响说明），`nodes/edges` 零改动；`--check` 仍 exit 1（69/158、七类 0、室内 0、受控 0、16 区无受控边）。**连续两轮无可验收增量**，室内建图仍未开工，登记 R22 并设 12-15 18:00 里程碑 | `docs/PROJECT_LEDGER.md` R22 |
+| P-0021 | 2026-12-14 00:20 | L0 | 复验 | M3 | PR #7 `d3a99d0` 复验：`assign_proto --demo` exit 0（320 变量、Σ=10,000、C1–C4 全过、31 ms、整数化守恒）、`--infeasible` 走三降级且不写方案、`detour_check` 三态与 1.2 边界正确、`coverage` 边界精确、`sensitivity` ±20% 出 CSV/SVG；全程 `synthetic=true`。**有条件通过**：越界改 L0 总表（D024）+ 需补「B 段收益上界」论证（allowed 81/320） | `deliverables/G1/L0/G1_M3_PR7复验_2026-12-14.md` |
 
 ---
 
@@ -152,6 +153,7 @@
 | D021 | 2026-12-13 | `config_hash` 语义 | `run_sim` 必须加载 `config/config.yaml` 作为参数来源（dt/v0/corridor 比流量/c0），不得在代码里硬编码冻结参数；`config_hash` 定义为**运行所加载 config 文件的字节 SHA-256**，与门禁第 8 项、红线 RL-3 的冻结哈希同源；原"运行配置指纹"改名 `run_fingerprint`（可选）或删除；schema 的 `config_hash` description 写明该定义 | 现行实现哈希的是内存 stub 字典，与 `config.yaml` 脱钩，冻结链在源头就断了 | M2 改，L0 复验 | L0 |
 | D022 | 2026-12-13 | 第 4 项规模门槛修订 | 计数口径 = **1,000 m 全层模型图**（户外 + 室内）；`edges ≥400` 修订为 **≥330**，`nodes ≥120` 不变；同时新增四条质量约束：七类齐/isolated=0/四门连通、`width_controlled ≥16`、户外 1,000 m 层 ≥150 边、室内 ≥90 物理段（≈180 边）、500 m 主圈 ≥90 边。依据：户外实测 158 边 + 室内真实粒度 180–210 边 = 338–368 < 400，在 500/1,000 m 缓冲内不可达；扩范围或按长度切段均已被禁 | 400 是自定分辨率代理指标，不是结论本身；修订一个数字同时新增四条质量约束，属按证据校正而非为赶工放松 | M1 执行，L0 复验 | L0 |
 | D023 | 2026-12-13 | 不可达区—门组合 | `gate_walktimes.csv` 保留 64 行；新增 `reachable` 列，`false` 时 `distance_m`/`walk_time_s` 留空、`status=UNREACHABLE`、必须附不可达证据与现场复核计划；M3 分配器对 `reachable=false` 直接置 `x=0`，**不得用大 M 罚函数**；M2 的 `qa_group` 遇到 `UNREACHABLE` 跳过而非报错 | 结构完整性不能被"不可达"破坏；大 M 会污染对偶与灵敏度 | M1 出表，M3 改契约 | L0 |
+| D024 | 2026-12-14 | 契约总表写入权 | `docs/INTERFACE_CONTRACTS.md` 仍为 L0 唯一可写。成员可在 PR 中**追加式**提交状态更新与本人签字（不改动既有快照段落），由 L0 复核后落盘；直接改写正文、替换整表、或未经 L0 复核自行升版本，一律打回。M3 在 PR #7 的追加（IC-ASSIGN-01 → v1.0-rc1、FR 状态、§5 签字）内容属实、无冲突，**本次接受** | 三人各自改写总表会造成契约状态分裂；但完全禁止又会让签字流程空转 | M1/M2/M3 遵守 | L0 |
 
 ---
 
