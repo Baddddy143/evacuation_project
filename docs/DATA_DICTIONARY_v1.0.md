@@ -33,3 +33,14 @@ python -B scripts/load_scenario.py S1
 ```
 
 S1 打印边数、被删除的边 ID、北门入边数量前后对比。关闭北门时删除所有与北门相接的有向边，保留节点用于追溯。S2/S3 采用已记录的事故模型参数，具体中心节点与仿真交接方式待确认。字段冻结和 G1 完成验收见 [数据基线说明](../deliverables/G1/M1/数据基线说明.md)。
+
+## 复算区到门步行时间
+
+四门和 16 区完整接入基准图后，显式指定临时输出。脚本在所有 64 对均可达、配置指纹一致时生成距离、自由流步行时间、速度敏感性及路径证据。
+
+```powershell
+$walk = Join-Path ([IO.Path]::GetTempPath()) ('g1-gate-walktimes-' + [guid]::NewGuid().ToString('N') + '.csv')
+python -B scripts/derive_gate_walktimes.py --graph data/processed/graph.json --output $walk
+```
+
+原始行的楼梯级数、梯宽和坡度仍按实测核对。路径量测的算法状态记录为 `DERIVED`。只要任一经过的节点或边尚待核验，整行证据状态保持 `UNVERIFIED`。
