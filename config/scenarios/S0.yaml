@@ -1,0 +1,7 @@
+{
+  "scenario_id": "S0",
+  "name": "理想",
+  "strategy": "default",
+  "status": "READY_FOR_GRAPH",
+  "closed_gate_ids": []
+}
