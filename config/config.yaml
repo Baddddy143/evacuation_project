@@ -1,0 +1,31 @@
+{
+  "phase": "G1",
+  "freeze_status": "DRAFT",
+  "strategy": "default",
+  "audience": 10000,
+  "zone_group_audience": {
+    "vip_boxes": 400,
+    "floor_vip": 300,
+    "floor_a": 800,
+    "floor_b": 700,
+    "tier_1": 4200,
+    "tier_2": 3600
+  },
+  "dt_s": 5,
+  "duration_s": 7200,
+  "walking_speed_m_s": {"v0": 1.34, "sigma_approx": 0.2},
+  "flow_per_m_s": {"corridor": 1.3, "door": 1.2, "stair_up": 1.0, "stair_down": 0.9},
+  "density_people_per_m2": {"max": 5.4, "risk_threshold": 4},
+  "network_distance_budget_m": {"main": 500, "extended": 1000},
+  "stand_passage_width_m": {
+    "variants": {"pre_2024": 1.5, "post_2024": 5.1},
+    "data_variant": "post_2024",
+    "active": "post_2024",
+    "evidence_ref": "A-WIDTH"
+  },
+  "metro": {"headway_s": [240, 300], "people_per_train": [1200, 1500]},
+  "taxi": {"headway_s_per_berth": [40, 60], "people_per_car": [1.5, 2]},
+  "guidance": {"c0": 0.3, "c0_sensitivity": [0.1, 0.5], "coverage_radius_m": 30, "staff_per_point": 2},
+  "incident": {"start_s": 60, "initial_radius_m": 10, "spread_m_s": 1.5, "max_radius_m": 80},
+  "max_detour_fraction": 0.2
+}

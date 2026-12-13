@@ -1,0 +1,7 @@
+{
+  "scenario_id": "S3",
+  "name": "内场事故",
+  "strategy": "default",
+  "status": "PENDING_DEFINITION",
+  "incident": {"location_hint": "内场", "center_node_id": null, "parameter_ref": "config.yaml#incident"}
+}

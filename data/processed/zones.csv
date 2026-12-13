@@ -1,0 +1,17 @@
+zone_id,zone_name,seats,status,evidence_ref,derivation_formula,derivation_inputs,assumed_value,sensitivity_range,verification_plan
+Z01,贵宾包厢,400,UNVERIFIED,PROJECT-HANDOFF,,,"{""seats"":400}","{""seats"":null}",核对原始分区编号、方位与场次可用座位，按 L0 签收口径重算情景人数。
+Z02,内场 VIP,300,UNVERIFIED,PROJECT-HANDOFF,,,"{""seats"":300}","{""seats"":null}",核对 VIP 原始席位、空间边界和 Z02=300 对 W2 下限的裁定。
+Z03,内场 A,800,UNVERIFIED,PROJECT-HANDOFF,,,"{""seats"":800}","{""seats"":null}",核对原始分区编号、方位与场次可用座位，按 L0 签收口径重算情景人数。
+Z04,内场 B,700,UNVERIFIED,PROJECT-HANDOFF,,,"{""seats"":700}","{""seats"":null}",核对原始分区编号、方位与场次可用座位，按 L0 签收口径重算情景人数。
+Z05,一层北 A,750,UNVERIFIED,PROJECT-HANDOFF,,,"{""seats"":750}","{""seats"":null}",核对原始分区编号、方位与场次可用座位，按 L0 签收口径重算情景人数。
+Z06,一层东 A,750,UNVERIFIED,PROJECT-HANDOFF,,,"{""seats"":750}","{""seats"":null}",核对原始分区编号、方位与场次可用座位，按 L0 签收口径重算情景人数。
+Z07,一层南 A,700,UNVERIFIED,PROJECT-HANDOFF,,,"{""seats"":700}","{""seats"":null}",核对原始分区编号、方位与场次可用座位，按 L0 签收口径重算情景人数。
+Z08,一层西 B,750,UNVERIFIED,PROJECT-HANDOFF,,,"{""seats"":750}","{""seats"":null}",核对原始分区编号、方位与场次可用座位，按 L0 签收口径重算情景人数。
+Z09,一层北 B,700,UNVERIFIED,PROJECT-HANDOFF,,,"{""seats"":700}","{""seats"":null}",核对原始分区编号、方位与场次可用座位，按 L0 签收口径重算情景人数。
+Z10,一层 C,550,UNVERIFIED,PROJECT-HANDOFF,,,"{""seats"":550}","{""seats"":null}",核对原始分区编号、方位与场次可用座位，按 L0 签收口径重算情景人数。
+Z11,二层北 A,600,UNVERIFIED,PROJECT-HANDOFF,,,"{""seats"":600}","{""seats"":null}",核对原始分区编号、方位与场次可用座位，按 L0 签收口径重算情景人数。
+Z12,二层东 A,600,UNVERIFIED,PROJECT-HANDOFF,,,"{""seats"":600}","{""seats"":null}",核对原始分区编号、方位与场次可用座位，按 L0 签收口径重算情景人数。
+Z13,二层南 A,600,UNVERIFIED,PROJECT-HANDOFF,,,"{""seats"":600}","{""seats"":null}",核对原始分区编号、方位与场次可用座位，按 L0 签收口径重算情景人数。
+Z14,二层西 B,600,UNVERIFIED,PROJECT-HANDOFF,,,"{""seats"":600}","{""seats"":null}",核对原始分区编号、方位与场次可用座位，按 L0 签收口径重算情景人数。
+Z15,二层北 B,600,UNVERIFIED,PROJECT-HANDOFF,,,"{""seats"":600}","{""seats"":null}",核对原始分区编号、方位与场次可用座位，按 L0 签收口径重算情景人数。
+Z16,二层 C,600,UNVERIFIED,PROJECT-HANDOFF,,,"{""seats"":600}","{""seats"":null}",核对原始分区编号、方位与场次可用座位，按 L0 签收口径重算情景人数。
