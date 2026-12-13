@@ -5,8 +5,8 @@
   "audience": 10000,
   "zone_group_audience": {
     "vip_boxes": 400,
-    "floor_vip": 300,
-    "floor_a": 800,
+    "floor_vip": 400,
+    "floor_a": 700,
     "floor_b": 700,
     "tier_1": 4200,
     "tier_2": 3600
