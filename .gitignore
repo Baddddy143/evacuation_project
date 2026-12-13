@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# M2 synthetic simulation outputs
+/results/synthetic/

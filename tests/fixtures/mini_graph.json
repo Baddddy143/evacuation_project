@@ -1,0 +1,35 @@
+{
+  "synthetic": true,
+  "data_status": "synthetic",
+  "population": 100,
+  "entry_edge_id": "aisle",
+  "nodes": [
+    {"node_id": "start", "type": "origin", "level": 1},
+    {"node_id": "junction", "type": "corridor", "level": 1},
+    {"node_id": "landing", "type": "stair", "level": 0},
+    {"node_id": "G_NORTH", "type": "gate", "level": 1, "is_exit": true},
+    {"node_id": "G_SOUTH", "type": "gate", "level": 1, "is_exit": true},
+    {"node_id": "G_INNER_1", "type": "gate", "level": 0, "is_exit": true},
+    {"node_id": "bus_stop", "type": "sink", "level": 0},
+    {"node_id": "home_link", "type": "sink", "level": 1}
+  ],
+  "edges": [
+    {"edge_id": "aisle", "from": "start", "to": "junction", "type": "corridor", "length": 15, "width": 1.5},
+    {"edge_id": "gate_n", "from": "junction", "to": "G_NORTH", "type": "gate", "length": 3, "width": 3},
+    {"edge_id": "gate_s", "from": "junction", "to": "G_SOUTH", "type": "gate", "length": 3, "width": 3},
+    {"edge_id": "stairs", "from": "junction", "to": "landing", "type": "stair_down", "length": 12, "width": 2},
+    {"edge_id": "gate_g1", "from": "landing", "to": "G_INNER_1", "type": "gate", "length": 3, "width": 3},
+    {"edge_id": "n_bus", "from": "G_NORTH", "to": "bus_stop", "type": "corridor", "length": 60, "width": 4},
+    {"edge_id": "s_home", "from": "G_SOUTH", "to": "home_link", "type": "corridor", "length": 50, "width": 4},
+    {"edge_id": "g1_bus", "from": "G_INNER_1", "to": "bus_stop", "type": "corridor", "length": 65, "width": 4}
+  ],
+  "sinks": [
+    {"sink_id": "bus_stop", "type": "bus"},
+    {"sink_id": "home_link", "type": "home"}
+  ],
+  "zones": [
+    {"zone_id": "ZN", "population": 50, "covered_count": 0, "edge_ids": ["aisle", "gate_n", "n_bus"]},
+    {"zone_id": "ZS", "population": 30, "covered_count": 0, "edge_ids": ["aisle", "gate_s", "s_home"]},
+    {"zone_id": "ZF", "population": 20, "covered_count": 0, "edge_ids": ["aisle", "stairs", "gate_g1", "g1_bus"]}
+  ]
+}

@@ -1,0 +1,256 @@
+PR #5 / D021 · M2 合成图回归 · 2026-12-13
+工作目录为仓库根目录。脚本返回的绝对路径按仓库相对路径展示。
+config = config/config.yaml (default)
+sha256(config/config.yaml) = d5b761c4ac06263ceadd4b7138ad220c751b7a9fb527f94a23c5ca4e583aef1e
+$ git ls-files --eol config/config.yaml
+i/lf    w/lf    attr/text eol=lf      	config/config.yaml
+
+$ python -B scripts/run_sim.py --graph tests/fixtures/mini_graph.json --seed 1 --duration 600
+exit = 0
+wall_s = 0.3186
+results/synthetic/synthetic_E1_s1_t600_c96fce03361c/run_record.json
+Draft202012Validator.check_schema + validate = OK
+{
+  "run_id": "synthetic_E1_s1_t600_c96fce03361c",
+  "data_status": "synthetic",
+  "synthetic": true,
+  "group": "E1",
+  "strategy": "default",
+  "assign_hash": null,
+  "assign_file": null,
+  "iterations": 0,
+  "converged": null,
+  "T95_s": 115,
+  "T100_s": 130,
+  "peak_density": 4.444444444444445,
+  "high_risk_duration_s": 20,
+  "bottleneck_top3": [
+    {
+      "edge_id": "aisle",
+      "travel_time_share": 0.4271412680756396
+    },
+    {
+      "edge_id": "n_bus",
+      "travel_time_share": 0.25027808676307006
+    },
+    {
+      "edge_id": "s_home",
+      "travel_time_share": 0.13348164627363737
+    }
+  ],
+  "gate_gini": 0.2,
+  "guide_coverage": 0.0,
+  "effective_compliance": 0.3,
+  "served_by_gate": {
+    "G_NORTH": 50,
+    "G_SOUTH": 30,
+    "G_INNER_1": 20,
+    "G_INNER_2": 0
+  },
+  "served_by_mode": {
+    "metro": 0,
+    "bus": 70,
+    "taxi": 0,
+    "lodging": 0,
+    "home": 30
+  },
+  "config_hash": "d5b761c4ac06263ceadd4b7138ad220c751b7a9fb527f94a23c5ca4e583aef1e",
+  "run_fingerprint": "c96fce03361c4a8f98d5703eac3f348b1122d67998e7896428a64e69fbd165db"
+}
+$ python -c "import hashlib,json,pathlib; r=json.loads(pathlib.Path(r'results/synthetic/synthetic_E1_s1_t600_c96fce03361c/run_record.json').read_text('utf-8')); h=hashlib.sha256(pathlib.Path('config/config.yaml').read_bytes()).hexdigest(); print(r['config_hash']==h, r['config_hash'][:12], h[:12])"
+True d5b761c4ac06 d5b761c4ac06
+$ python -B scripts/qa_group.py --record results/synthetic/synthetic_E1_s1_t600_c96fce03361c/run_record.json
+{
+  "run_id": "synthetic_E1_s1_t600_c96fce03361c",
+  "data_status": "synthetic",
+  "synthetic": true,
+  "source": "stub",
+  "input": "record",
+  "group": "E1",
+  "seed": 1,
+  "duration_s": 600,
+  "population": 100,
+  "schema_errors": [],
+  "checks": {
+    "Q1": {
+      "status": "pass",
+      "detail": "121 个时刻均为 100 人"
+    },
+    "Q2": {
+      "status": "pass",
+      "detail": "T95=115 s，T100=130 s，截止 600 s"
+    },
+    "Q3": {
+      "status": "pass",
+      "detail": "峰值 4.4444 人/m²，截断 0 次"
+    },
+    "Q4": {
+      "status": "not_implemented",
+      "detail": "缺少逐汇点 queue_by_sink，当前到达即吸收，不能只用排队总数判定"
+    },
+    "Q5": {
+      "status": "pass",
+      "detail": "结束时未吸收 0 人，在网和排队均为 0"
+    },
+    "Q6": {
+      "status": "not_implemented",
+      "detail": "缺少 30 s 换路观测，固定路径不能证明动态路由稳定"
+    },
+    "Q7": {
+      "status": "pass",
+      "detail": "1.5 m 的 T95 为 115 s，5.1 m 的 T95 为 90 s"
+    }
+  },
+  "width_comparison": {
+    "E1": {
+      "width_m": 1.5,
+      "T95_s": 115,
+      "run_id": "synthetic_E1_s1_t600_c96fce03361c"
+    },
+    "E2": {
+      "width_m": 5.1,
+      "T95_s": 90,
+      "run_id": "synthetic_E2_s1_t600_12d58f5ff6a3"
+    }
+  },
+  "summary": {
+    "pass": 5,
+    "fail": 0,
+    "not_implemented": 2
+  }
+}
+exit = 0
+sha256(run_record.json) = 1dd2f36309208a7732cd1ef3db27acc90c51f310c2a6962a02c8dc1064549952
+sha256(trace.jsonl) = 7144ac5adbadf0d9353b7f4f8b651fb66465eb0b994cabf749fb0434e12024ee
+与 16d4a0c 的同组记录对照，八项指标及逐步轨迹一致。
+
+$ python -B scripts/run_sim.py --graph tests/fixtures/mini_graph.json --seed 1 --duration 600 --group E2 --config config/config.yaml
+exit = 0
+wall_s = 0.3098
+results/synthetic/synthetic_E2_s1_t600_12d58f5ff6a3/run_record.json
+Draft202012Validator.check_schema + validate = OK
+{
+  "run_id": "synthetic_E2_s1_t600_12d58f5ff6a3",
+  "data_status": "synthetic",
+  "synthetic": true,
+  "group": "E2",
+  "strategy": "default",
+  "assign_hash": null,
+  "assign_file": null,
+  "iterations": 0,
+  "converged": null,
+  "T95_s": 90,
+  "T100_s": 90,
+  "peak_density": 2.0,
+  "high_risk_duration_s": 0,
+  "bottleneck_top3": [
+    {
+      "edge_id": "n_bus",
+      "travel_time_share": 0.31424581005586594
+    },
+    {
+      "edge_id": "aisle",
+      "travel_time_share": 0.2807262569832402
+    },
+    {
+      "edge_id": "s_home",
+      "travel_time_share": 0.16759776536312848
+    }
+  ],
+  "gate_gini": 0.2,
+  "guide_coverage": 0.0,
+  "effective_compliance": 0.3,
+  "served_by_gate": {
+    "G_NORTH": 50,
+    "G_SOUTH": 30,
+    "G_INNER_1": 20,
+    "G_INNER_2": 0
+  },
+  "served_by_mode": {
+    "metro": 0,
+    "bus": 70,
+    "taxi": 0,
+    "lodging": 0,
+    "home": 30
+  },
+  "config_hash": "d5b761c4ac06263ceadd4b7138ad220c751b7a9fb527f94a23c5ca4e583aef1e",
+  "run_fingerprint": "12d58f5ff6a30076f5beb0f7a4c11adb0f656c76d934721cc8e52f785cc567ba"
+}
+$ python -c "import hashlib,json,pathlib; r=json.loads(pathlib.Path(r'results/synthetic/synthetic_E2_s1_t600_12d58f5ff6a3/run_record.json').read_text('utf-8')); h=hashlib.sha256(pathlib.Path('config/config.yaml').read_bytes()).hexdigest(); print(r['config_hash']==h, r['config_hash'][:12], h[:12])"
+True d5b761c4ac06 d5b761c4ac06
+$ python -B scripts/qa_group.py --record results/synthetic/synthetic_E2_s1_t600_12d58f5ff6a3/run_record.json
+{
+  "run_id": "synthetic_E2_s1_t600_12d58f5ff6a3",
+  "data_status": "synthetic",
+  "synthetic": true,
+  "source": "stub",
+  "input": "record",
+  "group": "E2",
+  "seed": 1,
+  "duration_s": 600,
+  "population": 100,
+  "schema_errors": [],
+  "checks": {
+    "Q1": {
+      "status": "pass",
+      "detail": "121 个时刻均为 100 人"
+    },
+    "Q2": {
+      "status": "pass",
+      "detail": "T95=90 s，T100=90 s，截止 600 s"
+    },
+    "Q3": {
+      "status": "pass",
+      "detail": "峰值 2.0000 人/m²，截断 0 次"
+    },
+    "Q4": {
+      "status": "not_implemented",
+      "detail": "缺少逐汇点 queue_by_sink，当前到达即吸收，不能只用排队总数判定"
+    },
+    "Q5": {
+      "status": "pass",
+      "detail": "结束时未吸收 0 人，在网和排队均为 0"
+    },
+    "Q6": {
+      "status": "not_implemented",
+      "detail": "缺少 30 s 换路观测，固定路径不能证明动态路由稳定"
+    },
+    "Q7": {
+      "status": "pass",
+      "detail": "1.5 m 的 T95 为 115 s，5.1 m 的 T95 为 90 s"
+    }
+  },
+  "width_comparison": {
+    "E1": {
+      "width_m": 1.5,
+      "T95_s": 115,
+      "run_id": "synthetic_E1_s1_t600_c96fce03361c"
+    },
+    "E2": {
+      "width_m": 5.1,
+      "T95_s": 90,
+      "run_id": "synthetic_E2_s1_t600_12d58f5ff6a3"
+    }
+  },
+  "summary": {
+    "pass": 5,
+    "fail": 0,
+    "not_implemented": 2
+  }
+}
+exit = 0
+sha256(run_record.json) = b4be144d5c5951656b2084e8f27245db2119d83bc7c6771ee35fcde8c36acc7f
+sha256(trace.jsonl) = ab9234d3221d5e588a79cf25c1876ef17861c9d0b4d65adda6386449c05fa4a2
+与 16d4a0c 的同组记录对照，八项指标及逐步轨迹一致。
+
+$ python scripts/run_sim.py --graph tests/fixtures/mini_graph.json --duration 600
+results/synthetic/synthetic_E1_s1_t600_c96fce03361c/run_record.json
+exit = 0
+config_hash == sha256(config/config.yaml) = True
+schema = OK
+
+$ python scripts/run_sim.py --graph tests/fixtures/mini_graph.json
+results/synthetic/synthetic_E1_s1_t7200_c96fce03361c/run_record.json
+exit = 0
+config_hash == sha256(config/config.yaml) = True
+schema = OK
