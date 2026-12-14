@@ -5,7 +5,7 @@
 
 | 文件 | 对应命令 | 内容 |
 |---|---|---|
-| `demo_run.txt` | `python proto/assign_proto.py --demo` | LP 状态、320 变量计数、MSA、C1–C4、耗时、取整、assign |
+| `demo_run.txt` | `python proto/assign_proto.py --demo` | LP 状态、320 变量计数、MSA、C1–C4、B 段收益、耗时、取整、assign |
 | `infeasible.txt` | `python proto/assign_proto.py --infeasible` | P1/P2 失败、INFEASIBLE、诊断、A/B/C 三策略 |
 | `detour_check.txt` | `python proto/detour_check.py --demo` | 三态 + 分段 + self-test |
 | `coverage.txt` | `python proto/coverage.py --demo` | 30 m 边界、网格、c0 三档 |

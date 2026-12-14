@@ -734,6 +734,154 @@ def run_msa(
     }
 
 
+def benefit_summary(scenario: dict, msa: dict) -> dict:
+    """B 段收益口径：默认路径是否已是最快、受益区占比、收益上界。
+
+    这里只做 LP/解析层面的核算，不替代 M2 仿真的 T95/密度结论。
+    """
+
+    look = scenario_lookup(scenario)
+    T = float(scenario["clearance_time_s"])
+    allowed = allowed_ods(scenario)
+    per_zone = {z: [] for z in look["zones"]}
+    for (z, g, s), ratio in allowed.items():
+        per_zone[z].append((g, s, ratio))
+
+    # 默认方案（A 段 default）：每区走自己的默认门/默认汇点
+    default_x = {}
+    for z, dp in scenario["default_paths"].items():
+        default_x[(z, dp["default_gate"], dp["default_sink_id"])] = float(look["zones"][z]["pop"])
+    default_gate_loads = gate_totals(default_x, scenario)
+    default_sink_loads = sink_totals(default_x, scenario)
+    default_overloads = {}
+    for g, load in default_gate_loads.items():
+        cap = float(look["gates"][g]["capacity_persons_per_s"]) * T
+        if load > cap + 1e-9:
+            default_overloads[f"gate:{g}"] = {"load": load, "cap": cap}
+    for s, load in default_sink_loads.items():
+        cap = float(look["sinks"][s]["service_rate"]) * T
+        if load > cap + 1e-9:
+            default_overloads[f"sink:{s}"] = {"load": load, "cap": cap}
+    W_default = queue_oracle(default_x, scenario)
+    default_walk = sum(
+        float(look["zones"][z]["pop"]) * float(scenario["default_paths"][z]["default_walk_time_s"])
+        for z in look["zones"]
+    )
+    default_queue = sum(
+        float(look["zones"][z]["pop"]) * float(W_default[scenario["default_paths"][z]["default_sink_id"]])
+        for z in look["zones"]
+    )
+    default_total = default_walk + default_queue
+
+    # 恢复 C2/C3 可行所需的最小步行人时（W=0 的 LP）
+    min_sol = solve_assignment(scenario, queue_wait={})
+    min_walk = min_sol["walk_obj"] if min_sol["status"] == "OPTIMAL" else None
+    min_extra_walk = (min_walk - default_walk) if min_walk is not None else None
+    upper_bound = (default_queue - min_extra_walk) if min_extra_walk is not None else None
+
+    x = msa["x"]
+    W = msa["W"]
+    rows = []
+    for z in sorted(look["zones"]):
+        pop = float(look["zones"][z]["pop"])
+        dp = scenario["default_paths"][z]
+        d_total = float(dp["default_walk_time_s"]) + float(W_default[dp["default_sink_id"]])
+        walk = sum(
+            v * (scenario["zone_gate_walk"][(z, g)] + scenario["gate_sink_walk"][(g, s)])
+            for (zz, g, s), v in x.items()
+            if zz == z
+        )
+        queue = sum(v * W[s] for (zz, g, s), v in x.items() if zz == z)
+        o_total = (walk + queue) / pop if pop > 0 else 0.0
+        min_allowed_walk = min(
+            scenario["zone_gate_walk"][(z, g)] + scenario["gate_sink_walk"][(g, s)]
+            for (g, s, _) in per_zone[z]
+        )
+        forced = any(
+            v > 1e-9 and (g != dp["default_gate"] or s != dp["default_sink_id"])
+            for (zz, g, s), v in x.items()
+            if zz == z
+        )
+        rows.append(
+            {
+                "zone_id": z,
+                "pop": pop,
+                "default_total_s": d_total,
+                "optimized_total_s": o_total,
+                "delta_s": o_total - d_total,
+                "has_faster_path": min_allowed_walk < float(dp["default_walk_time_s"]) - 1e-9,
+                "forced_detour": forced,
+                "allowed_od_count": len(per_zone[z]),
+            }
+        )
+
+    improved = sum(1 for r in rows if r["delta_s"] < -1e-6)
+    unchanged = sum(1 for r in rows if abs(r["delta_s"]) <= 1e-6)
+    worse = sum(1 for r in rows if r["delta_s"] > 1e-6)
+    faster = sum(1 for r in rows if r["has_faster_path"])
+    forced = sum(1 for r in rows if r["forced_detour"])
+    optimized_total = float(msa["objective"])
+    return {
+        "allowed_ods": len(allowed),
+        "allowed_total": 320,
+        "allowed_share": round(len(allowed) / 320.0, 4),
+        "zones": len(rows),
+        "zones_with_multiple_od": sum(1 for z in per_zone if len(per_zone[z]) > 1),
+        "min_od_per_zone": min(len(v) for v in per_zone.values()),
+        "max_od_per_zone": max(len(v) for v in per_zone.values()),
+        "zones_with_faster_path": faster,
+        "faster_path_share": round(faster / max(1, len(rows)), 4),
+        "benefit_zones_time": improved,
+        "benefit_share_time": round(improved / max(1, len(rows)), 4),
+        "unchanged_zones": unchanged,
+        "worse_zones": worse,
+        "forced_detour_zones": forced,
+        "forced_detour_share": round(forced / max(1, len(rows)), 4),
+        "default_feasible": len(default_overloads) == 0,
+        "default_overloads": default_overloads,
+        "default_walk_person_s": round(default_walk, 3),
+        "default_queue_person_s": round(default_queue, 3),
+        "default_total_person_s": round(default_total, 3),
+        "optimized_walk_person_s": round(float(msa["walk_obj"]), 3),
+        "optimized_queue_person_s": round(float(msa["queue_obj"]), 3),
+        "optimized_total_person_s": round(optimized_total, 3),
+        "benefit_person_s": round(default_total - optimized_total, 3),
+        "min_feasible_walk_person_s": round(min_walk, 3) if min_walk is not None else None,
+        "min_extra_walk_person_s": round(min_extra_walk, 3) if min_extra_walk is not None else None,
+        "upper_bound_benefit_person_s": round(upper_bound, 3) if upper_bound is not None else None,
+        "zone_rows": rows,
+        "note": "受益区仅按总人时（步行+排队）比较；默认方案若不可行，其总人时不是可执行基线。",
+    }
+
+
+def print_benefit(b: dict) -> None:
+    print(
+        f"[benefit] allowed={b['allowed_ods']}/{b['allowed_total']} "
+        f"({b['allowed_share']*100:.1f}%) zones_with_faster_path={b['zones_with_faster_path']}/{b['zones']} "
+        f"benefit_zones_time={b['benefit_zones_time']}/{b['zones']} "
+        f"forced_detour={b['forced_detour_zones']}/{b['zones']}"
+    )
+    if b["default_feasible"]:
+        print("[benefit] default_plan_feasible=True (no C2/C3 overload)")
+    else:
+        items = ", ".join(
+            f"{k}:{v['load']:.0f}/{v['cap']:.0f}"
+            for k, v in sorted(b["default_overloads"].items())
+        )
+        print(f"[benefit] default_plan_feasible=False overloads={items}")
+    print(
+        f"[benefit] default_total={b['default_total_person_s']:.3f} "
+        f"optimized_total={b['optimized_total_person_s']:.3f} "
+        f"benefit={b['benefit_person_s']:+.3f} 人·s"
+    )
+    if b["min_extra_walk_person_s"] is not None:
+        print(
+            f"[benefit] min_feasible_walk={b['min_feasible_walk_person_s']:.3f} "
+            f"min_extra_walk={b['min_extra_walk_person_s']:.3f} "
+            f"upper_bound={b['upper_bound_benefit_person_s']:+.3f} 人·s"
+        )
+
+
 def check_solution(
     x: Dict[Tuple[str, str, str], float],
     scenario: dict,
@@ -938,6 +1086,7 @@ def build_assign(
     gate_scale: float = 1.0,
     sink_scale: float = 1.0,
     degradations: Optional[List[dict]] = None,
+    benefit: Optional[dict] = None,
 ) -> dict:
     look = scenario_lookup(scenario)
     records = []
@@ -1000,6 +1149,7 @@ def build_assign(
         "gate_scale": gate_scale,
         "sink_scale": sink_scale,
         "degradations": degradations or [],
+        "benefit": benefit,
         "checks": checks,
         "zone_mass": mass,
         "assign_hash": assign_hash,
@@ -1253,6 +1403,8 @@ def run_demo(args: argparse.Namespace) -> int:
     x = msa["x"]
     checks = check_solution(x, scenario, msa.get("meta"))
     print_checks(checks)
+    benefit = benefit_summary(scenario, msa)
+    print_benefit(benefit)
     print(f"[timing] total_ms={elapsed_ms:.1f} (limit 2000)")
     if args.quiet_vars:
         print(f"[variables] {checks['variables_allowed']} allowed; 320 行明细已省略（--quiet-vars）")
@@ -1274,7 +1426,7 @@ def run_demo(args: argparse.Namespace) -> int:
         print("[assign] skipped: 取整后复核未通过，不写不可行解")
         print("[result] FAIL")
         return 5
-    assign = build_assign(scenario, x_int, checks_int, msa)
+    assign = build_assign(scenario, x_int, checks_int, msa, benefit=benefit)
     if args.emit_assign:
         Path(args.emit_assign).write_text(
             json.dumps(assign, ensure_ascii=False, indent=2), encoding="utf-8"
@@ -1286,6 +1438,7 @@ def run_demo(args: argparse.Namespace) -> int:
             "backend": msa["backend"],
             "objective": msa["objective"],
             "checks": checks,
+            "benefit": benefit,
             "msa": msa["history"],
             "variables": [
                 {"zone_id": z, "gate_id": g, "mode": MODE_BY_TYPE[scenario_lookup(scenario)["sinks"][s]["type"]],
