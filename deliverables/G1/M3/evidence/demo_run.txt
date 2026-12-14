@@ -32,3 +32,7 @@
 补充：带 --emit-assign 的运行
   [assign] wrote ... records=23 total=10000
   [json] wrote ...
+
+D025 注：本行 `forced_detour=6/16` 是本机后备单纯形的等价最优解；L0 的 GLOP
+复跑为 4/16（Z03/Z07/Z14/Z16）。脚本已增加 `[benefit] benefit_ids` 与
+`forced_ids` 输出，区名以当次求解器输出为准，文档 §4.6.1 采用 L0 GLOP 名单。

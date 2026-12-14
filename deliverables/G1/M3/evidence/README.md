@@ -22,3 +22,6 @@
    `builtin-simplex` 后备路径；按 `requirements.txt` 安装 OR-Tools 后自动走
    GLOP。两条路径解同一个 LP，状态与目标一致（见报告 §3.0）。
 3. 所有场景标 `synthetic=true`，不参与正式结论。
+4. D025：等价最优解可能因求解器退化给出不同区名。§4.6.1 采用 L0 的 GLOP 复跑名单
+   （受益 Z01/Z02/Z04/Z14，被迫改道 Z03/Z07/Z14/Z16）；脚本 `[benefit] benefit_ids` /
+   `forced_ids` 输出当次名单，不要手抄。

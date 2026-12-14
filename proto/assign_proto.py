@@ -821,6 +821,11 @@ def benefit_summary(scenario: dict, msa: dict) -> dict:
     faster = sum(1 for r in rows if r["has_faster_path"])
     forced = sum(1 for r in rows if r["forced_detour"])
     optimized_total = float(msa["objective"])
+    benefit_ids = [r["zone_id"] for r in rows if r["delta_s"] < -1e-6]
+    unchanged_ids = [r["zone_id"] for r in rows if abs(r["delta_s"]) <= 1e-6]
+    worse_ids = [r["zone_id"] for r in rows if r["delta_s"] > 1e-6]
+    forced_ids = [r["zone_id"] for r in rows if r["forced_detour"]]
+    faster_ids = [r["zone_id"] for r in rows if r["has_faster_path"]]
     return {
         "allowed_ods": len(allowed),
         "allowed_total": 320,
@@ -833,10 +838,15 @@ def benefit_summary(scenario: dict, msa: dict) -> dict:
         "faster_path_share": round(faster / max(1, len(rows)), 4),
         "benefit_zones_time": improved,
         "benefit_share_time": round(improved / max(1, len(rows)), 4),
+        "benefit_zone_ids": benefit_ids,
         "unchanged_zones": unchanged,
+        "unchanged_zone_ids": unchanged_ids,
         "worse_zones": worse,
+        "worse_zone_ids": worse_ids,
         "forced_detour_zones": forced,
         "forced_detour_share": round(forced / max(1, len(rows)), 4),
+        "forced_detour_ids": forced_ids,
+        "faster_path_zone_ids": faster_ids,
         "default_feasible": len(default_overloads) == 0,
         "default_overloads": default_overloads,
         "default_walk_person_s": round(default_walk, 3),
@@ -874,6 +884,8 @@ def print_benefit(b: dict) -> None:
         f"optimized_total={b['optimized_total_person_s']:.3f} "
         f"benefit={b['benefit_person_s']:+.3f} 人·s"
     )
+    print(f"[benefit] benefit_ids={','.join(b['benefit_zone_ids']) or '-'}")
+    print(f"[benefit] forced_ids={','.join(b['forced_detour_ids']) or '-'}")
     if b["min_extra_walk_person_s"] is not None:
         print(
             f"[benefit] min_feasible_walk={b['min_feasible_walk_person_s']:.3f} "
