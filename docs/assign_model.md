@@ -2,7 +2,7 @@
 
 | 项 | 内容 |
 |---|---|
-| 版本 | v1.0-rc1（与 `docs/assign_contract.md` 同版） |
+| 版本 | v1.0-rc2（与 `docs/assign_contract.md`、`docs/assign_feasibility.md` 同版） |
 | 起草人 | M3 邓佩 |
 | 读者 | L0（答辩口径）、M2（实现带方案仿真）、任何会写 Python 的复核人 |
 | 对应代码 | `proto/assign_proto.py`、`proto/detour_check.py`、`proto/coverage.py` |
@@ -59,8 +59,8 @@ $$
 | `p_z` | 16 | 人 | 16/16，Σ=10,000 |
 | `C_g` | 4 | 人/s | 4/4 |
 | `μ_s` | 5 | 人/s | 5/5 |
-| `w_{zg}` | 16×4 | s | 64/64，缺失走契约 §4.5 |
-| `v_{gs}` | 4×5 | s | 20/20，缺失走契约 §4.5 |
+| `w_{zg}` | 16×4 | s | 64/64；`reachable` 三态与缺测处理见契约 §4.5（正式缺测报项，联调才估算） |
+| `v_{gs}` | 4×5 | s | 20/20；`reachable` 三态与缺测处理见契约 §4.5 |
 | `D_z` | 16 | s | 16/16，缺失走契约 §4.6 |
 
 ---
