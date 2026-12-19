@@ -2,7 +2,7 @@
 
 | 项 | 内容 |
 |---|---|
-| 版本 | v1.0-rc2（与 `docs/assign_model.md`、`docs/assign_contract.md` 同版） |
+| 版本 | v1.0-rc3（与 `docs/assign_model.md`、`docs/assign_contract.md` 同版） |
 | 起草人 | M3 邓佩 |
 | 对应代码 | `proto/assign_proto.py --infeasible`、`proto/sensitivity.py` |
 | 证据 | `deliverables/G1/M3/evidence/infeasible.txt`、`sensitivity.csv`、`sensitivity.svg` |
@@ -32,7 +32,7 @@ $$
 
 1. **局部瓶颈**：某个门/汇点的能力被少数区占满，其他区又因绕行上限无法改道。
 2. **绕行允许集太窄**：某区的默认路径 1.2 倍内只有一条 OD，而这条 OD 的门/汇点已满。
-3. **可达性/缺测**：只有 `reachable=false` + `status=UNREACHABLE` + 对应图版本的不可达证据 + 复核计划，才使 OD 不可用并可能让某区无可行 OD；`reachable` 为空/`UNVERIFIED` 是**缺测**，正式求解报缺项，**不得伪装成 LP 不可行**（契约 §4.5）。
+3. **可达性 / 缺测 / 待核**：只有 `reachable=false` + `status=UNREACHABLE` + 对应图版本的不可达证据 + 复核计划，才使 OD 不可用并可能让某区无可行 OD；`reachable` 为空是**缺测**（`E_MISSING_REACHABILITY`）；`reachable=true` + `status=UNVERIFIED` 是**草案图可达、路径证据待核**（D026，`E_PENDING_EVIDENCE`），正式求解报告并停止、获准联调可用。两者都**不得伪装成 LP 不可行**，也不得置 0（契约 §4.5）。
 4. **默认路径分母异常**：`D_z≤0` 被保护性置 1 s，导致允许集被错误收紧。
 5. **取整**：连续解可行但整数流找不到（本原型有最大余数 + 剩余能力检查；失败会报 `ROUNDING_FAILED`，不会静默给解）。
 
@@ -51,7 +51,8 @@ $$
 | P3 | 每个区至少 1 条允许 OD | 绕行/可达性封死某区 | `precheck()["P3"]` |
 | P4 | `reachable=true` 的允许 OD 的 `w,v` 有限且 >0 | `reachable=true` 但时间缺失 | `precheck()["P4"]` |
 | P5 | 所有 `D_z>0` | 绕行分母异常 | `precheck()["P5"]` |
-| P6 | F4/F5 每行 `reachable` ∈ {`true`,`false`}；`false` 必须配 `UNREACHABLE`+图版本证据+复核计划 | 空=缺项；`false` 缺证据=不得置 0 | 契约 §4.5；M2/M3 适配器（原型 synthetic 不涉及） |
+| P6 | F4/F5 每行 `reachable` ∈ {`true`,`false`}；`false` 必须配 `UNREACHABLE`+图版本证据+复核计划 | 空=缺项；`true`+`UNVERIFIED`=待核项；`false` 缺证据=不得置 0 | 契约 §4.5；M2/M3 适配器（原型 synthetic 不涉及） |
+| P7 | `reachable=true` 字段校验：F4 的 `distance_m`+`walk_time_s`、F5 的 `walk_time_s` 有限正数 | 字段缺失/≤0：报对应字段，保留可达性，不改 false、不置 0 | 契约 §3.4/§3.5/§4.5 |
 
 ### 2.2 精确判定
 
