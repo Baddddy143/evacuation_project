@@ -3,7 +3,8 @@
 | 项 | 内容 |
 |---|---|
 | 契约编号 | IC-ASSIGN-01 |
-| 版本 | **v1.0-rc1（评审稿；三方签署后冻结为 v1.0）** |
+| 版本 | **v1.0-rc3（评审稿；三方签署后冻结为 v1.0）** |
+| 修订 | 2026-12-19：按 D023 对齐 F4/F5 的 `reachable` 三态与 §4.5 估算范围；同日按 M1 复核补 F5 缺行、`reachable`/`status` 分离、F4 `distance_m` 必填；F4 64 格、F5 20 格仍待判定 |
 | 起草人 | M3 邓佩（优化与决策算法） |
 | 消费者 | M2 刘鑫（带方案仿真）、L0 组长（门禁与答辩口径） |
 | 数据供方 | M1 古政然（图、需求区、汇点、步行时间）、M2 刘鑫（实测阻抗、情景参数） |
@@ -63,8 +64,10 @@ M2 阻抗 ──┘                                      │
 
 1. 数值字段不得为空字符串、`NaN`、`Infinity`。CSV 空单元格表示**缺测**；JSON 用 `null`。
 2. 缺测不等于 0。`0` 只表示**已知为零**（例如某 OD 确实不可达时，流量为 0 是结论，不是缺测）。
-3. 每张 M1 表必须带 `status`：`VERIFIED` / `DERIVED` / `UNVERIFIED`。分配器把状态原样写入审计信息，不把 `UNVERIFIED` 当已核实。
+3. 每张 M1 表必须带 `status`：`VERIFIED` / `DERIVED` / `UNVERIFIED`；F4/F5 另允许 `UNREACHABLE`（仅与 `reachable=false` 配对）。分配器把状态原样写入审计信息，不把 `UNVERIFIED` 当已核实。
 4. `UNVERIFIED` 行必须同时有 `assumed_value`、`sensitivity_range`、`verification_plan` 三件套（D017/RL-1）；缺三件套按空值处理并走 §4 降级。
+5. F4/F5 的 `reachable` 有三态：`true` / `false` / 空。**空=未判定，`false`=不可达**；二者语义不同（§4.5）。空不等于 `false`，不得据此把该组合的分配量置 0。
+6. **可达性与数据状态分开**：`reachable` 判图上可达性，`status` 判证据/数据可用性。`reachable=true` + `status=UNVERIFIED` 表示“草案图可达、路径证据待核”，**不是缺测**；正式求解报待核项并停止，获准联调（如 D026 独立草案）可用但不得进入正式结论。
 
 ### 1.4 分配器的四个输入块
 
@@ -86,8 +89,8 @@ M2 阻抗 ──┘                                      │
 | F1 | `data/processed/zones.csv` | M1 | 见 §3.1 | 2026-12-16 18:00 | 已有 16 行；`pop` 合计 10,000；全部 `UNVERIFIED` |
 | F2 | `data/processed/gate_capacity.csv` | M1 | 见 §3.2 | 2026-12-18 18:00 | **尚无此文件**；M1 预答复"出口能力表 能提供" |
 | F3 | `data/processed/sinks.csv` | M1 | 见 §3.3 | 2026-12-18 18:00 | 已有 5 行；能力/服务率均 `UNVERIFIED` |
-| F4 | `data/processed/gate_walktimes.csv` | M1 | 见 §3.4 | 2026-12-18 18:00 | 64 个门×区键值齐全；`walk_time_s` 为 0/64 |
-| F5 | `data/processed/gate_sink_walktimes.csv` | M1 | 见 §3.5 | 2026-12-18 18:00 | **尚无此文件**；M1 预答复"门到汇点步行时间 能提供" |
+| F4 | `data/processed/gate_walktimes.csv` | M1 | 见 §3.4 | 2026-12-18 18:00 | 64 个门×区键值齐全；`reachable`/`walk_time_s` 待判定（0/64） |
+| F5 | `data/processed/gate_sink_walktimes.csv` | M1 | 见 §3.5 | 2026-12-18 18:00 | 20 格待判定（`reachable` 空、`status=UNVERIFIED`）；M1 供表 |
 | F6 | `data/processed/default_paths.csv` | M1 | 见 §3.6 | 2026-12-18 18:00 | **尚无此文件**；缺省时由 §4.6 派生 |
 | F7 | `data/processed/guide_points.csv` | M1 | 见 §3.7 | 2026-12-18 18:00 | 已有 20 个候选；坐标/可站人数待现场核 |
 | F8 | 情景参数（`config/scenarios/S*.yaml` 或运行参数） | M2 / L0 | 见 §3.8 | 2026-12-16 18:00 | `clearance_time_s` 尚未在 config 中出现，G1 用 900 s 合成值 |
@@ -146,26 +149,48 @@ M2 阻抗 ──┘                                      │
 |---|---|---|---|---|---|
 | `zone_id` | string | — | 是 | 引用 F1 | 未知 ID → 忽略该行并告警 |
 | `gate_id` | string | — | 是 | 引用 D015 四门 | 未知 ID → 忽略该行并告警 |
-| `walk_time_s` | number | s | 是 | 从区到门的**有向**步行时间，含楼梯；>0 | 缺失 → §4.5 的三级派生；仍无 → 该 OD 不可用（不是 0） |
-| `distance_m` | number | m | 否 | 路径长度 | 缺失 → 仅诊断，不影响时间 |
-| `status` | enum | — | 是 | 同上 | 缺失 → `UNVERIFIED` |
-| `evidence_ref` | string | — | 是 | 路线/实测/推导 | 缺失 → `NO_EVIDENCE` |
+| `reachable` | boolean 或空 | — | 列必填（值可空） | `true`=可达；`false`=不可达；空=未判定/缺测 | 空 → `status=UNVERIFIED`，正式求解报缺项；不得当 `false`、不得置 0 |
+| `walk_time_s` | number | s | `reachable=true` 时必填 | 从区到门的**有向**步行时间，含楼梯；有限且 >0 | 缺失/≤0 → 正式求解报 `E_MISSING_WALK`，**保留 `reachable=true`**；仅在显式联调场景可用 §4.5 估算 |
+| `distance_m` | number | m | `reachable=true` 时必填 | 路径长度；有限且 >0；`reachable=false` 时留空 | 缺失/≤0 → 正式求解报 `E_MISSING_DISTANCE`，**保留 `reachable=true`**；仅在显式联调场景可用 §4.5 估算 |
+| `status` | enum | — | 是 | `VERIFIED` / `DERIVED` / `UNVERIFIED` / `UNREACHABLE` | 缺失 → `UNVERIFIED`；`UNREACHABLE` 仅允许与 `reachable=false` 配对 |
+| `evidence_ref` | string | — | 是；`UNREACHABLE` 时必须含对应图版本的不可达证据 | 路线/实测/推导；不可达时写 `graph_version`/图摘要或证据 ID | 缺失 → `NO_EVIDENCE`；`UNREACHABLE` 缺证据 → 报 `E_UNREACHABLE_EVIDENCE` |
+| `verification_plan` | string | — | `UNVERIFIED` / `UNREACHABLE` 时必填 | 待核实或不可达复核计划（对象、方法、留证） | 缺失 → 报缺项，不得把 `reachable=false` 直接当结论 |
 
 **唯一性**：`(zone_id, gate_id)` 唯一；64 行完整。重复 → 取第一条并告警。
+
+**F4 三态（D023，必须逐行判定）**：
+
+| `reachable` | 配套要求 | M3 的行为 |
+|---|---|---|
+| `true` | `distance_m` 与 `walk_time_s` **都**有限且 >0 | 图上可达；再按 `status` 判断数据可用性：`VERIFIED`/`DERIVED` 可用，`UNVERIFIED` 为草案图可达/证据待核（正式报待核项，获准联调可用） |
+| `false` | `status=UNREACHABLE`；`distance_m`/`walk_time_s` 留空；`evidence_ref` 含对应图版本的不可达证据；`verification_plan` 非空 | 仅此时把该 `(zone,gate)` 组合的分配量置 0（不创建变量或上界 0），**不得用大 M 罚函数** |
+| 空 | `status=UNVERIFIED`；`walk_time_s` 可空 | 未判定：正式求解**报告缺项**，不置 0、不估算、不当“不可达” |
+
+> 当前 G1 复核期：F4 的 64 格、F5 的 20 格均待判定（`reachable` 空、`status=UNVERIFIED`）；本契约不预填，由 M1 复核后回填。缺项清单必须能在正式求解前导出。
+>
+> `reachable=true` + `status=UNVERIFIED` 是 D026 独立草案的情形：图上可达、路径证据仍待核实；它不是缺测，不应改写成 `reachable` 空，也不应把分配量置 0。
 
 ### 3.5 F5 门→汇点步行时间 `gate_sink_walktimes.csv`（M1，新增）
 
 | 字段 | 类型 | 单位 | 必填 | 来源/口径 | 缺失或非法时的降级 |
 |---|---|---|---|---|---|
-| `gate_id` | string | — | 是 | 四门 | 缺行 → 该门到该汇点不可用 |
-| `sink_id` | string | — | 是 | 引用 F3 | 缺行 → 同上 |
-| `walk_time_s` | number | s | 是 | 从门到汇点的有向步行时间；>0 | 缺失 → §4.5 派生；仍无 → OD 不可用 |
-| `distance_m` | number | m | 否 | 路径长度 | 缺失 → 仅诊断 |
-| `route_id` | string | — | 是 | `GS:{gate_id}:{mode}`，mode 由 sink 类型映射 | 缺失 → 按规则生成 |
-| `status` | enum | — | 是 | 同上 | 缺失 → `UNVERIFIED` |
-| `evidence_ref` | string | — | 是 | 同上 | 缺失 → `NO_EVIDENCE` |
+| `gate_id` | string | — | 是 | 四门 | 缺行 → 报告缺失的 `(gate_id, sink_id)`，正式求解前停止；不得据此置 0 |
+| `sink_id` | string | — | 是 | 引用 F3 | 缺行 → 报告缺失的 `(gate_id, sink_id)`，正式求解前停止；不得据此置 0 |
+| `reachable` | boolean 或空 | — | 列必填（值可空） | `true`=可达；`false`=不可达；空=未判定/缺测 | 空 → `status=UNVERIFIED`，正式求解报缺项；不得当 `false`、不得置 0 |
+| `walk_time_s` | number | s | `reachable=true` 时必填 | 从门到汇点的有向步行时间；>0 | 缺失/≤0 → 正式求解报 `E_MISSING_WALK`；仅在显式联调场景可用 §4.5 估算 |
+| `distance_m` | number | m | 否 | 路径长度；`reachable=false` 时留空 | 缺失 → 仅诊断 |
+| `route_id` | string | — | `reachable=true` 时必填 | `GS:{gate_id}:{mode}`，mode 由 sink 类型映射 | 不可达/未判定时可空；可达时缺失 → 按规则生成 |
+| `status` | enum | — | 是 | `VERIFIED` / `DERIVED` / `UNVERIFIED` / `UNREACHABLE` | 缺失 → `UNVERIFIED`；`UNREACHABLE` 仅允许与 `reachable=false` 配对 |
+| `evidence_ref` | string | — | 是；`UNREACHABLE` 时必须含对应图版本的不可达证据 | 同上 | 缺失 → `NO_EVIDENCE`；`UNREACHABLE` 缺证据 → 报 `E_UNREACHABLE_EVIDENCE` |
+| `verification_plan` | string | — | `UNVERIFIED` / `UNREACHABLE` 时必填 | 待核实或不可达复核计划 | 缺失 → 报缺项，不得把 `reachable=false` 直接当结论 |
 
-**唯一性**：`(gate_id, sink_id)` 唯一；20 行完整（4×5）。
+**唯一性**：`(gate_id, sink_id)` 唯一；20 行完整（4×5）。（`reachable=false` 时仍保留该行，不得删行。）
+
+**F5 三态**与 F4 相同：`true` 才是图上可达；`false`+`UNREACHABLE`+图版本证据+复核计划才把该 `(gate,sink)` 的分配量置 0；空=`reachable` 未判定，报缺项。F5 的 `walk_time_s` 在 `reachable=true` 时必填，`distance_m` 若给出须有限正数（M1 本次未要求 F5 距离必填）。
+
+**缺行 ≠ 不可达**：F5 缺 `(gate_id, sink_id)` 行时，报告**缺失的 `(gate_id, sink_id)`** 并在正式求解前停止；只有该行明确填了 `reachable=false`、`status=UNREACHABLE`，并附图版本证据和复核计划，才把该组合的分配量置 0。
+
+**F5 的 `reachable=true` + `status=UNVERIFIED`** 同样是“草案图可达、路径证据待核”（D026 情形）：不是缺测，不置 0；正式求解报待核项并停止，获准联调可用。
 
 ### 3.6 F6 默认路径 `default_paths.csv`（M1，新增）
 
@@ -227,7 +252,7 @@ M2 阻抗 ──┘                                      │
 
 ### 4.2 默认门缺失
 
-顺序：`zones.default_gate` → `default_paths.default_gate` → 按 F4 取该区步行时间最小的门（tie 按门 ID 码点序）→ fail-fast `E_DEFAULT_GATE`。派生时标 `DERIVED_DEFAULT_GATE`。
+顺序：`zones.default_gate` → `default_paths.default_gate` → 按 F4 中 **`reachable=true` 且 `distance_m`/`walk_time_s` 都可用**的行取步行时间最小的门（tie 按门 ID 码点序）→ fail-fast `E_DEFAULT_GATE`。派生时标 `DERIVED_DEFAULT_GATE`。`reachable` 空/缺测的行不得当无穷大，也不得用于最小门判定；`reachable=true`+`status=UNVERIFIED` 报待核；若没有可用的 `reachable=true` 行，报缺项/不可达，不静默默认。
 
 ### 4.3 门能力缺失
 
@@ -237,21 +262,40 @@ M2 阻抗 ──┘                                      │
 
 顺序：`service_rate` → `batch_size / headway` → fail-fast `E_SINK_RATE`。**不允许**用 `capacity / T` 反推（`capacity` 是同时等候人数，语义不同）。
 
-### 4.5 步行时间缺失
+### 4.5 步行时间缺测与不可达（D023 / D026，F4/F5 共用）
 
-对 `(zone, gate)` 与 `(gate, sink)` 的每一对：
+对每一对 `(zone, gate)`（F4）与 `(gate, sink)`（F5）：
 
-1. 读表值（>0 且有限）。
-2. 表值缺失 → 用冻结图 `graph.json` 的最短路：`walk_time_s = distance_m / v0 + stair_penalty_s`；`v0=1.34 m/s`；楼梯按 M1 的 `stairs_up/stairs_down` 与梯宽计（G1 无图时跳过）。
-3. 仍缺 → 若有 WGS84 坐标：`distance_m = 1.3 × 直线距离`（1.3 为路径迂回系数），`walk_time_s = distance_m / v0`，标 `ESTIMATED_GEODESIC`。
-4. 仍缺 → 该 OD **不可用**（`x` 固定为 0），标 `OD_UNREACHABLE`。不可用不是 0 秒；不得据此认为“很近”。
-
-单区所有 OD 都不可用 → 该区无法分配，LP 不可行；进入 `docs/assign_feasibility.md` 的降级分支。
+1. **先读 `reachable`，不要用 `walk_time_s` 是否为空来反推可达性。**
+2. **`reachable=false`**：
+   - 必须同时满足：`status=UNREACHABLE`；`distance_m`/`walk_time_s` 留空；`evidence_ref` 含**对应图版本**（`graph_version`/图摘要/证据 ID）的不可达证据；`verification_plan` 非空。
+   - 满足 → 该组合**不可用**，LP 中 `x=0`（不创建变量或上界置 0）；**不得用大 M 罚函数**。
+   - 任一缺失 → 这不是“不可达”的结论，报 `E_UNREACHABLE_EVIDENCE`；正式求解停止，不得置 0。
+3. **`reachable=true`：先判“图上可达”，再按 `status` 和运行类型判数据能否使用（见步骤 5）。**
+   - **F4**：`distance_m` 与 `walk_time_s` **都**必须有限且 >0。任一缺失/≤0 → 列为待补并报对应字段（`E_MISSING_DISTANCE` / `E_MISSING_WALK`）；**保留该行 `reachable=true`**；正式求解停止，不得改成 `false`、不得置 0。
+   - **F5**：`walk_time_s` 必须有限且 >0（缺失/≤0 → `E_MISSING_WALK`，保留 `reachable=true`）；`distance_m` 若给出必须有限且 >0（M1 本次未要求 F5 距离必填）。
+   - 上述字段缺失时，只有合成/获准联调可按步骤 6 估算；正式求解不得运行时估算。
+4. **`reachable` 为空（仅此条件触发缺测；`status=UNVERIFIED` 单独不触发）**：
+   - 图上可达性未判定/缺测；正式求解报 `E_MISSING_REACHABILITY`（列出行）；**不得当 `false`、不得置 0、不得估算**。
+5. **`reachable=true` 的数据状态（正式求解）**：
+   - `VERIFIED`：可用。
+   - `DERIVED`：`derivation_inputs`/证据齐全时可用；否则列待核（`E_PENDING_EVIDENCE`）并停止。
+   - `UNVERIFIED`：**草案图可达、路径证据待核**；正式求解报 `E_PENDING_EVIDENCE` 并停止；**不得当缺测、不得置 0、不得改成 `false`**。D026 独立草案就是这种情况；仅可按步骤 6 用于获准联调，不得进入正式结论。
+   - `UNREACHABLE` 与 `reachable=true` 矛盾 → 报 `E_STATUS_CONFLICT` 并停止。
+6. **联调/合成场景（不得作为默认，不得进入正式结论）**：
+   - **合成**：必须显式 `synthetic=true` 且 `data_status=synthetic`，并在运行参数显式开启估算。缺失的 `reachable`/`distance_m`/`walk_time_s` 才可用冻结图 `graph.json` 的最短路：`walk_time_s = distance_m / v0 + stair_penalty_s`（`v0=1.34 m/s`）；仍缺且有 WGS84 坐标时，`distance_m = 1.3 × 直线距离`（1.3 为路径迂回系数）、`walk_time_s = distance_m / v0`。
+   - **获准联调（D026 独立草案）**：须 L0 批准、`data_status=unverified`、`run_id` 带 `-dry`；可使用 `reachable=true` + `status=UNVERIFIED` 的草案图数据。若 `distance_m`/`walk_time_s` 缺失，可按上一款估算并标注；`reachable` 为空仍按缺测处理，不估算。
+   - 估算行标 `ESTIMATED_GEODESIC` / `DERIVED_SYNTHETIC`，并记 `synthetic=true` 或 `data_status=unverified`；**不得进入正式结论**。
+   - 即使联调，`reachable=false` 且证据齐全仍按不可达 `x=0`；`reachable=false` 无证据报错，不估算。
+7. **区级结果**：
+   - 某区所有 OD 都是“有证据的不可达” → 该区无法分配，LP 不可行；进入 `docs/assign_feasibility.md` 的降级分支，标 `E_ZONE_UNREACHABLE`。
+   - 某区存在未判定/缺测项（`reachable` 空）→ 正式求解报 `E_ZONE_MISSING`，**不得把缺测伪装成 LP 不可行**，不得静默置 0。
+   - 某区有 `reachable=true` 但 `status=UNVERIFIED`/待核或字段待补 → 正式求解报 `E_ZONE_PENDING` 并停止；不得当缺测/不可达，不得置 0。
 
 ### 4.6 默认路径缺失
 
-顺序：`default_paths.default_walk_time_s` → `F4(z, default_gate) + F5(default_gate, default_sink)` → fail-fast `E_DEFAULT_PATH`。
-默认汇点缺失：从默认门出发取 `F5` 最小者；tie 按 `sink_id` 码点序。
+顺序：`default_paths.default_walk_time_s` → `F4(z, default_gate) + F5(default_gate, default_sink)`（两段都必须 `reachable=true`；F4 的 `distance_m`/`walk_time_s` 都可用，F5 的 `walk_time_s` 可用）→ fail-fast `E_DEFAULT_PATH`。
+默认汇点缺失：从默认门出发取 `F5` 中 **`reachable=true` 且 `walk_time_s` 可用**的最小者；tie 按 `sink_id` 码点序。两段任一为 `reachable=false/UNREACHABLE` → 默认路径不可用，报 `E_DEFAULT_PATH`（不得用估算替代）；任一 `reachable` 为空 → 报 `E_MISSING_REACHABILITY`；任一 `reachable=true`+`status=UNVERIFIED` → 按 §4.5 步骤 5 报待核项，不得静默换路；字段缺失 → 报对应字段（`E_MISSING_DISTANCE`/`E_MISSING_WALK`）。
 
 **分母保护**：若 `default_walk_time_s ≤ 0`，置 `max(default_walk_time_s, 1.0)` 并标 `DEFAULT_PATH_FLOOR_1S`，同时打印告警。合成/正式数据不得出现 0；此保护只防除零。
 
@@ -271,7 +315,11 @@ M2 阻抗 ──┘                                      │
 | 同一 `(zone,gate,sink)` 多行 | 取第一条，标 `DUPLICATE_ROW`；不求和（求和会重复计能力） |
 | `status=VERIFIED` 但三件套缺失 | 降级为 `UNVERIFIED` 并告警（宁可保守） |
 | `Σpop ≠ 10,000` | fail-fast `E_POP_TOTAL`；不改数、不缩放 |
-| 某区无可行 OD | fail-fast `E_ZONE_UNREACHABLE`；进入可行性降级 |
+| 某区全部 OD 为有证据的 `reachable=false/UNREACHABLE` | fail-fast `E_ZONE_UNREACHABLE`；进入可行性降级 |
+| 某区有 `reachable` 空/未判定项 | 正式求解报缺项 `E_ZONE_MISSING`；不得伪装成 LP 不可行、不得置 0 |
+| 某区有 `reachable=true` 但 `status=UNVERIFIED` 或字段待补 | 正式求解报待核项 `E_ZONE_PENDING` 并停止；获准联调可按 §4.5 使用 |
+| F5 缺 `(gate_id, sink_id)` 行 | 报告缺失该组合，正式求解前停止；不得据此置 0（只有该行 `reachable=false`+`UNREACHABLE`+图版本证据+复核计划才置 0） |
+| `reachable=true` 且 `status=UNREACHABLE` | 状态矛盾，报 `E_STATUS_CONFLICT` |
 
 ---
 
@@ -467,12 +515,14 @@ assign_hash = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 | R1 | `zones.csv`: `zone_id,pop,default_gate,level,status` | 需求守恒、默认门 | 2026-12-16 | 能提供（已有；`pop` 合计 10,000） | 已收到，待正式签署 |
 | R2 | `gate_capacity.csv`: `gate_id,capacity_persons_per_s,width_m,flow_per_m_s,status,evidence_ref` | 约束② | 2026-12-18 | 能提供（待门口边/净宽核对） | **新提**，待建表 |
 | R3 | `sinks.csv`: `sink_id,type,capacity,service_rate,batch_size,headway,status` | 约束③、排队估计 | 2026-12-18 | 替代方案（现有五类底表，数值待核） | 已收到，待正式签署 |
-| R4 | `gate_walktimes.csv`: `gate_id,zone_id,walk_time_s,status` | 约束④、目标 | 2026-12-18 | 替代方案（64 格键值齐全，数值待踏勘） | 已收到，待正式签署 |
-| R5 | `gate_sink_walktimes.csv`: `gate_id,sink_id,walk_time_s,route_id,status` | 目标、约束④ | 2026-12-18 | 能提供（待室外图和汇点接入） | **新提**，待建表 |
+| R4 | `gate_walktimes.csv`: `gate_id,zone_id,reachable,walk_time_s,distance_m,status,evidence_ref,verification_plan` | 约束④、目标 | 2026-12-18 | 替代方案（64 格键值齐全；`reachable`/数值待踏勘） | 64 格待判定（`reachable` 空、`UNVERIFIED`）；D023 补充后复核 |
+| R5 | `gate_sink_walktimes.csv`: `gate_id,sink_id,reachable,walk_time_s,distance_m,route_id,status,evidence_ref,verification_plan` | 目标、约束④ | 2026-12-18 | 能提供（待室外图和汇点接入） | 20 格待判定（`reachable` 空、`UNVERIFIED`）；D023 补充后复核 |
 | R6 | `default_paths.csv`: `zone_id,default_gate,default_sink_id,default_walk_time_s,status` | 约束④分母 | 2026-12-18 | 能提供（可由 F4+F5 派生） | **新提**，待建表 |
 | R7 | `guide_points.csv`: `point_id,x,y,standing_staff,coverage_radius_m,status` | `cov_z`、`c_z` | 2026-12-18 | 替代方案（20 个候选，待现场核） | 已收到，待正式签署 |
 
 **M1 回复栏**：请逐条填“能提供 / 不能提供 / 替代方案”，并给替代方案的字段映射。M1 预答复已记录在 `deliverables/G1/M1/INTERFACE_CONTRACTS_M1预答复.md`，本表不替代正式签署。
+
+> F4 `reachable=true` 时 `distance_m` 与 `walk_time_s` 均必填（有限正数）；F5 `reachable=true` 时 `walk_time_s` 必填、`distance_m` 若给出须有限正数。F5 缺行、`reachable` 空、`reachable=true`+`UNVERIFIED` 与 `reachable=false`+证据四者分开处理，见 §3.4/§3.5/§4.5。
 
 ### 8.2 FR-003：M3 → M2（实测阻抗格式）
 
@@ -497,7 +547,7 @@ assign_hash = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 | M2 消费者 | 刘鑫 | §5 格式可解析、V1–V15 可校验 | 〔待签〕 | 〔待填〕 | 待签 |
 | L0 批准/冻结 | L0 组长 | 冻结 v1.0、登记变更控制 | 〔待签〕 | 〔待填〕 | 待批准 |
 
-> 签署即表示已读本契约、认领对应责任、同意 §7 变更规则。M1/M2 签署前，本文件为 **v1.0-rc1**，不得对外称“已冻结”。
+> 签署即表示已读本契约、认领对应责任、同意 §7 变更规则。M1/M2 签署前，本文件为 **v1.0-rc3**，不得对外称“已冻结”。
 
 > **催办记录（2026-12-14）**：L0 复验 D024 要求继续催办 M1/M2 在 §9 签字。M3 已准备
 > `deliverables/G1/M3/M1M2_签字催办.md`（含给 M1、M2 的原文），M1/M2 尚未签署；本文件
