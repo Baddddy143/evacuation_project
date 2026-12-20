@@ -510,17 +510,17 @@ assign_hash = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 ### 8.1 FR-002：M3 → M1
 
-| 需求 | 文件/字段 | 用途 | 最迟到位 | M1 预答复（2026-12-13） | 状态 |
-|---|---|---|---|---|---|
-| R1 | `zones.csv`: `zone_id,pop,default_gate,level,status` | 需求守恒、默认门 | 2026-12-16 | 能提供（已有；`pop` 合计 10,000） | 已收到，待正式签署 |
-| R2 | `gate_capacity.csv`: `gate_id,capacity_persons_per_s,width_m,flow_per_m_s,status,evidence_ref` | 约束② | 2026-12-18 | 能提供（待门口边/净宽核对） | **新提**，待建表 |
-| R3 | `sinks.csv`: `sink_id,type,capacity,service_rate,batch_size,headway,status` | 约束③、排队估计 | 2026-12-18 | 替代方案（现有五类底表，数值待核） | 已收到，待正式签署 |
-| R4 | `gate_walktimes.csv`: `gate_id,zone_id,reachable,walk_time_s,distance_m,status,evidence_ref,verification_plan` | 约束④、目标 | 2026-12-18 | 替代方案（64 格键值齐全；`reachable`/数值待踏勘） | 64 格待判定（`reachable` 空、`UNVERIFIED`）；D023 补充后复核 |
-| R5 | `gate_sink_walktimes.csv`: `gate_id,sink_id,reachable,walk_time_s,distance_m,route_id,status,evidence_ref,verification_plan` | 目标、约束④ | 2026-12-18 | 能提供（待室外图和汇点接入） | 20 格待判定（`reachable` 空、`UNVERIFIED`）；D023 补充后复核 |
-| R6 | `default_paths.csv`: `zone_id,default_gate,default_sink_id,default_walk_time_s,status` | 约束④分母 | 2026-12-18 | 能提供（可由 F4+F5 派生） | **新提**，待建表 |
-| R7 | `guide_points.csv`: `point_id,x,y,standing_staff,coverage_radius_m,status` | `cov_z`、`c_z` | 2026-12-18 | 替代方案（20 个候选，待现场核） | 已收到，待正式签署 |
+M1 供数以 [PR #4 的 D026 快照 `9359f20`](https://github.com/Baddddy143/evacuation_project/tree/9359f206b101690e3d7e33c99c85f5fc6bb25d9e) 为准。情景或代理字段保留原有证据状态。D026 路网推算值按 §4.5 用于获准联调，实际路径与服务能力待现场或运营资料核对。
 
-**M1 回复栏**：请逐条填“能提供 / 不能提供 / 替代方案”，并给替代方案的字段映射。M1 预答复已记录在 `deliverables/G1/M1/INTERFACE_CONTRACTS_M1预答复.md`，本表不替代正式签署。
+| 需求 | 文件/字段 | 用途 | 最迟到位 | M1 供数答复 | 当前状态与交付边界 |
+|---|---|---|---|---|---|
+| R1 | `zones.csv`: `zone_id,pop,default_gate,level,status` | 需求守恒、默认门 | 2026-12-16 | **能提供。** 16 区字段齐全，`pop=seats` 合计 10,000 人。按 D016，Z02 为 400、Z03 为 700。 [需求区表](https://github.com/Baddddy143/evacuation_project/blob/9359f206b101690e3d7e33c99c85f5fc6bb25d9e/data/processed/zones.csv) | 可提供情景人数、楼层和默认门草案。16 区均为 `UNVERIFIED`，票区与实际路径待核。 |
+| R2 | `gate_capacity.csv`: `gate_id,capacity_persons_per_s,width_m,flow_per_m_s,status,evidence_ref` | 约束② | 2026-12-18 | **替代方案。** 可从 4 条 `type=door` 的 `IND_GATE_*` 出场门边映射。取 `from → gate_id`、`width → width_m`、`capacity → capacity_persons_per_s`，比流量读取 `derivation_inputs.specific_flow_people_per_m_s`，原样保留 `status,evidence_ref,segment_id`。 [边表](https://github.com/Baddddy143/evacuation_project/blob/9359f206b101690e3d7e33c99c85f5fc6bb25d9e/data/processed/edges.geojson) | 4 条门边为 `UNVERIFIED`，各用模型假定 3.0 m × 1.2 人/(m·s) = 3.6 人/s。独立门能力表、实际净宽和共享瓶颈扣减待核，按获准联调范围读取。 |
+| R3 | `sinks.csv`: `sink_id,type,capacity,service_rate,batch_size,headway,status` | 约束③、排队估计 | 2026-12-18 | **能提供联调表。** 五类汇点均有 `capacity`（同时容纳/等候人数）和 `service_rate`（人/s），`walk_home` 映射为分配方式 `home`。地铁、公交提供批次和间隔，出租保留原表每车平均载客与单上客位秒/车，按 FR-001 §3 读取连续服务总速率。 [汇点表](https://github.com/Baddddy143/evacuation_project/blob/9359f206b101690e3d7e33c99c85f5fc6bb25d9e/data/processed/sinks.csv) | 5 行均为 `UNVERIFIED`。住宿、步行回家按连续服务，批次字段留空。活动日首批时刻或班次、服务能力及完整接入待核。 |
+| R4 | `gate_walktimes.csv`: `gate_id,zone_id,reachable,walk_time_s,distance_m,status,evidence_ref,verification_plan` | 约束④、目标 | 2026-12-18 | **能提供 D026 推算表。** 64 个唯一组合均为 `reachable=true`，距离和时间 64/64 非空，计算状态 `DERIVED`，保留图摘要、路径边序、证据和复核计划。 [区到门矩阵](https://github.com/Baddddy143/evacuation_project/blob/9359f206b101690e3d7e33c99c85f5fc6bb25d9e/data/processed/gate_walktimes.csv) | 64 行证据状态均为 `UNVERIFIED`，可达性仅适用于 D026 图。门槛、楼梯与实际步行线待复核。 |
+| R5 | `gate_sink_walktimes.csv`: `gate_id,sink_id,reachable,walk_time_s,distance_m,route_id,status,evidence_ref,verification_plan` | 目标、约束④ | 2026-12-18 | **替代方案。** 可提供 C4 的四门 × 五类汇点预检，含 `gate_id,sink_id,mode,route_id,status,evidence_ref,verification_plan`，`route_id=GS:{gate_id}:{mode}`。 [20 格预检](https://github.com/Baddddy143/evacuation_project/blob/9359f206b101690e3d7e33c99c85f5fc6bb25d9e/docs/evidence/C4/C4_F5_%E9%97%A8%E5%88%B0%E6%B1%87%E7%82%B9%E4%BA%A4%E6%8E%A5%E9%A2%84%E6%A3%80_20261214.csv) | 20 格均 `UNVERIFIED`，`reachable`、完整距离和时间留空。候选室外路段供取证，正式 `gate_sink_walktimes.csv` 等实际汇点入口和连续接入核定后提供。 |
+| R6 | `default_paths.csv`: `zone_id,default_gate,default_sink_id,default_walk_time_s,status` | 约束④分母 | 2026-12-18 | **不能提供完整表。** 可从 `zones.csv` 提供 `zone_id,default_gate`；F4 有 D026 模型步行值。 [需求区表](https://github.com/Baddddy143/evacuation_project/blob/9359f206b101690e3d7e33c99c85f5fc6bb25d9e/data/processed/zones.csv) | 默认汇点和完整 F5 待核。待 A 段 `default` 的门、汇点与两段路径确认后，按 F4 + F5 形成固定分母并登记版本。 |
+| R7 | `guide_points.csv`: `point_id,x,y,standing_staff,coverage_radius_m,status` | `cov_z`、`c_z` | 2026-12-18 | **能提供候选表。** 20 个点有 ID、WGS84 坐标、来源和复核计划，`standing_staff=2`、`coverage_radius_m=30` 来自项目配置。 [引导候选表](https://github.com/Baddddy143/evacuation_project/blob/9359f206b101690e3d7e33c99c85f5fc6bb25d9e/data/processed/guide_points.csv) | 20 个候选均为 `UNVERIFIED`。可布设性、实际站位、净空和覆盖范围待核，`cov_z` 由 M3 派生。 |
 
 > F4 `reachable=true` 时 `distance_m` 与 `walk_time_s` 均必填（有限正数）；F5 `reachable=true` 时 `walk_time_s` 必填、`distance_m` 若给出须有限正数。F5 缺行、`reachable` 空、`reachable=true`+`UNVERIFIED` 与 `reachable=false`+证据四者分开处理，见 §3.4/§3.5/§4.5。
 
