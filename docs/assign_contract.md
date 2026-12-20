@@ -3,8 +3,8 @@
 | 项 | 内容 |
 |---|---|
 | 契约编号 | IC-ASSIGN-01 |
-| 版本 | **v1.0-rc3（评审稿；三方签署后冻结为 v1.0）** |
-| 修订 | 2026-12-19：按 D023 对齐 F4/F5 的 `reachable` 三态与 §4.5 估算范围；同日按 M1 复核补 F5 缺行、`reachable`/`status` 分离、F4 `distance_m` 必填；F4 64 格、F5 20 格仍待判定 |
+| 版本 | **v1.0-rc4（评审稿；三方签署后冻结为 v1.0）** |
+| 修订 | 2026-12-19：按 D023 对齐 F4/F5 的 `reachable` 三态与 §4.5 估算范围；按 M1 复核补 F5 缺行、`reachable`/`status` 分离、F4 `distance_m` 必填。2026-12-20：收紧 D026 估算范围（只读草案已有值）；1.3× 仅显式合成联调。F4 64 格、F5 20 格仍待判定 |
 | 起草人 | M3 邓佩（优化与决策算法） |
 | 消费者 | M2 刘鑫（带方案仿真）、L0 组长（门禁与答辩口径） |
 | 数据供方 | M1 古政然（图、需求区、汇点、步行时间）、M2 刘鑫（实测阻抗、情景参数） |
@@ -150,8 +150,8 @@ M2 阻抗 ──┘                                      │
 | `zone_id` | string | — | 是 | 引用 F1 | 未知 ID → 忽略该行并告警 |
 | `gate_id` | string | — | 是 | 引用 D015 四门 | 未知 ID → 忽略该行并告警 |
 | `reachable` | boolean 或空 | — | 列必填（值可空） | `true`=可达；`false`=不可达；空=未判定/缺测 | 空 → `status=UNVERIFIED`，正式求解报缺项；不得当 `false`、不得置 0 |
-| `walk_time_s` | number | s | `reachable=true` 时必填 | 从区到门的**有向**步行时间，含楼梯；有限且 >0 | 缺失/≤0 → 正式求解报 `E_MISSING_WALK`，**保留 `reachable=true`**；仅在显式联调场景可用 §4.5 估算 |
-| `distance_m` | number | m | `reachable=true` 时必填 | 路径长度；有限且 >0；`reachable=false` 时留空 | 缺失/≤0 → 正式求解报 `E_MISSING_DISTANCE`，**保留 `reachable=true`**；仅在显式联调场景可用 §4.5 估算 |
+| `walk_time_s` | number | s | `reachable=true` 时必填 | 从区到门的**有向**步行时间，含楼梯；有限且 >0 | 缺失/≤0 → 正式求解报 `E_MISSING_WALK`，**保留 `reachable=true`**；仅显式 `synthetic=true`+`data_status=synthetic` 且运行参数开启估算的合成联调可用 §4.5 估算；D026 不估算 |
+| `distance_m` | number | m | `reachable=true` 时必填 | 路径长度；有限且 >0；`reachable=false` 时留空 | 缺失/≤0 → 正式求解报 `E_MISSING_DISTANCE`，**保留 `reachable=true`**；仅显式合成联调可用 §4.5 估算；D026 不估算 |
 | `status` | enum | — | 是 | `VERIFIED` / `DERIVED` / `UNVERIFIED` / `UNREACHABLE` | 缺失 → `UNVERIFIED`；`UNREACHABLE` 仅允许与 `reachable=false` 配对 |
 | `evidence_ref` | string | — | 是；`UNREACHABLE` 时必须含对应图版本的不可达证据 | 路线/实测/推导；不可达时写 `graph_version`/图摘要或证据 ID | 缺失 → `NO_EVIDENCE`；`UNREACHABLE` 缺证据 → 报 `E_UNREACHABLE_EVIDENCE` |
 | `verification_plan` | string | — | `UNVERIFIED` / `UNREACHABLE` 时必填 | 待核实或不可达复核计划（对象、方法、留证） | 缺失 → 报缺项，不得把 `reachable=false` 直接当结论 |
@@ -177,7 +177,7 @@ M2 阻抗 ──┘                                      │
 | `gate_id` | string | — | 是 | 四门 | 缺行 → 报告缺失的 `(gate_id, sink_id)`，正式求解前停止；不得据此置 0 |
 | `sink_id` | string | — | 是 | 引用 F3 | 缺行 → 报告缺失的 `(gate_id, sink_id)`，正式求解前停止；不得据此置 0 |
 | `reachable` | boolean 或空 | — | 列必填（值可空） | `true`=可达；`false`=不可达；空=未判定/缺测 | 空 → `status=UNVERIFIED`，正式求解报缺项；不得当 `false`、不得置 0 |
-| `walk_time_s` | number | s | `reachable=true` 时必填 | 从门到汇点的有向步行时间；>0 | 缺失/≤0 → 正式求解报 `E_MISSING_WALK`；仅在显式联调场景可用 §4.5 估算 |
+| `walk_time_s` | number | s | `reachable=true` 时必填 | 从门到汇点的有向步行时间；>0 | 缺失/≤0 → 正式求解报 `E_MISSING_WALK`；仅显式合成联调可用 §4.5 估算；D026 不估算 |
 | `distance_m` | number | m | 否 | 路径长度；`reachable=false` 时留空 | 缺失 → 仅诊断 |
 | `route_id` | string | — | `reachable=true` 时必填 | `GS:{gate_id}:{mode}`，mode 由 sink 类型映射 | 不可达/未判定时可空；可达时缺失 → 按规则生成 |
 | `status` | enum | — | 是 | `VERIFIED` / `DERIVED` / `UNVERIFIED` / `UNREACHABLE` | 缺失 → `UNVERIFIED`；`UNREACHABLE` 仅允许与 `reachable=false` 配对 |
@@ -274,7 +274,7 @@ M2 阻抗 ──┘                                      │
 3. **`reachable=true`：先判“图上可达”，再按 `status` 和运行类型判数据能否使用（见步骤 5）。**
    - **F4**：`distance_m` 与 `walk_time_s` **都**必须有限且 >0。任一缺失/≤0 → 列为待补并报对应字段（`E_MISSING_DISTANCE` / `E_MISSING_WALK`）；**保留该行 `reachable=true`**；正式求解停止，不得改成 `false`、不得置 0。
    - **F5**：`walk_time_s` 必须有限且 >0（缺失/≤0 → `E_MISSING_WALK`，保留 `reachable=true`）；`distance_m` 若给出必须有限且 >0（M1 本次未要求 F5 距离必填）。
-   - 上述字段缺失时，只有合成/获准联调可按步骤 6 估算；正式求解不得运行时估算。
+   - 上述字段缺失时，只有显式 `synthetic=true` + `data_status=synthetic` 且运行参数开启估算的合成联调可按步骤 6 估算；D026 获准联调不估算，只报缺项；正式求解不得运行时估算。
 4. **`reachable` 为空（仅此条件触发缺测；`status=UNVERIFIED` 单独不触发）**：
    - 图上可达性未判定/缺测；正式求解报 `E_MISSING_REACHABILITY`（列出行）；**不得当 `false`、不得置 0、不得估算**。
 5. **`reachable=true` 的数据状态（正式求解）**：
@@ -283,9 +283,9 @@ M2 阻抗 ──┘                                      │
    - `UNVERIFIED`：**草案图可达、路径证据待核**；正式求解报 `E_PENDING_EVIDENCE` 并停止；**不得当缺测、不得置 0、不得改成 `false`**。D026 独立草案就是这种情况；仅可按步骤 6 用于获准联调，不得进入正式结论。
    - `UNREACHABLE` 与 `reachable=true` 矛盾 → 报 `E_STATUS_CONFLICT` 并停止。
 6. **联调/合成场景（不得作为默认，不得进入正式结论）**：
-   - **合成**：必须显式 `synthetic=true` 且 `data_status=synthetic`，并在运行参数显式开启估算。缺失的 `reachable`/`distance_m`/`walk_time_s` 才可用冻结图 `graph.json` 的最短路：`walk_time_s = distance_m / v0 + stair_penalty_s`（`v0=1.34 m/s`）；仍缺且有 WGS84 坐标时，`distance_m = 1.3 × 直线距离`（1.3 为路径迂回系数）、`walk_time_s = distance_m / v0`。
-   - **获准联调（D026 独立草案）**：须 L0 批准、`data_status=unverified`、`run_id` 带 `-dry`；可使用 `reachable=true` + `status=UNVERIFIED` 的草案图数据。若 `distance_m`/`walk_time_s` 缺失，可按上一款估算并标注；`reachable` 为空仍按缺测处理，不估算。
-   - 估算行标 `ESTIMATED_GEODESIC` / `DERIVED_SYNTHETIC`，并记 `synthetic=true` 或 `data_status=unverified`；**不得进入正式结论**。
+   - **合成（唯一允许估算的场景）**：必须显式 `synthetic=true` 且 `data_status=synthetic`，并在运行参数显式开启估算。缺失的 `reachable`/`distance_m`/`walk_time_s` 才可用冻结图 `graph.json` 的最短路：`walk_time_s = distance_m / v0 + stair_penalty_s`（`v0=1.34 m/s`）；仍缺且有 WGS84 坐标时，`distance_m = 1.3 × 直线距离`（1.3 为路径迂回系数）、`walk_time_s = distance_m / v0`。**1.3× 直线距离只允许在此显式合成联调中使用。**
+   - **获准联调（D026 独立草案）**：须 L0 批准、`data_status=unverified`、`run_id` 带 `-dry`；只读取草案中已有的路网推算值，可使用 `reachable=true` + `status=UNVERIFIED` 的草案图数据。`distance_m` 或 `walk_time_s` 缺失时，报告具体缺项（`E_MISSING_DISTANCE` / `E_MISSING_WALK`），并**保留该行原有的 `reachable` 状态**；不得估算、不得改成 `false`、不得置 0。`reachable` 为空仍按缺测处理，不估算。
+   - 估算行只来自合成场景，标 `ESTIMATED_GEODESIC` / `DERIVED_SYNTHETIC`，并记 `synthetic=true`；D026 获准联调不产生估算行。**不得进入正式结论**。
    - 即使联调，`reachable=false` 且证据齐全仍按不可达 `x=0`；`reachable=false` 无证据报错，不估算。
 7. **区级结果**：
    - 某区所有 OD 都是“有证据的不可达” → 该区无法分配，LP 不可行；进入 `docs/assign_feasibility.md` 的降级分支，标 `E_ZONE_UNREACHABLE`。
@@ -547,7 +547,7 @@ assign_hash = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 | M2 消费者 | 刘鑫 | §5 格式可解析、V1–V15 可校验 | 〔待签〕 | 〔待填〕 | 待签 |
 | L0 批准/冻结 | L0 组长 | 冻结 v1.0、登记变更控制 | 〔待签〕 | 〔待填〕 | 待批准 |
 
-> 签署即表示已读本契约、认领对应责任、同意 §7 变更规则。M1/M2 签署前，本文件为 **v1.0-rc3**，不得对外称“已冻结”。
+> 签署即表示已读本契约、认领对应责任、同意 §7 变更规则。M1/M2 签署前，本文件为 **v1.0-rc4**，不得对外称“已冻结”。
 
 > **催办记录（2026-12-14）**：L0 复验 D024 要求继续催办 M1/M2 在 §9 签字。M3 已准备
 > `deliverables/G1/M3/M1M2_签字催办.md`（含给 M1、M2 的原文），M1/M2 尚未签署；本文件

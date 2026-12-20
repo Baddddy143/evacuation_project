@@ -2,7 +2,7 @@
 
 | 项 | 内容 |
 |---|---|
-| 版本 | v1.0-rc3（与 `docs/assign_model.md`、`docs/assign_contract.md` 同版） |
+| 版本 | v1.0-rc4（与 `docs/assign_model.md`、`docs/assign_contract.md` 同版） |
 | 起草人 | M3 邓佩 |
 | 对应代码 | `proto/assign_proto.py --infeasible`、`proto/sensitivity.py` |
 | 证据 | `deliverables/G1/M3/evidence/infeasible.txt`、`sensitivity.csv`、`sensitivity.svg` |
