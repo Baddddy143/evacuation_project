@@ -1,6 +1,6 @@
 # M3 证据目录（G1）
 
-本目录保存 2026-12-13 的实际执行输出，供 L0 复验。所有数字均来自
+本目录保存 2026-12-13 至 2026-12-20 的实际执行输出，供 L0 复验。所有数字均来自
 `python -B proto/*.py` 的真实运行，不是手写。
 
 | 文件 | 对应命令 | 内容 |
@@ -12,6 +12,8 @@
 | `sensitivity.csv` | `python proto/sensitivity.py` | 7 个 ±20% case 的数字 |
 | `sensitivity.svg` | 同上 | 目标/排队人时图 |
 | `assign_demo.json` | `python proto/assign_proto.py --demo --emit-assign ...` | 23 条记录、10,000 人、audit |
+| `config_used.yaml` | 与 `config/config.yaml` 同一字节 | D021 实际读取配置的留存样例（SHA-256 `d5b761c4…`） |
+| `acceptance_20261220.md` | 回签前复核记录 | config_hash、缺配置退出 2、同图同秒唯一编号、Z02/Z12 服从率 |
 
 说明：
 
@@ -25,3 +27,9 @@
 4. D025：等价最优解可能因求解器退化给出不同区名。§4.6.1 采用 L0 的 GLOP 复跑名单
    （受益 Z01/Z02/Z04/Z14，被迫改道 Z03/Z07/Z14/Z16）；脚本 `[benefit] benefit_ids` /
    `forced_ids` 输出当次名单，不要手抄。
+5. D021：`config_hash` 取实际读取的 `config/config.yaml` 文件字节 SHA-256
+   （`d5b761c4ac06…`）；内存参数指纹 `c6ccaa37a84a…` 只放在 `audit.param_fingerprint`。
+   配置文件缺失时 `--demo` 退出码 2，不再用内存摘要假充 config_hash。
+6. 分配编号 `assign_id` 保留 `ASG-SYNTH-{时间}-{8hex}` 格式，8hex 含随机 nonce；
+   同图同秒、不同清空时间或重复生成都唯一。`compliance` 由整数 `covered_pop` 先算
+   `cov_z` 再算 `c_z`，最后保留 6 位小数（Z02=0.475467、Z12=0.474462）。

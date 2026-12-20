@@ -422,7 +422,7 @@ G1 没有仿真，`proto/assign_proto.py` 用确定性流体代理：
 
 ### 8.4 写出字段
 
-严格按 `docs/assign_contract.md` §5.3 的 8 个字段；`route_id = R:{zone}:{gate}:{mode}`；`compliance = c_z`（同区一致）；`guide_count` 按覆盖比例分摊（同区最大余数，Σ = `round(p_z × cov_z)`）。
+严格按 `docs/assign_contract.md` §5.3 的 8 个字段；`route_id = R:{zone}:{gate}:{mode}`；`compliance = c_z`（同区一致；先取整数 `covered_pop` → `cov_z=covered_pop/pop` → `c_z`，写出保留 6 位）；`guide_count` 的目标为 `min(covered_pop, Σflow)`，按 `flow` 分摊（同区最大余数）。
 
 ---
 

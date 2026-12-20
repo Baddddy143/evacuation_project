@@ -2,7 +2,8 @@
 # -*- coding: utf-8 -*-
 """散场 · 分配器 LP 原型（M3 / W3 / W6）
 
-只使用合成数据（synthetic=true），不读 data/、config/、sim/，不写 results/。
+只使用合成数据（synthetic=true）；不读 data/、sim/，不写 results/。
+按 D021 读取 config/config.yaml 的文件字节作为 config_hash（可用 --config 指定）。
 
 主路径：OR-Tools GLOP 解 320 变量 LP。
 后备路径：环境缺少 OR-Tools 时，用同模型的纯 Python 两阶段单纯形求解，
@@ -23,6 +24,7 @@ import copy
 import hashlib
 import json
 import math
+import secrets
 import sys
 import time
 from dataclasses import dataclass, field
@@ -42,6 +44,7 @@ except Exception:  # pragma: no cover - 依赖缺失时走后备路径
 
 
 ROOT = Path(__file__).resolve().parents[1]
+_ASSIGN_IDS: set = set()
 ZONE_IDS = [f"Z{i:02d}" for i in range(1, 17)]
 GATE_IDS = ["G_NORTH", "G_SOUTH", "G_INNER_1", "G_INNER_2"]
 SINK_TYPES = ["metro", "bus", "taxi", "lodging", "walk_home"]
@@ -164,10 +167,12 @@ def build_synthetic_scenario(clearance_time_s: float = 1800.0) -> dict:
     coverage = {}
     for i, z in enumerate(zones):
         cov = cov_pattern[i % len(cov_pattern)]
+        covered_pop = int(round(z["pop"] * cov))
+        cov_exact = covered_pop / z["pop"]
         coverage[z["zone_id"]] = {
-            "cov_z": cov,
-            "c_z": 0.3 + 0.7 * cov,
-            "covered_pop": int(round(z["pop"] * cov)),
+            "covered_pop": covered_pop,
+            "cov_z": cov_exact,
+            "c_z": 0.3 + 0.7 * cov_exact,
             "guide_point_id": f"GP_{i + 1:02d}" if cov > 0 else None,
             "status": "SYNTHETIC",
         }
@@ -225,7 +230,9 @@ def graph_hash(scenario: dict) -> str:
     return canonical_hash(spec)
 
 
-def config_hash(scenario: dict, gate_scale: float = 1.0, sink_scale: float = 1.0) -> str:
+def param_fingerprint(scenario: dict, gate_scale: float = 1.0, sink_scale: float = 1.0) -> str:
+    """内存参数指纹；只用于 audit，不作为 D021 的 config_hash。"""
+
     return canonical_hash(
         {
             "scenario_id": scenario["scenario_id"],
@@ -236,6 +243,70 @@ def config_hash(scenario: dict, gate_scale: float = 1.0, sink_scale: float = 1.0
             "sink_scale": sink_scale,
         }
     )
+
+
+def load_config(path: str) -> dict:
+    """读取实际配置文件字节并计算 D021 的 SHA-256；缺文件必须失败。"""
+
+    p = Path(path)
+    if not p.is_absolute():
+        p = (Path.cwd() / p).resolve()
+    if not p.is_file():
+        raise FileNotFoundError(f"E_CONFIG_MISSING: 找不到配置文件 {p}")
+    raw = p.read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    try:
+        data = json.loads(raw.decode("utf-8"))
+    except Exception as exc:
+        raise ValueError(f"E_CONFIG_PARSE: {p}: {exc}") from exc
+    try:
+        relative = p.resolve().relative_to(ROOT.resolve()).as_posix()
+    except ValueError:
+        relative = p.name
+    return {
+        "path": str(p),
+        "relative_path": relative,
+        "hash": digest,
+        "data": data,
+    }
+
+
+def apply_config(scenario: dict, info: dict) -> dict:
+    """把配置文件的实际取值应用到场景；参数变化只进 audit.param_fingerprint。"""
+
+    data = info["data"]
+    total = sum(int(z["pop"]) for z in scenario["zones"])
+    audience = int(data.get("audience", total))
+    if audience != total:
+        raise ValueError(f"E_CONFIG_AUDIENCE: audience={audience} != Σpop={total}")
+    guidance = data.get("guidance") or {}
+    c0 = float(guidance.get("c0", scenario["c0"]))
+    if not 0.0 <= c0 <= 1.0:
+        raise ValueError(f"E_CONFIG_C0: {c0}")
+    detour = 1.0 + float(data.get("max_detour_fraction", scenario["detour_limit"] - 1.0))
+    if detour <= 0:
+        raise ValueError(f"E_CONFIG_DETOUR: {detour}")
+    scenario["c0"] = c0
+    scenario["detour_limit"] = detour
+    scenario["coverage_radius_m"] = float(
+        guidance.get("coverage_radius_m", scenario.get("coverage_radius_m", 30.0))
+    )
+    scenario["config"] = {
+        "file": info["relative_path"],
+        "file_sha256": info["hash"],
+        "hash_source": "file_bytes_sha256",
+    }
+    scenario["config_hash"] = info["hash"]
+    # 先确定整数覆盖人数，再计算 cov_z/c_z；build_assign 也用同一顺序。
+    for z in scenario["zones"]:
+        zid = z["zone_id"]
+        pop = int(z["pop"])
+        covered = int(scenario["coverage"][zid]["covered_pop"])
+        cov = covered / pop
+        scenario["coverage"][zid]["cov_z"] = cov
+        scenario["coverage"][zid]["c_z"] = c0 + (1.0 - c0) * cov
+    scenario["param_fingerprint"] = param_fingerprint(scenario, 1.0, 1.0)
+    return scenario
 
 
 # ---------------------------------------------------------------------------
@@ -1090,6 +1161,21 @@ def round_solution(
     return out, {"gate_used": gate_used, "sink_used": sink_used}
 
 
+def _new_assign_id(scenario: dict, dt: datetime, assign_hash: str) -> str:
+    """保留 ASG-{scenario}-{时间}-{8hex} 格式；后缀含随机 nonce，保证每次唯一。"""
+
+    base = f"ASG-{scenario['scenario_id']}-{dt.strftime('%Y%m%dT%H%M%S')}"
+    for _ in range(100):
+        suffix = hashlib.sha256(
+            f"{assign_hash}:{secrets.token_hex(16)}".encode("utf-8")
+        ).hexdigest()[:8]
+        assign_id = f"{base}-{suffix}"
+        if assign_id not in _ASSIGN_IDS:
+            _ASSIGN_IDS.add(assign_id)
+            return assign_id
+    raise RuntimeError("E_ASSIGN_ID_COLLISION")
+
+
 def build_assign(
     scenario: dict,
     x_int: Dict[Tuple[str, str, str], int],
@@ -1110,10 +1196,12 @@ def build_assign(
         by_zone.setdefault(z, []).append((z, g, s, flow))
 
     for z, rows in by_zone.items():
-        cov = float(scenario["coverage"][z]["cov_z"])
-        target = int(round(float(look["zones"][z]["pop"]) * cov))
+        covered_pop = int(scenario["coverage"][z]["covered_pop"])
         total = sum(r[3] for r in rows)
-        target = min(target, total)
+        target = min(covered_pop, total)
+        pop = int(look["zones"][z]["pop"])
+        cov = covered_pop / pop
+        c_z = round(float(scenario["c0"]) + (1.0 - float(scenario["c0"])) * cov, 6)
         # 按 flow 比例分摊 guide_count，最大余数补足
         raw = [target * r[3] / total for r in rows]
         base = [int(math.floor(v)) for v in raw]
@@ -1122,7 +1210,6 @@ def build_assign(
         for i in order[:rem]:
             base[i] += 1
         point = scenario["coverage"][z]["guide_point_id"]
-        c_z = round(float(scenario["coverage"][z]["c_z"]), 6)
         for (zz, g, s, flow), gc in zip(rows, base):
             records.append(
                 {
@@ -1140,10 +1227,11 @@ def build_assign(
     mass = [{"zone_id": z, "pop": int(look["zones"][z]["pop"]),
              "assigned": sum(r["flow"] for r in records if r["zone_id"] == z)} for z in look["zones"]]
     total_flow = sum(r["flow"] for r in records)
-    now = datetime.now().astimezone().isoformat(timespec="seconds")
-    assign_id = f"ASG-SYNTH-{datetime.now().strftime('%Y%m%dT%H%M%S')}-{graph_hash(scenario)[:8]}"
+    now_dt = datetime.now().astimezone()
+    now = now_dt.isoformat(timespec="seconds")
     canonical = json.dumps(records, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     assign_hash = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+    assign_id = _new_assign_id(scenario, now_dt, assign_hash)
     audit = {
         "solver_status": "OPTIMAL",
         "variables_total": checks["variables_total"],
@@ -1160,6 +1248,9 @@ def build_assign(
         "T95_is_proxy": True,
         "gate_scale": gate_scale,
         "sink_scale": sink_scale,
+        "param_fingerprint": param_fingerprint(scenario, gate_scale, sink_scale),
+        "config_source": scenario.get("config", {}),
+        "assign_id_rule": "ASG-{scenario}-{time}-{8hex}; 8hex = sha256(assign_hash:nonce)[:8]",
         "degradations": degradations or [],
         "benefit": benefit,
         "checks": checks,
@@ -1175,7 +1266,7 @@ def build_assign(
         "synthetic": True,
         "data_status": "synthetic",
         "created_at": now,
-        "config_hash": config_hash(scenario, gate_scale, sink_scale),
+        "config_hash": scenario["config_hash"],
         "graph_hash": graph_hash(scenario),
         "clearance_time_s": float(scenario["clearance_time_s"]),
         "detour_limit": float(scenario["detour_limit"]),
@@ -1391,13 +1482,18 @@ def print_msa(msa: dict) -> None:
     )
 
 
-def run_demo(args: argparse.Namespace) -> int:
+def run_demo(args: argparse.Namespace, config_info: dict) -> int:
     scenario = build_synthetic_scenario(clearance_time_s=args.clearance)
+    apply_config(scenario, config_info)
     print(
         f"[scenario] id={scenario['scenario_id']} synthetic=true "
         f"zones={len(scenario['zones'])} gates={len(scenario['gates'])} "
         f"sinks={len(scenario['sinks'])} vars=320 population=10000 "
         f"T={scenario['clearance_time_s']:.0f}s detour_limit={scenario['detour_limit']}"
+    )
+    print(
+        f"[config] file={scenario['config']['file']} sha256={scenario['config_hash']} "
+        f"param_fingerprint={scenario['param_fingerprint']}"
     )
     print(f"[solver] backend={'ortools-glop' if HAS_ORTOOLS else 'builtin-simplex (OR-Tools 未安装，后备路径)'}")
     pc = precheck(scenario)
@@ -1451,6 +1547,9 @@ def run_demo(args: argparse.Namespace) -> int:
             "objective": msa["objective"],
             "checks": checks,
             "benefit": benefit,
+            "config_hash": scenario["config_hash"],
+            "param_fingerprint": param_fingerprint(scenario),
+            "config_source": scenario["config"],
             "msa": msa["history"],
             "variables": [
                 {"zone_id": z, "gate_id": g, "mode": MODE_BY_TYPE[scenario_lookup(scenario)["sinks"][s]["type"]],
@@ -1467,13 +1566,18 @@ def run_demo(args: argparse.Namespace) -> int:
     return 0 if ok else 1
 
 
-def run_infeasible(args: argparse.Namespace) -> int:
+def run_infeasible(args: argparse.Namespace, config_info: dict) -> int:
     scenario = build_synthetic_scenario(clearance_time_s=args.clearance)
+    apply_config(scenario, config_info)
     gate_scale = 0.55
     sink_scale = 0.55
     print(
         f"[scenario] id=SYNTH-INFEASIBLE synthetic=true "
         f"gate_scale={gate_scale} sink_scale={sink_scale} T={scenario['clearance_time_s']:.0f}s"
+    )
+    print(
+        f"[config] file={scenario['config']['file']} sha256={scenario['config_hash']} "
+        f"param_fingerprint={scenario['param_fingerprint']}"
     )
     for c in precheck(scenario, gate_scale=gate_scale, sink_scale=sink_scale):
         print(f"[precheck] {c['id']} {'PASS' if c['ok'] else 'FAIL'} {c['detail']}")
@@ -1508,14 +1612,24 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser.add_argument("--infeasible", action="store_true", help="能力不足用例 + 降级")
     parser.add_argument("--max-rounds", type=int, default=5, help="MSA 轮次上限，默认 5")
     parser.add_argument("--clearance", type=float, default=1800.0, help="计划清空时间 s，默认 1800")
+    parser.add_argument("--config", type=str, default=str(ROOT / "config" / "config.yaml"),
+                        help="实际读取的配置文件路径（D021 字节哈希；默认 config/config.yaml）")
     parser.add_argument("--quiet-vars", action="store_true", help="不打印 320 个变量明细")
     parser.add_argument("--emit-assign", type=str, default=None, help="写出 assign JSON 路径")
     parser.add_argument("--json-out", type=str, default=None, help="写出运行摘要 JSON 路径")
     args = parser.parse_args(argv)
+    if not (args.demo or args.infeasible):
+        parser.print_help()
+        return 2
+    try:
+        config_info = load_config(args.config)
+    except Exception as exc:
+        print(f"[config] ERROR {exc}", file=sys.stderr)
+        return 2
     if args.infeasible:
-        return run_infeasible(args)
+        return run_infeasible(args, config_info)
     if args.demo:
-        return run_demo(args)
+        return run_demo(args, config_info)
     parser.print_help()
     return 2
 
