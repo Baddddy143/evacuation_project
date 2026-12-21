@@ -26,6 +26,7 @@
   - 其余 → FAIL，24 小时内出 NCR；连续 2 次 FAIL 或单次修正超 3 个工作日 → 触发范围裁剪评审。
 - **红线（一票 FAIL）**：伪造/静默填充实测数据；擅自改人数总量；config 无哈希或哈希与试运行不匹配；A 段 `strategy` 非 `default`。
 - **本轮预审结论（2026-12-13）**：**FAIL / 打回**，12 项全部"证据缺失"（`data/`、`config/`、`results/`、`tests/`、`sim/`、`proto/` 六个目录不存在），NCR-G1-01～12 已下发；`frozen/G1/` 未归档。正式评审计划 2026-12-25 前。
+- **正式评审结论（2026-12-21）**：**CONDITIONAL PASS** —— 10 项 PASS（#3–#12）+ 2 项 CONDITIONAL（#1 票务逐项对应、#2 真实原始号牌）+ 0 项 FAIL，红线 0 命中；NCR-G1-01/02 限 48h 补齐（至 2026-12-23 20:40），NCR-G1-03～12 已关闭；G2 可先行开工；`frozen/G1/` 归档待 48h 补齐与 M1/M2/M3 会签后完成。
 
 ---
 
@@ -38,28 +39,28 @@
 |---|---|---|---|---|---|---|---|
 | L0-W1 | 管理件三件套（台账/门禁单/契约总表） | L0 | 无 | 2026-12-13 18:00 | L0 自检 | 通过 | `docs/PROJECT_LEDGER.md`、`deliverables/G1/G1_门禁验收单.md`、`docs/INTERFACE_CONTRACTS.md` |
 | L0-W2 | 排期与例行机制 | L0 | L0-W1 | 2026-12-14 12:00 | 四人确认 | 通过（公示完成，确认回收 0/3） | `deliverables/G1/G1_排期表.md`；站会四行已随表公示；待 M1/M2/M3 补签 |
-| L0-W3 | 两次触发式中期预检 | L0 | L0-W1；M1 产物 | 产物落盘后 24h | M1/M2/M3 | 进行中（机制就绪，**两项均未触发**） | `deliverables/G1/L0/G1_预检记录.md` |
-| L0-W4 | 口径评审与冻结见证 | L0 | M1-W5 | 2026-12-22 18:00 | M1 | 阻塞（预备会已开，正式评审前置未满足） | `deliverables/G1/L0/G1_口径评审记录.md`；`docs/config_freeze_note.md`（未冻结） |
-| L0-W5 | G1 门禁评审与签发 | L0 | L0-W1～W4 | 2026-12-25 18:00 | 项目组 | **打回**（预审，2026-12-13） | `deliverables/G1/G1_门禁验收单.md`；NCR-G1-01～12 |
-| M1-W1 | 数据契约与证据规范（SCHEMA/C1–C6） | M1 | 无 | 2026-12-15 12:00 | L0 | 待验收（PR#1 草稿已交） | `data/SCHEMA.md`、`docs/C1-C6_核销表.md`；待补：核销表逐行假定值/敏感性、门 ID 口径 |
-| M1-W2 | 16 需求区定稿 | M1 | M1-W1 | 2026-12-16 18:00 | L0 | 待验收（结构达标） | `zones_mapping.csv` 156 行、Σ=10,000、D016 已执行；`raw_id` 为 `DRAFT_*` 占位，真实号牌 0（77 个观察标签全未对上） |
+| L0-W3 | 两次触发式中期预检 | L0 | L0-W1；M1 产物 | 产物落盘后 24h | M1/M2/M3 | 已并入正式评审复跑（预检一/二未单独开立，记为 L0 流程瑕疵） | `deliverables/G1/L0/G1_预检记录.md`；`deliverables/G1/L0/evidence/G1-02_正式评审复跑_2026-12-21.txt` |
+| L0-W4 | 口径评审与冻结见证 | L0 | M1-W5 | 2026-12-22 18:00 | M1 | **通过**（config 冻结见证 2026-12-21） | `docs/config_freeze_note.md`（冻结哈希 `c6eeff37…`，run_id `synthetic_E1_s1_t600_982ada971272`） |
+| L0-W5 | G1 门禁评审与签发 | L0 | L0-W1～W4 | 2026-12-25 18:00 | 项目组 | **CONDITIONAL PASS**（正式评审 2026-12-21） | `deliverables/G1/G1_门禁验收单.md`（G1-GATE-v1.1）：10 PASS + 2 CONDITIONAL；NCR-G1-01/02 限 48h |
+| M1-W1 | 数据契约与证据规范（SCHEMA/C1–C6） | M1 | 无 | 2026-12-15 12:00 | L0 | **通过**（#3 PASS） | `data/SCHEMA.md`、`docs/C1-C6_核销表.md`（6 项全 UNVERIFIED，带假定/敏感性/核实计划） |
+| M1-W2 | 16 需求区定稿 | M1 | M1-W1 | 2026-12-16 18:00 | L0 | **CONDITIONAL**（门禁 #2，NCR-G1-02，48h） | `zones_mapping.csv` 156 行、Σ=10,000、D016 已执行；`raw_id` 为 `DRAFT_*` 占位，真实号牌 0 |
 | M1-W3 | 路网数字化与建图自检 | M1 | M1-W1 | 2026-12-18 18:00 | L0 | **通过**（冻结后重建 `75bd763` 已合入 main `2d6277c`） | `--check` exit 0：154 节点/335 边、七类齐、室内 97 段、受控边 32、户外 98/158、四门连通；S0–S3 exit 0；64 格 64/64；新图/矩阵哈希 `1d23e85c…` / `85469d7d…`，绑定冻结配置 `c6eeff37…` |
-| M1-W4 | 汇点与引导点位 | M1 | M1-W1 | 2026-12-18 18:00 | L0 | 待验收（联调值已填） | capacity 5/5、service_rate 5/5（D017 口径）、引导点 20；全部 `UNVERIFIED`，待运营方与现场核实 |
+| M1-W4 | 汇点与引导点位 | M1 | M1-W1 | 2026-12-18 18:00 | L0 | **通过**（#7 PASS） | capacity 5/5、service_rate 5/5（D017 口径）、引导点 20；全部 `UNVERIFIED`，待运营方与现场核实 |
 | M1-W5 | 参数冻结与情景配置 | M1 | M1-W2/W3/W4 | 2026-12-22 12:00 | L0 见证 | **通过**（2026-12-21 见证冻结） | `config/config.yaml` 冻结哈希 `c6eeff37…`（`config.sha256` 一致）；20 项参数核对通过；合成迷你图 E1 试运行 `synthetic_E1_s1_t600_982ada971272`；冻结说明 L0、M1 均已签（2026-12-21） |
-| M1-W6 | 数据字典与说明文档 | M1 | M1-W1～W5 | 2026-12-24 12:00 | L0 | 待验收（草稿已交） | `docs/DATA_DICTIONARY_v1.0.md`、`deliverables/G1/M1/数据基线说明.md`、`待人工实测表.md` |
-| M2-W1 | 指标规范（8 项） | M2 | 无 | 2026-12-15 18:00 | L0 | 待验收（PR#5 草稿） | `docs/metrics_spec.md` 已交；门 ID 已按 D015 落地 |
-| M2-W2 | 内核接口契约 + 阻抗交换格式 | M2 | M2-W1 | 2026-12-17 12:00 | L0/M3 | 待验收（**双方均待签**） | `docs/kernel_api.md`、`docs/edge_time_exchange.md`；M2/M3 签字行空白 |
-| M2-W3 | 运行记录格式 | M2 | M2-W1 | 2026-12-16 18:00 | L0 | 待验收（schema 可校验 demo） | `results/run_record.schema.json`；`data_status` 必填（D017）✓，但 `config_hash` 语义错位（D021） |
-| M2-W4 | 仓库骨架与最小可跑闭环 | M2 | M2-W2/W3 | 2026-12-19 18:00 | L0 | 待验收（demo exit 0） | `sim/` 9 模块、`tests/` 5 文件、`scripts/run_sim.py`；`python -m pytest -q` 本地 70 通过 / 34 被 L0 沙箱挡住 |
-| M2-W5 | 质检断言骨架 Q1–Q7 | M2 | M2-W4 | 2026-12-22 18:00 | L0 | 待验收 | `scripts/qa_group.py`；Q4/Q6 如实标 `not_implemented` |
-| M2-W6 | 数据需求单与设计说明 | M2 | M2-W1～W5 | 2026-12-24 18:00 | L0/M1 | 待验收（**M1 未签**） | `docs/data_requirements_M1.md` §6 签名空白 |
-| M3-W1 | 分配器输入契约 | M3 | 无 | 2026-12-16 12:00 | L0/M1/M2 | 未开始 | `docs/assign_contract.md` |
-| M3-W2 | 数学模型定稿 | M3 | 无 | 2026-12-17 18:00 | L0 | 未开始 | `docs/assign_model.md` |
-| M3-W3 | LP 原型 | M3 | M3-W2 | 2026-12-19 12:00 | L0 | 未开始 | `proto/assign_proto.py` |
-| M3-W4 | 公平性护栏 | M3 | M3-W2 | 2026-12-21 12:00 | L0 | 未开始 | `proto/detour_check.py` |
-| M3-W5 | 覆盖到服从率 | M3 | M3-W1 | 2026-12-19 18:00 | L0 | 未开始 | `proto/coverage.py` |
-| M3-W6 | 可行性、降级与灵敏度 | M3 | M3-W3 | 2026-12-22 18:00 | L0 | 未开始 | `docs/assign_feasibility.md` |
-| M3-W7 | 契约签署与说明文档 | M3 | M3 全部 | 2026-12-24 18:00 | L0 | 未开始 | `deliverables/G1/M3/` |
+| M1-W6 | 数据字典与说明文档 | M1 | M1-W1～W5 | 2026-12-24 12:00 | L0 | **通过**（#12 PASS） | `docs/DATA_DICTIONARY_v1.0.md`、`deliverables/G1/M1/数据基线说明.md`、`待人工实测表.md` |
+| M2-W1 | 指标规范（8 项） | M2 | 无 | 2026-12-15 18:00 | L0 | **通过**（#10/#12） | `docs/metrics_spec.md`；门 ID 按 D015 |
+| M2-W2 | 内核接口契约 + 阻抗交换格式 | M2 | M2-W1 | 2026-12-17 12:00 | L0/M3 | **通过**（#11 PASS） | `docs/kernel_api.md`、`docs/edge_time_exchange.md` 已签 |
+| M2-W3 | 运行记录格式 | M2 | M2-W1 | 2026-12-16 18:00 | L0 | **通过**（#10 PASS） | `results/run_record.schema.json`；D021 config_hash 语义已修（原始字节 SHA-256） |
+| M2-W4 | 仓库骨架与最小可跑闭环 | M2 | M2-W2/W3 | 2026-12-19 18:00 | L0 | **通过**（#10 PASS） | `sim/`、`tests/`、`scripts/`；L0 复跑 `pytest -q` = 123 passed（G1-02 §9） |
+| M2-W5 | 质检断言骨架 Q1–Q7 | M2 | M2-W4 | 2026-12-22 18:00 | L0 | **通过**（#10/#12） | `scripts/qa_group.py`；Q4/Q6 如实标 `not_implemented` |
+| M2-W6 | 数据需求单与设计说明 | M2 | M2-W1～W5 | 2026-12-24 18:00 | L0/M1 | **通过**（#11 PASS，M1 已签） | `docs/data_requirements_M1.md` §6 M1 已签 |
+| M3-W1 | 分配器输入契约 | M3 | 无 | 2026-12-16 12:00 | L0/M1/M2 | **通过**（IC-ASSIGN-01 v1.0 冻结） | `docs/assign_contract.md` §9 四方已签 |
+| M3-W2 | 数学模型定稿 | M3 | 无 | 2026-12-17 18:00 | L0 | **通过**（#11/#12） | `docs/assign_model.md` |
+| M3-W3 | LP 原型 | M3 | M3-W2 | 2026-12-19 12:00 | L0 | **通过**（#12） | `proto/assign_proto.py`、`deliverables/G1/M3/evidence/demo_run.txt` |
+| M3-W4 | 公平性护栏 | M3 | M3-W2 | 2026-12-21 12:00 | L0 | **通过**（#12） | `proto/detour_check.py`、`evidence/detour_check.txt` |
+| M3-W5 | 覆盖到服从率 | M3 | M3-W1 | 2026-12-19 18:00 | L0 | **通过**（#12） | `proto/coverage.py`、`evidence/coverage.txt` |
+| M3-W6 | 可行性、降级与灵敏度 | M3 | M3-W3 | 2026-12-22 18:00 | L0 | **通过**（#12） | `docs/assign_feasibility.md`、`evidence/infeasible.txt`、`sensitivity.csv` |
+| M3-W7 | 契约签署与说明文档 | M3 | M3 全部 | 2026-12-24 18:00 | L0 | **通过**（#11/#12） | `deliverables/G1/M3/优化层契约与原型验证报告.md` |
 
 **关键路径**：M1-W1（SCHEMA）→ M1-W3（graph）→ M1-W5（config）→ L0-W4（冻结见证）→ L0-W5（门禁）。M1 任一环节打回，门禁整体顺延，L0 在 24 小时内决定是否裁剪范围。
 
@@ -106,6 +107,7 @@
 | P-0031 | 2026-12-21 19:28 | L0 | 见证 | M1 | **config 冻结见证完成**：检出 `44e5df8`（分支 `g1/m1-config-freeze-prep`），工作树干净、`config.yaml` 为 `i/lf w/lf`；L0 独立重算 SHA-256 = `c6eeff3752d6e9b429faf88a00277880223b8bb50a881fdcc83cf8e4901601b3`，与 `config.sha256` 一致；20 项冻结参数逐项通过（`freeze_status=FROZEN`）。合成迷你图 E1 试运行 exit 0：`run_id=synthetic_E1_s1_t600_982ada971272`，记录 `config_hash` 与冻结哈希一致、`data_status=synthetic`、schema 通过。旧图 `config_sha256=d5b761c4ac06…` 与新配置不匹配，`load_scenario` 报 "Config changed"，须用冻结 config 重建。`docs/config_freeze_note.md` 已填并签 L0；M1 会签待补。本地已 ff 至 `44e5df8` | `docs/config_freeze_note.md` |
 | P-0032 | 2026-12-21 20:30 | L0 | 复验 | M1/M2 | M1 冻结后重建 `75bd763` 复核并合入 main（`2d6277c`）：`--check` exit 0（154/335、七类、97 室内段、32 受控边）；`graph.json` 的 `config_sha256=c6eeff37…`、`freeze_status=FROZEN`；S0–S3 exit 0（S1 275→273、北门入边 1→0）；`derive_gate_walktimes` 复跑哈希与提交文件**逐字节一致**；`check_g1_data` 64/64、pending 0；新哈希 graph `1d23e85c…`、walktimes `85469d7d…`，nodes/edges/sinks 不变。M2 已签 FR-004 分配契约（PR #9），门禁 #11 的 M1/M2 双向签署补齐；L0 批准 IC-ASSIGN-01 **v1.0 冻结**并登记 `docs/INTERFACE_CONTRACTS.md`；`config_freeze_note.md` 增 §6 重建登记 | `deliverables/G1/M1/G1_冻结后重建复验.md` |
 | P-0033 | 2026-12-21 20:35 | L0 | 合并 | M1 | 合并 PR #10（分支 `kcin0927-patch-1`，`e13862f`，M1 补签 config 冻结记录）：解决 `docs/config_freeze_note.md` 冲突——保留主分支 §6 重建登记，§5 签署行取 PR 的 M1 已签版本；冲突标记已清除。冻结说明 L0/M1 双方签署完成，门禁 #8 证据链闭合 | `docs/config_freeze_note.md` |
+| P-0034 | 2026-12-21 20:50 | L0 | 门禁 | 全体 | **G1 正式门禁评审**：10 项 PASS（#3–#12）+ 2 项 CONDITIONAL（#1 票务逐项对应、#2 真实原始号牌）+ 0 项 FAIL，红线 0 命中；判 **CONDITIONAL PASS**，NCR-G1-01/02 限 48h（至 2026-12-23 20:40），NCR-G1-03～12 关闭。L0 现场复跑：`--check` exit 0（154/335）、S0–S3 exit 0（S1 275→273）、64/64、capacity 335/335、pytest 123 passed、schema 通过、config↔graph 指纹一致。`frozen/G1/` 暂不归档（待 48h 补齐与 M1/M2/M3 会签） | `deliverables/G1/G1_门禁验收单.md`（G1-GATE-v1.1）、`deliverables/G1/L0/evidence/G1-02_正式评审复跑_2026-12-21.txt` |
 
 ---
 
@@ -179,6 +181,7 @@
 | D032 | 2026-12-21 | D026 JSON 的字节与行尾 | `data/processed/{nodes,edges,graph}.json` 以验收包原始 CRLF 字节保存，`.gitattributes` 为这三条路径加 `-text`，使见证哈希（`58d33a33…`、`2293dcd7…`、`3a82e192…`）不变；**禁止在冻结重建前对这些文件执行 `git add --renormalize` 或 eol 转换**。冻结后重建的 `graph.json` 以新字节登记新哈希 | 门禁哈希证据绑定原始字节；CRLF 规范化会静默改哈希、断证据链 | M1/M2/M3/L0 遵守 | L0 |
 | D033 | 2026-12-21 | config 冻结 | **G1 config 冻结生效**：`config/config.yaml`（commit `44e5df8`，`freeze_status=FROZEN`）SHA-256 = `c6eeff3752d6e9b429faf88a00277880223b8bb50a881fdcc83cf8e4901601b3`；`config/config.sha256` 与之一致；试运行 `run_id = synthetic_E1_s1_t600_982ada971272` 绑定该哈希。此后 config 任何字节变化 → 图/矩阵/run 全部作废。冻结后必须：用冻结 config 重建 `data/processed/graph.json`、重出 64 格、重跑 S0–S3 并登记新哈希 | 门禁 #8 与 RL-3 要求哈希、config.sha256、run_id、冻结说明四方一致；冻结前旧图为 DRAFT 指纹 `d5b761c4…`，不能再加载 | M1 重建、L0 复验 | L0 |
 | D034 | 2026-12-21 | 分配契约 v1.0 冻结 | **IC-ASSIGN-01 由 v1.0-rc4 升为 v1.0 冻结**：M3（12-13）、M1（12-20）、M2（12-21）均已签署，L0 2026-12-21 批准并登记；`docs/assign_contract.md` §9 L0 行已签、`docs/INTERFACE_CONTRACTS.md` §1/§5 状态更新。此后字段名/单位/空值语义变更须走 §7 变更流程 | 门禁 #11 要求 M1/M2 双向签署；冻结前不得作为定稿对外引用 | M1/M2/M3 遵守 | L0 |
+| D035 | 2026-12-21 | G1 门禁结论 | 判 **CONDITIONAL PASS**：10 项 PASS（#3–#12）+ 2 项 CONDITIONAL（#1/#2），红线 0；NCR-G1-01/02 48h 补齐（至 2026-12-23 20:40），补齐方式为票务原件或经 L0 认可的降级移交说明（转 G2 遗留 L-01/L-02）；G2 可先行开工；归档在 48h 补齐与 M1/M2/M3 会签后进行（生成 `frozen/G1/SHA256SUMS.txt` 并把 `GATE_STATUS.md` 改写为 FROZEN） | 按 G1 规则"≤2 项非阻塞缺陷 → CONDITIONAL PASS"；#1/#2 为票务证据缺口、不改变已冻结基线字节，故不阻塞 G2 开工 | M1 补齐、全体会签、L0 归档 | L0 |
 
 ---
 
