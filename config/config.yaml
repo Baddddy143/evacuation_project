@@ -1,6 +1,6 @@
 {
   "phase": "G1",
-  "freeze_status": "DRAFT",
+  "freeze_status": "FROZEN",
   "strategy": "default",
   "audience": 10000,
   "zone_group_audience": {
