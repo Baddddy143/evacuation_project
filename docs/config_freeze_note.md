@@ -110,3 +110,20 @@ Path      : <repo>\config\config.yaml
   3. 本文件、`config.sha256`、试运行结果文件三者是 G1 门禁第 8 项与红线 RL-3 的唯一证据链。
   4. 冻结后须用本 config 重建 `data/processed/graph.json` 与 64 格矩阵、重跑 S0–S3；旧图因 `config_sha256` 不匹配不得加载。
 - **签署**：L0 组长 **已签**　M1 古政然 〔待签〕　日期 2026-12-21
+
+## 6. 冻结后重建登记（2026-12-21，L0 复验）
+
+提交 `75bd763`（分支 `g1/m1-config-freeze-prep`，已合入 main `2d6277c`），按冻结配置重建图与矩阵：
+
+| 项 | 值 |
+|---|---|
+| `data/processed/graph.json` SHA-256 | `1d23e85cd3c87ff4524fabe82ed31dbaaa778ac7d846ea652e0b73c94102a372`（原 `3a82e192…`，旧图作废） |
+| `data/processed/gate_walktimes.csv` SHA-256 | `85469d7d9c581754036bb54aa4252c751a8c9ddf4895a402b46200b0fa010007`（原 `3e81f592…`，旧矩阵作废） |
+| `nodes.geojson` / `edges.geojson` / `sinks.csv` | 哈希不变（`58d33a33…` / `2293dcd7…` / `2138323e…`，仍为 D026 验收包原始字节） |
+| `graph.json` 内 `config_sha256` | `c6eeff3752d6e9b4…`（= 冻结哈希，一致）；`freeze_status=FROZEN` |
+| `build_graph.py --check` | **exit 0**：154 节点 / 335 边 / 0 孤点 / 四门连通 / 七类齐 / 室内 97 段 / 受控边 32 |
+| `derive_gate_walktimes.py` 复跑 | 64 对、64/64 非空、0 不可达；L0 复跑所得哈希与提交文件**逐字节一致** |
+| S0–S3 | 全部 exit 0；S1 `275→273`、北门入边 `1→0`（删 `IND_GATE_APPROACH_G_NORTH_F`、`IND_GATE_G_NORTH_F`） |
+| `check_g1_data.py` | 16 区 Σ=10,000、映射 156、`distances_filled=64`、`pending_reachability_pairs=0` |
+
+冻结绑定的试运行不变：`run_id = synthetic_E1_s1_t600_982ada971272`（config_hash = `c6eeff37…`）。重建说明见 `deliverables/G1/M1/G1_冻结后重建复验.md`。

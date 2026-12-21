@@ -43,9 +43,9 @@
 | L0-W5 | G1 门禁评审与签发 | L0 | L0-W1～W4 | 2026-12-25 18:00 | 项目组 | **打回**（预审，2026-12-13） | `deliverables/G1/G1_门禁验收单.md`；NCR-G1-01～12 |
 | M1-W1 | 数据契约与证据规范（SCHEMA/C1–C6） | M1 | 无 | 2026-12-15 12:00 | L0 | 待验收（PR#1 草稿已交） | `data/SCHEMA.md`、`docs/C1-C6_核销表.md`；待补：核销表逐行假定值/敏感性、门 ID 口径 |
 | M1-W2 | 16 需求区定稿 | M1 | M1-W1 | 2026-12-16 18:00 | L0 | 待验收（结构达标） | `zones_mapping.csv` 156 行、Σ=10,000、D016 已执行；`raw_id` 为 `DRAFT_*` 占位，真实号牌 0（77 个观察标签全未对上） |
-| M1-W3 | 路网数字化与建图自检 | M1 | M1-W1 | 2026-12-18 18:00 | L0 | 待验收（PR#4 `9359f20`，D026 降级验收通过，待合并） | `--check` exit 0：154 节点/335 边、七类齐、室内 97 段、受控边 32、户外 98/158、四门连通；S0–S3 exit 0；64 格 64/64；5 文件哈希与 D026 验收包一致 |
+| M1-W3 | 路网数字化与建图自检 | M1 | M1-W1 | 2026-12-18 18:00 | L0 | **通过**（冻结后重建 `75bd763` 已合入 main `2d6277c`） | `--check` exit 0：154 节点/335 边、七类齐、室内 97 段、受控边 32、户外 98/158、四门连通；S0–S3 exit 0；64 格 64/64；新图/矩阵哈希 `1d23e85c…` / `85469d7d…`，绑定冻结配置 `c6eeff37…` |
 | M1-W4 | 汇点与引导点位 | M1 | M1-W1 | 2026-12-18 18:00 | L0 | 待验收（联调值已填） | capacity 5/5、service_rate 5/5（D017 口径）、引导点 20；全部 `UNVERIFIED`，待运营方与现场核实 |
-| M1-W5 | 参数冻结与情景配置 | M1 | M1-W2/W3/W4 | 2026-12-22 12:00 | L0 见证 | 进行中 | `config/config.yaml` 草案 + S0/S1 已交；S2/S3 `PENDING_DEFINITION`；无 `config.sha256`、无 run_id |
+| M1-W5 | 参数冻结与情景配置 | M1 | M1-W2/W3/W4 | 2026-12-22 12:00 | L0 见证 | **通过**（2026-12-21 见证冻结） | `config/config.yaml` 冻结哈希 `c6eeff37…`（`config.sha256` 一致）；20 项参数核对通过；合成迷你图 E1 试运行 `synthetic_E1_s1_t600_982ada971272`；冻结说明 L0 已签，M1 会签待补 |
 | M1-W6 | 数据字典与说明文档 | M1 | M1-W1～W5 | 2026-12-24 12:00 | L0 | 待验收（草稿已交） | `docs/DATA_DICTIONARY_v1.0.md`、`deliverables/G1/M1/数据基线说明.md`、`待人工实测表.md` |
 | M2-W1 | 指标规范（8 项） | M2 | 无 | 2026-12-15 18:00 | L0 | 待验收（PR#5 草稿） | `docs/metrics_spec.md` 已交；门 ID 已按 D015 落地 |
 | M2-W2 | 内核接口契约 + 阻抗交换格式 | M2 | M2-W1 | 2026-12-17 12:00 | L0/M3 | 待验收（**双方均待签**） | `docs/kernel_api.md`、`docs/edge_time_exchange.md`；M2/M3 签字行空白 |
@@ -104,6 +104,7 @@
 | P-0029 | 2026-12-20 11:25 | L0 | 复验 | M1 | PR #4 `9359f20` 复验：5 个 `data/processed` 文件哈希与 D026 验收包逐字节一致；`--check` **exit 0**（154/335、七类、室内 97、受控边 32、户外 98/158、四门连通）；S0–S3 exit 0（S1 275→273、北门入边 1→0）；64/64 非空、pending 0；A1–A3 已写入数据基线说明与 C1–C6，SCHEMA/DATA_DICTIONARY 已补字段；config 未改、无 config.sha256、未动 L0 文件。**通过，可以合并** | `deliverables/G1/L0/G1_M1_PR4复验_D026入库_2026-12-20.md` |
 | P-0030 | 2026-12-21 18:30 | L0 | 同步 | 全体 | 远端全部分支已合并：PR #4 → `7cf624b`（含 `fae2f65` C4 班次证据）、PR #6（M2 数据需求）、PR #8（M3 rc4）→ `6c3b550`；本地已 merge `origin/main`（`e35a498`）。`fae2f65` 只补 C4 班次证据，D026 数据与 config 未改，复核通过。main 上 `--check` 仍 **exit 0**（154/335）；M1 已签 `assign_contract.md` §9 与 `data_requirements_M1.md`，M3 已签，**M2 仍待签**（门禁 #11）。D026 三个 JSON 为 CRLF 字节导致 `git status` 误报修改，已加 `.gitattributes -text` 保留原始字节与哈希 | `deliverables/G1/L0/G1_配置冻结见证安排_2026-12-21.md` |
 | P-0031 | 2026-12-21 19:28 | L0 | 见证 | M1 | **config 冻结见证完成**：检出 `44e5df8`（分支 `g1/m1-config-freeze-prep`），工作树干净、`config.yaml` 为 `i/lf w/lf`；L0 独立重算 SHA-256 = `c6eeff3752d6e9b429faf88a00277880223b8bb50a881fdcc83cf8e4901601b3`，与 `config.sha256` 一致；20 项冻结参数逐项通过（`freeze_status=FROZEN`）。合成迷你图 E1 试运行 exit 0：`run_id=synthetic_E1_s1_t600_982ada971272`，记录 `config_hash` 与冻结哈希一致、`data_status=synthetic`、schema 通过。旧图 `config_sha256=d5b761c4ac06…` 与新配置不匹配，`load_scenario` 报 "Config changed"，须用冻结 config 重建。`docs/config_freeze_note.md` 已填并签 L0；M1 会签待补。本地已 ff 至 `44e5df8` | `docs/config_freeze_note.md` |
+| P-0032 | 2026-12-21 20:30 | L0 | 复验 | M1/M2 | M1 冻结后重建 `75bd763` 复核并合入 main（`2d6277c`）：`--check` exit 0（154/335、七类、97 室内段、32 受控边）；`graph.json` 的 `config_sha256=c6eeff37…`、`freeze_status=FROZEN`；S0–S3 exit 0（S1 275→273、北门入边 1→0）；`derive_gate_walktimes` 复跑哈希与提交文件**逐字节一致**；`check_g1_data` 64/64、pending 0；新哈希 graph `1d23e85c…`、walktimes `85469d7d…`，nodes/edges/sinks 不变。M2 已签 FR-004 分配契约（PR #9），门禁 #11 的 M1/M2 双向签署补齐；L0 批准 IC-ASSIGN-01 **v1.0 冻结**并登记 `docs/INTERFACE_CONTRACTS.md`；`config_freeze_note.md` 增 §6 重建登记 | `deliverables/G1/M1/G1_冻结后重建复验.md` |
 
 ---
 
@@ -176,6 +177,7 @@
 | D031 | 2026-12-21 | 门禁 #8 试运行口径 | 用**合成迷你图** `tests/fixtures/mini_graph.json`（E1、seed 1、duration 600、`--config config/config.yaml`）做冻结绑定试运行，**不用 D026 场馆图**。理由：G1 stub 的 `load_graph` 只接受 `synthetic=true`，场馆图属 G2 真实内核；门禁 #8 要的是 config 哈希被 run 引用，不是 A 段结论。记录须 `data_status=synthetic`、`strategy=default`，只作冻结绑定、不进 E1/E2 对比 | 不改 synthetic 守卫、不把场馆图标成 synthetic（RL-1） | L0 执行、M1 在场 | L0 |
 | D032 | 2026-12-21 | D026 JSON 的字节与行尾 | `data/processed/{nodes,edges,graph}.json` 以验收包原始 CRLF 字节保存，`.gitattributes` 为这三条路径加 `-text`，使见证哈希（`58d33a33…`、`2293dcd7…`、`3a82e192…`）不变；**禁止在冻结重建前对这些文件执行 `git add --renormalize` 或 eol 转换**。冻结后重建的 `graph.json` 以新字节登记新哈希 | 门禁哈希证据绑定原始字节；CRLF 规范化会静默改哈希、断证据链 | M1/M2/M3/L0 遵守 | L0 |
 | D033 | 2026-12-21 | config 冻结 | **G1 config 冻结生效**：`config/config.yaml`（commit `44e5df8`，`freeze_status=FROZEN`）SHA-256 = `c6eeff3752d6e9b429faf88a00277880223b8bb50a881fdcc83cf8e4901601b3`；`config/config.sha256` 与之一致；试运行 `run_id = synthetic_E1_s1_t600_982ada971272` 绑定该哈希。此后 config 任何字节变化 → 图/矩阵/run 全部作废。冻结后必须：用冻结 config 重建 `data/processed/graph.json`、重出 64 格、重跑 S0–S3 并登记新哈希 | 门禁 #8 与 RL-3 要求哈希、config.sha256、run_id、冻结说明四方一致；冻结前旧图为 DRAFT 指纹 `d5b761c4…`，不能再加载 | M1 重建、L0 复验 | L0 |
+| D034 | 2026-12-21 | 分配契约 v1.0 冻结 | **IC-ASSIGN-01 由 v1.0-rc4 升为 v1.0 冻结**：M3（12-13）、M1（12-20）、M2（12-21）均已签署，L0 2026-12-21 批准并登记；`docs/assign_contract.md` §9 L0 行已签、`docs/INTERFACE_CONTRACTS.md` §1/§5 状态更新。此后字段名/单位/空值语义变更须走 §7 变更流程 | 门禁 #11 要求 M1/M2 双向签署；冻结前不得作为定稿对外引用 | M1/M2/M3 遵守 | L0 |
 
 ---
 

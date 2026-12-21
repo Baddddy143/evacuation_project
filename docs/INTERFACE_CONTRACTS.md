@@ -39,9 +39,9 @@
 |---|---|---|---|---|---|---|---|---|---|
 | **IC-GRAPH-01** | 图数据契约（graph） | M1 古政然 | M2、M3 | 2026-12-18 18:00 | v0.1 | 草稿 | L0 批准；数据字段变更需 M1 会签 + M2/M3 影响评估 | `data/SCHEMA.md`、`data/processed/nodes.geojson`、`data/processed/edges.geojson`、`data/processed/sinks.csv`、`data/processed/gate_walktimes.csv` | 4、5、6、7、12 |
 | **IC-RESULTS-01** | 运行记录契约（results） | M2 刘鑫 | M3、L0 | 2026-12-17 12:00 | v0.1 | 草稿 | L0 批准；字段变更需 M2 起草 + M3 会签 | `results/run_record.schema.json`、`docs/metrics_spec.md`、`docs/kernel_api.md` | 10、12 |
-| **IC-ASSIGN-01** | 分配契约（assign） | M3 邓佩 | M2、L0 | 2026-12-17 18:00 | v1.0-rc1 | 评审中（M3 已签，待 M1/M2/L0） | L0 批准；字段变更需 M3 起草 + M1/M2 会签 | `docs/assign_contract.md`、`docs/assign_model.md`、`docs/assign_feasibility.md` | 11、12 |
+| **IC-ASSIGN-01** | 分配契约（assign） | M3 邓佩 | M2、L0 | 2026-12-17 18:00 | **v1.0** | **冻结**（M3 12-13、M1 12-20、M2 12-21 已签；L0 2026-12-21 批准） | L0 批准；字段变更需 M3 起草 + M1/M2 会签 | `docs/assign_contract.md`、`docs/assign_model.md`、`docs/assign_feasibility.md` | 11、12 |
 
-**状态取值**：草稿 → 评审中 → 冻结（v1.0）→ 变更中（v1.x）。当前 IC-GRAPH-01、IC-RESULTS-01 仍为**草稿**；IC-ASSIGN-01 已进入**评审中**（v1.0-rc1），冻结前不得作为"已定稿"对外引用。
+**状态取值**：草稿 → 评审中 → 冻结（v1.0）→ 变更中（v1.x）。当前 IC-GRAPH-01、IC-RESULTS-01 仍为**草稿**；**IC-ASSIGN-01 已冻结（v1.0，2026-12-21，L0 批准）**，此后字段名/单位/空值语义变更须走变更流程。
 
 ---
 
@@ -129,7 +129,7 @@
 |---|---|---|---|---|
 | IC-GRAPH-01 | M1 古政然：〔待签〕 日期：〔待填〕 | M2 刘鑫：〔待签〕 M3 邓佩：〔待签〕 | L0：〔待签〕 | 〔待填〕 |
 | IC-RESULTS-01 | M2 刘鑫：〔待签〕 日期：〔待填〕 | M3 邓佩：〔待签〕 | L0：〔待签〕 | 〔待填〕 |
-| IC-ASSIGN-01 | M3 邓佩：已签 日期：2026-12-13 | M1 古政然：〔待签，预答复见 M1 目录〕 M2 刘鑫：〔待签，V1–V15 待确认〕 | L0：〔待登记 v1.0-rc1〕 | 〔待填〕 |
+| IC-ASSIGN-01 | M3 邓佩：已签 日期：2026-12-13 | M1 古政然：已签 日期：2026-12-20　M2 刘鑫：已签 日期：2026-12-21 | L0：已批准 2026-12-21 | **v1.0 冻结（2026-12-21）** |
 
 ---
 
