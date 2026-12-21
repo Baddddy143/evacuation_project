@@ -1,0 +1,56 @@
+531c6e5cd81a6e0604ce4420c3841233fc40e5ae
+Python 3.13.17 | win32
+$ python -B scripts/check_g1_data.py
+exit=0
+[stdout]
+{
+  "zone_rows": 16,
+  "zone_population": 10000,
+  "zone_group_populations": {
+    "vip_boxes": 400,
+    "floor": 1800,
+    "tier_1": 4200,
+    "tier_2": 3600
+  },
+  "zones_outside_400_900": [],
+  "mapping_rows": 156,
+  "mapping_zone_count": 16,
+  "mapping_raw_ids_unique": 156,
+  "mapping_seats": 10000,
+  "mapping_verified": 0,
+  "mapping_evidence_refs": 156,
+  "walktime_rows": 64,
+  "walktime_pairs": 64,
+  "distances_filled": 0,
+  "walktimes_filled": 0,
+  "reachable_pairs": 0,
+  "unreachable_pairs": 0,
+  "pending_reachability_pairs": 64,
+  "invalid_unreachable_pairs": 0,
+  "walktime_formula_rows": 64,
+  "sink_types": [
+    "bus",
+    "lodging",
+    "metro",
+    "taxi",
+    "walk_home"
+  ],
+  "sink_capacity_filled": 5,
+  "sink_service_rate_filled": 5,
+  "sinks_verified": 0,
+  "guide_candidates": 20,
+  "guide_points_verified": 0
+}
+[stderr]
+$ python -B scripts/build_graph.py --check
+exit=1
+[stdout]
+{"nodes": 69, "edges": 158, "isolated": 0, "exits_connected": false, "node_types": {"corridor": 0, "gate": 0, "plaza": 0, "road": 69, "sink": 0, "stair": 0, "zone": 0}, "outdoor_edges_500m": 98, "outdoor_edges_1000m": 158, "indoor_physical_segments": 0, "width_controlled_edges": 0, "zones_without_width_controlled_edge": ["Z01", "Z02", "Z03", "Z04", "Z05", "Z06", "Z07", "Z08", "Z09", "Z10", "Z11", "Z12", "Z13", "Z14", "Z15", "Z16"], "synthetic": false}
+[stderr]
+All seven node types are required
+D022 requires at least 120 nodes and 330 directed edges
+Isolated nodes or incomplete directed exit connectivity
+Expected at least 16 stair and 24 corridor nodes, four plazas, and five sinks
+D022 requires at least 90 source-backed indoor or venue access segments
+D022 requires at least 16 width-controlled edges
+Every zone needs an outgoing width-controlled passage

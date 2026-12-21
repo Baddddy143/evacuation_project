@@ -1,0 +1,33 @@
+FR-001 / 2026-12-20 / Windows / Python 3.13.17
+工作目录为 PR #6 仓库根目录。首条命令用于第一次归档。复验请运行第二条命令。
+
+$ python -B deliverables/G1/M2/FR-001/check_m1.py --out deliverables/G1/M2/FR-001/evidence
+exit=0
+FR001 531c6e5cd81a6e0604ce4420c3841233fc40e5ae
+check_g1_data exit = 0 | build_graph --check exit = 1
+matrix {"unique_keys": 64, "default_routes_checked": 0, "pending": 64, "reachable": 0, "unreachable": 0, "chain_verified": 0, "derivation_checked": 0, "paths_with_stairs": 0, "empty_fields": {"stairs_up": 64, "stairs_down": 64, "stair_width_m": 64, "slope": 64}}
+unexpected differences []
+D026 9359f206b101690e3d7e33c99c85f5fc6bb25d9e
+check_g1_data exit = 0 | build_graph --check exit = 0
+matrix {"unique_keys": 64, "default_routes_checked": 16, "pending": 0, "reachable": 64, "unreachable": 0, "chain_verified": 64, "derivation_checked": 64, "paths_with_stairs": 64, "empty_fields": {"stairs_up": 64, "stairs_down": 64, "stair_width_m": 64, "slope": 64}}
+unexpected differences []
+核验完成。FR001 建图退出 1，接收范围限字段与缺测处理联调。
+
+$ python -B deliverables/G1/M2/FR-001/check_m1.py
+exit=0
+FR001 531c6e5cd81a6e0604ce4420c3841233fc40e5ae
+check_g1_data exit = 0 | build_graph --check exit = 1
+matrix {"unique_keys": 64, "default_routes_checked": 0, "pending": 64, "reachable": 0, "unreachable": 0, "chain_verified": 0, "derivation_checked": 0, "paths_with_stairs": 0, "empty_fields": {"stairs_up": 64, "stairs_down": 64, "stair_width_m": 64, "slope": 64}}
+unexpected differences []
+D026 9359f206b101690e3d7e33c99c85f5fc6bb25d9e
+check_g1_data exit = 0 | build_graph --check exit = 0
+matrix {"unique_keys": 64, "default_routes_checked": 16, "pending": 0, "reachable": 64, "unreachable": 0, "chain_verified": 64, "derivation_checked": 64, "paths_with_stairs": 64, "empty_fields": {"stairs_up": 64, "stairs_down": 64, "stair_width_m": 64, "slope": 64}}
+unexpected differences []
+两版核验结果及四份明细表与归档一致。
+核验完成。FR001 建图退出 1，接收范围限字段与缺测处理联调。
+
+$ python -m pytest -q
+exit=0
+........................................................................ [ 58%]
+...................................................                      [100%]
+123 passed in 3.37s
