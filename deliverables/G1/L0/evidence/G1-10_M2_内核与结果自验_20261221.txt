@@ -1,0 +1,104 @@
+G1 门禁单 §5 · M2 刘鑫 · NCR-G1-10 内核与结果自验
+时间  2026-12-21T21:12:11+08:00
+基线  a369c9a42612f79d00fb88873c1a7964c127ef90
+环境  Windows AMD64 / Python 3.13.17 / jsonschema 4.26.0 / pytest 8.4.2
+范围  D031 合成迷你图，限 M2 整改自验。NCR 由 L0 复验关闭。
+下列命令在仓库根目录执行，输出中的绝对仓库路径替换为 <repo>。
+
+> python -B scripts/run_sim.py --graph tests/fixtures/mini_graph.json --config config/config.yaml --seed 1 --duration 600
+stdout
+<repo>\results\synthetic\synthetic_E1_s1_t600_982ada971272\run_record.json
+stderr
+(empty)
+exit=0
+elapsed_s=0.3320
+
+M2 对以上 run_record.json 的独立复核
+Draft202012Validator.check_schema 和 validate 均通过。
+从内存副本删除 T95_s 后拒绝记录，校验错误为 'T95_s' is a required property
+config/config.yaml 的字节 SHA-256 与 config/config.sha256、docs/config_freeze_note.md 和运行记录一致。
+config_hash=c6eeff3752d6e9b429faf88a00277880223b8bb50a881fdcc83cf8e4901601b3
+run_record.json 与 deliverables/G1/L0/evidence/freeze_run_record_synthetic_E1_s1_t600_982ada971272.json 逐字段一致。
+run_id=synthetic_E1_s1_t600_982ada971272  strategy=default  data_status=synthetic
+
+> python -B scripts/qa_group.py --record results/synthetic/synthetic_E1_s1_t600_982ada971272/run_record.json --config config/config.yaml
+stdout
+{
+  "run_id": "synthetic_E1_s1_t600_982ada971272",
+  "data_status": "synthetic",
+  "synthetic": true,
+  "source": "stub",
+  "input": "record",
+  "group": "E1",
+  "seed": 1,
+  "duration_s": 600,
+  "population": 100,
+  "schema_errors": [],
+  "checks": {
+    "Q1": {
+      "status": "pass",
+      "detail": "121 个时刻均为 100 人"
+    },
+    "Q2": {
+      "status": "pass",
+      "detail": "T95=115 s，T100=130 s，截止 600 s"
+    },
+    "Q3": {
+      "status": "pass",
+      "detail": "峰值 4.4444 人/m²，截断 0 次"
+    },
+    "Q4": {
+      "status": "not_implemented",
+      "detail": "缺少逐汇点 queue_by_sink，当前到达即吸收，不能只用排队总数判定"
+    },
+    "Q5": {
+      "status": "pass",
+      "detail": "结束时未吸收 0 人，在网和排队均为 0"
+    },
+    "Q6": {
+      "status": "not_implemented",
+      "detail": "缺少 30 s 换路观测，固定路径不能证明动态路由稳定"
+    },
+    "Q7": {
+      "status": "pass",
+      "detail": "1.5 m 的 T95 为 115 s，5.1 m 的 T95 为 90 s"
+    }
+  },
+  "width_comparison": {
+    "E1": {
+      "width_m": 1.5,
+      "T95_s": 115,
+      "run_id": "synthetic_E1_s1_t600_982ada971272"
+    },
+    "E2": {
+      "width_m": 5.1,
+      "T95_s": 90,
+      "run_id": "synthetic_E2_s1_t600_9170c16d3618"
+    }
+  },
+  "summary": {
+    "pass": 5,
+    "fail": 0,
+    "not_implemented": 2
+  }
+}
+stderr
+(empty)
+exit=0
+
+> pytest -q
+stdout
+........................................................................ [ 58%]
+...................................................                      [100%]
+123 passed in 3.33s
+stderr
+(empty)
+exit=0
+
+> pytest -q tests/test_schema.py::test_missing_metric_is_an_error_even_if_nullable
+stdout
+........                                                                 [100%]
+8 passed in 0.18s
+stderr
+(empty)
+exit=0
