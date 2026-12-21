@@ -23,13 +23,20 @@
 | `geometry` | Point | 是 | `[lon,lat]`，经度 −180…180、纬度 −90…90 |
 | `node_id` | 字符串 | 是 | 非空稳定 ID。需求区节点以 `Z01`–`Z16` 标识 |
 | `type` | 枚举 | 是 | `zone/gate/stair/corridor/plaza/road/sink` |
-| `level` | 字符串 | 是 | 场馆图纸楼层标称，室外统一 `outdoor` |
+| `level` | 字符串 | 是 | 楼层标称。D026 采用 `1F`、`2F`、`3F`，梯间平台按相邻层组合标记，室外为 `outdoor`。实际标高待核 |
 | `name` | 字符串 | 否 | 来源记录中的名称 |
+| `default_gate` | 字符串 | D026 需求区节点 | 取 `zones.csv` 的默认门，引用 D015 门 ID |
+| `location_role` | 字符串 | D026 汇点节点 | `roadside_access_proxy` 表示汇点路网接入代理，坐标按 `UNVERIFIED` 保留 |
 | `x` / `y` | 数值 | 图导出时必填 | 取 Point 的经纬度，`x=lon`、`y=lat` |
 | `is_exit` | 布尔 | 图导出时必填 | 暂按四门清单生成，物理出口角色待核 |
+| `ring` | 整数 | 室外等时圈 | `500` 为主圈，`1000` 为扩展层；取该节点进入的最小圈层 |
+| `network_distance_m` | 数值 | 室外等时圈 | 四个接入参考中沿有向路网的最短距离（m） |
+| `boundary` | 布尔 | 室外等时圈 | `true` 表示 1,000 m 外圈阈值处的截断端点 |
 | `capacity` | 数值或空 | 否 | 待 M2 定义节点容量单位与约束，各门通行能力优先按边计算 |
 
 D015 定稿四门 ID 为 `G_NORTH`、`G_SOUTH`、`G_INNER_1`、`G_INNER_2`，依序对应北门、南门、1# 内场通道、2# 内场通道。图纸仍需核对物理位置和出口角色。
+
+D026 新增节点的 `assumed_value.elevation_m` 为模型结构高程假定（m）。`derivation_inputs` 留 WGS84 原点、南向长轴、场内方位与楼层输入。跨层边留起终楼层、水平行程与高差。五类汇点的 `x/y` 与 `location_role=roadside_access_proxy` 节点对应，实际入口待核。
 
 ## edges · `data/processed/edges.geojson`
 
@@ -48,6 +55,8 @@ D015 定稿四门 ID 为 `G_NORTH`、`G_SOUTH`、`G_INNER_1`、`G_INNER_2`，依
 | `direction` | 枚举 | 是 | `forward`，通行从 `from` 到 `to` |
 | `capacity` | 数值 | 是 | 人/s，精确等于 `width × config.flow_per_m_s[type]` |
 | `width_controlled` | 布尔 | 否 | `true` 指向参与改造宽度对比的看台通道，须有图纸或现场标定。源表使用 `data_variant` 对应宽度，图导出按 `active` 计算宽度和能力 |
+| `ring` | 整数 | 室外等时圈 | `500` 为主圈，`1000` 为扩展层。跨阈值时沿原线内插后按段标记 |
+| `parallel_of` | 字符串 | 否 | 同起终点、物理独立性待核的有向边索引。核对前避免将未确认的共享截面容量累加 |
 
 室外 500 m 主范围、1,000 m 扩展范围以有效散场出口为起点，按可步行路网求路径长度及自由流时间。以 `距离/v0` 换算时间预算，沿有向路网累计行走时间并在阈值处截断路段。入口管制和道路横穿条件要随路网记录。
 
@@ -99,6 +108,8 @@ D017 的住宿容量按前台或入口等候空间计。床位配额放入 `assu
 
 ## 补测表
 
-- `gate_walktimes.csv` 每门×每区一行，测量方向为需求区 → 门，待团队确认。`distance_m`、`stair_width_m`、`walk_time_s` 单位分别为 m、m、s。`stairs_up` / `stairs_down` 暂按楼梯级数登记，路线另附梯段数。`slope` 为沿路线净升高 ÷ 水平路程。无楼梯时 `stair_width_m` 无适用值。
+- `gate_walktimes.csv` 每门×每区一行，方向为需求区 → 门。`distance_m`、`stair_width_m`、`walk_time_s` 单位分别为 m、m、s。`stairs_up` / `stairs_down` 暂按楼梯级数登记，路线另附梯段数。`slope` 为沿路线净升高 ÷ 水平路程。无楼梯时 `stair_width_m` 无适用值。
+- D023 的 `reachable` 用文本 `true` / `false`。待建图行留空；`true` 须有距离和时间。`false` 行状态为 `UNREACHABLE`，距离和时间留空，`evidence_ref` 指向同一行 `derivation_inputs` 中的图摘要、可达节点及出边清单，`verification_plan` 记现场复核方式。`UNREACHABLE` 仅用于此矩阵，表示指定图上的拓扑判定。
 - `scripts/derive_gate_walktimes.py` 使用有效基准图的有向最短路线按长度计算。估计行追加 `calculation_status=DERIVED`，路线使用任一 `UNVERIFIED` 节点或边时，整行证据状态仍为 `UNVERIFIED`。`derivation_inputs` 留图版本摘要、图规模、配置指纹前 12 位、速度和边 ID 序列。上下阶、净宽和坡度仍按路线实测记录回填。
+- D026 的 64 格为 `reachable=true`、`calculation_status=DERIVED`、`status=UNVERIFIED`。`reachable` 表示本图拓扑可达，`calculation_status` 记录数值由算法生成，`status` 记录路径证据的核验状态。
 - `guide_points.csv` 记录 `point_id, x, y, standing_staff, coverage_radius_m` 与通用证据字段。30 m 与 2 人/点来自模型配置。点位必须定位并核查实际可站人数，覆盖方式和 `cov_z` 口径与 M3 确认。

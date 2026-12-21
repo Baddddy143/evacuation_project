@@ -1,0 +1,1585 @@
+{
+  "type": "FeatureCollection",
+  "name": "C4 外围接入踏勘图层（2026-12-14）",
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0, https://www.openstreetmap.org/copyright",
+  "purpose": "核对候选路线，任一站台与路网末端之间的缺口保持无连线",
+  "source_revision": "g1/m1-data-baseline-v4@531c6e5",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "OSM_N13801184203",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.1278416,
+          30.641018
+        ]
+      },
+      "properties": {
+        "status": "UNVERIFIED",
+        "role": "gate_approach",
+        "node_id": "OSM_N13801184203",
+        "label": "北门室外代理点",
+        "evidence_ref": "OSM-OUTDOOR-20261213;node/13801184203"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_N8676367280",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.1284549,
+          30.6376969
+        ]
+      },
+      "properties": {
+        "status": "UNVERIFIED",
+        "role": "gate_approach",
+        "node_id": "OSM_N8676367280",
+        "label": "南门室外代理点",
+        "evidence_ref": "OSM-OUTDOOR-20261213;node/8676367280"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "stop-14336973970",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.1239703,
+          30.6362712
+        ]
+      },
+      "properties": {
+        "status": "UNVERIFIED",
+        "role": "bus_platform_candidate",
+        "label": "金山大道五环体育中心",
+        "osm_node_id": "14336973970",
+        "candidate_id": "gold_6970",
+        "approx_straight_gap_m": 149.0,
+        "evidence_ref": "OSM-OUTDOOR-20261213;PR4@531c6e5;https://www.dxh.gov.cn/XWZX/SHMS/202604/t20260413_2751983.html"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_N5992763062",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.1254209,
+          30.6367582
+        ]
+      },
+      "properties": {
+        "status": "UNVERIFIED",
+        "role": "last_road_node",
+        "graph_endpoint_id": "OSM_N5992763062",
+        "label": "OSM_N5992763062",
+        "evidence_ref": "OSM-OUTDOOR-20261213;PR4@531c6e5;https://www.dxh.gov.cn/XWZX/SHMS/202604/t20260413_2751983.html"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "gold_6970-G_NORTH",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.1278416,
+            30.641018
+          ],
+          [
+            114.1278387,
+            30.6411219
+          ],
+          [
+            114.1263872,
+            30.6410638
+          ],
+          [
+            114.1263131,
+            30.6410611
+          ],
+          [
+            114.1251525,
+            30.6410189
+          ],
+          [
+            114.1250715,
+            30.64003
+          ],
+          [
+            114.1250552,
+            30.6392255
+          ],
+          [
+            114.1251284,
+            30.6384245
+          ],
+          [
+            114.1252556,
+            30.6376799
+          ],
+          [
+            114.1252677,
+            30.6376086
+          ],
+          [
+            114.1253154,
+            30.6373296
+          ],
+          [
+            114.1254209,
+            30.6367582
+          ]
+        ]
+      },
+      "properties": {
+        "status": "UNVERIFIED",
+        "role": "candidate_road_route",
+        "partial_length_m": 745.2,
+        "edge_ids": "OSM_W1509766474_1_F|OSM_W300389370_3_F|OSM_W300389370_4_F|OSM_W300389370_5_F|OSM_W635245718_5_F|OSM_W635245718_6_F|OSM_W635245718_7_F",
+        "filter_rule": "绕开缺行人许可标记的地下路段",
+        "candidate_id": "gold_6970",
+        "source_gate_id": "G_NORTH",
+        "graph_endpoint_id": "OSM_N5992763062",
+        "target_ref": "OSM node/14336973970",
+        "sink_type": "bus",
+        "link_state": "PARTIAL_TO_ROAD_NODE",
+        "map_graph_ring_m": 500,
+        "verification_plan": "核对站牌及方向，沿路找到接入径西六路的连续人行道与实际过街点。原图内最短路途经未标行人许可的地下车行段，优先核径西六路地面替代线路。",
+        "evidence_ref": "OSM-OUTDOOR-20261213;PR4@531c6e5;https://www.dxh.gov.cn/XWZX/SHMS/202604/t20260413_2751983.html"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "gold_6970-G_SOUTH",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.1284549,
+            30.6376969
+          ],
+          [
+            114.1278037,
+            30.6377243
+          ],
+          [
+            114.1273118,
+            30.6377274
+          ],
+          [
+            114.1264123,
+            30.6377116
+          ],
+          [
+            114.12642,
+            30.6376461
+          ],
+          [
+            114.1263485,
+            30.6376438
+          ],
+          [
+            114.1252677,
+            30.6376086
+          ],
+          [
+            114.1253154,
+            30.6373296
+          ],
+          [
+            114.1254209,
+            30.6367582
+          ]
+        ]
+      },
+      "properties": {
+        "status": "UNVERIFIED",
+        "role": "candidate_road_route",
+        "partial_length_m": 408.8,
+        "edge_ids": "OSM_W936347796_3_F|OSM_W936347799_1_R|OSM_W936347795_2_R|OSM_W936347795_1_R|OSM_W635245718_7_F",
+        "filter_rule": "绕开缺行人许可标记的地下路段",
+        "candidate_id": "gold_6970",
+        "source_gate_id": "G_SOUTH",
+        "graph_endpoint_id": "OSM_N5992763062",
+        "target_ref": "OSM node/14336973970",
+        "sink_type": "bus",
+        "link_state": "PARTIAL_TO_ROAD_NODE",
+        "map_graph_ring_m": 500,
+        "verification_plan": "核对站牌及方向，沿路找到接入径西六路的连续人行道与实际过街点。",
+        "evidence_ref": "OSM-OUTDOOR-20261213;PR4@531c6e5;https://www.dxh.gov.cn/XWZX/SHMS/202604/t20260413_2751983.html"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "stop-14336973971",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.1244316,
+          30.6367004
+        ]
+      },
+      "properties": {
+        "status": "UNVERIFIED",
+        "role": "bus_platform_candidate",
+        "label": "金山大道五环体育中心",
+        "osm_node_id": "14336973971",
+        "candidate_id": "gold_6971",
+        "approx_straight_gap_m": 94.9,
+        "evidence_ref": "OSM-OUTDOOR-20261213;PR4@531c6e5;https://www.dxh.gov.cn/XWZX/SHMS/202604/t20260413_2751983.html"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "gold_6971-G_NORTH",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.1278416,
+            30.641018
+          ],
+          [
+            114.1278387,
+            30.6411219
+          ],
+          [
+            114.1263872,
+            30.6410638
+          ],
+          [
+            114.1263131,
+            30.6410611
+          ],
+          [
+            114.1251525,
+            30.6410189
+          ],
+          [
+            114.1250715,
+            30.64003
+          ],
+          [
+            114.1250552,
+            30.6392255
+          ],
+          [
+            114.1251284,
+            30.6384245
+          ],
+          [
+            114.1252556,
+            30.6376799
+          ],
+          [
+            114.1252677,
+            30.6376086
+          ],
+          [
+            114.1253154,
+            30.6373296
+          ],
+          [
+            114.1254209,
+            30.6367582
+          ]
+        ]
+      },
+      "properties": {
+        "status": "UNVERIFIED",
+        "role": "candidate_road_route",
+        "partial_length_m": 745.2,
+        "edge_ids": "OSM_W1509766474_1_F|OSM_W300389370_3_F|OSM_W300389370_4_F|OSM_W300389370_5_F|OSM_W635245718_5_F|OSM_W635245718_6_F|OSM_W635245718_7_F",
+        "filter_rule": "绕开缺行人许可标记的地下路段",
+        "candidate_id": "gold_6971",
+        "source_gate_id": "G_NORTH",
+        "graph_endpoint_id": "OSM_N5992763062",
+        "target_ref": "OSM node/14336973971",
+        "sink_type": "bus",
+        "link_state": "PARTIAL_TO_ROAD_NODE",
+        "map_graph_ring_m": 500,
+        "verification_plan": "核对与同名站台的侧别，实走到径西六路接点并记录跨街与隔离带。原图内最短路途经未标行人许可的地下车行段，优先核径西六路地面替代线路。",
+        "evidence_ref": "OSM-OUTDOOR-20261213;PR4@531c6e5;https://www.dxh.gov.cn/XWZX/SHMS/202604/t20260413_2751983.html"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "gold_6971-G_SOUTH",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.1284549,
+            30.6376969
+          ],
+          [
+            114.1278037,
+            30.6377243
+          ],
+          [
+            114.1273118,
+            30.6377274
+          ],
+          [
+            114.1264123,
+            30.6377116
+          ],
+          [
+            114.12642,
+            30.6376461
+          ],
+          [
+            114.1263485,
+            30.6376438
+          ],
+          [
+            114.1252677,
+            30.6376086
+          ],
+          [
+            114.1253154,
+            30.6373296
+          ],
+          [
+            114.1254209,
+            30.6367582
+          ]
+        ]
+      },
+      "properties": {
+        "status": "UNVERIFIED",
+        "role": "candidate_road_route",
+        "partial_length_m": 408.8,
+        "edge_ids": "OSM_W936347796_3_F|OSM_W936347799_1_R|OSM_W936347795_2_R|OSM_W936347795_1_R|OSM_W635245718_7_F",
+        "filter_rule": "绕开缺行人许可标记的地下路段",
+        "candidate_id": "gold_6971",
+        "source_gate_id": "G_SOUTH",
+        "graph_endpoint_id": "OSM_N5992763062",
+        "target_ref": "OSM node/14336973971",
+        "sink_type": "bus",
+        "link_state": "PARTIAL_TO_ROAD_NODE",
+        "map_graph_ring_m": 500,
+        "verification_plan": "核对与同名站台的侧别，实走到径西六路接点并记录跨街与隔离带。",
+        "evidence_ref": "OSM-OUTDOOR-20261213;PR4@531c6e5;https://www.dxh.gov.cn/XWZX/SHMS/202604/t20260413_2751983.html"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "stop-14336973973",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.131573,
+          30.6396913
+        ]
+      },
+      "properties": {
+        "status": "UNVERIFIED",
+        "role": "bus_platform_candidate",
+        "label": "临空港大道五环体育中心",
+        "osm_node_id": "14336973973",
+        "candidate_id": "airport_6973",
+        "approx_straight_gap_m": 99.1,
+        "evidence_ref": "OSM-OUTDOOR-20261213;PR4@531c6e5;https://www.dxh.gov.cn/XWZX/SHMS/202604/t20260413_2751983.html"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_N13801174300",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.1305962,
+          30.6399869
+        ]
+      },
+      "properties": {
+        "status": "UNVERIFIED",
+        "role": "last_road_node",
+        "graph_endpoint_id": "OSM_N13801174300",
+        "label": "OSM_N13801174300",
+        "evidence_ref": "OSM-OUTDOOR-20261213;PR4@531c6e5;https://www.dxh.gov.cn/XWZX/SHMS/202604/t20260413_2751983.html"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "airport_6973-G_NORTH",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.1278416,
+            30.641018
+          ],
+          [
+            114.1278387,
+            30.6411219
+          ],
+          [
+            114.130625,
+            30.6412334
+          ],
+          [
+            114.1305752,
+            30.6409357
+          ],
+          [
+            114.1304891,
+            30.6399916
+          ],
+          [
+            114.1305962,
+            30.6399869
+          ]
+        ]
+      },
+      "properties": {
+        "status": "UNVERIFIED",
+        "role": "candidate_road_route",
+        "partial_length_m": 427.4,
+        "edge_ids": "OSM_W1509766474_1_F|OSM_W300389370_2_R|OSM_W936347797_4_R|OSM_W1509766473_1_R",
+        "filter_rule": "绕开缺行人许可标记的地下路段",
+        "candidate_id": "airport_6973",
+        "source_gate_id": "G_NORTH",
+        "graph_endpoint_id": "OSM_N13801174300",
+        "target_ref": "OSM node/14336973973",
+        "sink_type": "bus",
+        "link_state": "PARTIAL_TO_ROAD_NODE",
+        "map_graph_ring_m": 500,
+        "verification_plan": "核对临空港大道高架与地面层，确认该站台可用的人行线路与过街端点。另核 1000 m 扩展圈归属。",
+        "evidence_ref": "OSM-OUTDOOR-20261213;PR4@531c6e5;https://www.dxh.gov.cn/XWZX/SHMS/202604/t20260413_2751983.html"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "airport_6973-G_SOUTH",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.1284549,
+            30.6376969
+          ],
+          [
+            114.1291697,
+            30.6376482
+          ],
+          [
+            114.1291911,
+            30.6379722
+          ],
+          [
+            114.1293975,
+            30.6381021
+          ],
+          [
+            114.1295978,
+            30.6382851
+          ],
+          [
+            114.1297272,
+            30.6385077
+          ],
+          [
+            114.1298443,
+            30.6388285
+          ],
+          [
+            114.1298751,
+            30.639136
+          ],
+          [
+            114.1298812,
+            30.6394037
+          ],
+          [
+            114.1298217,
+            30.6397636
+          ],
+          [
+            114.1304697,
+            30.6397787
+          ],
+          [
+            114.1304891,
+            30.6399916
+          ],
+          [
+            114.1305962,
+            30.6399869
+          ]
+        ]
+      },
+      "properties": {
+        "status": "UNVERIFIED",
+        "role": "candidate_road_route",
+        "partial_length_m": 422.7,
+        "edge_ids": "OSM_W936347796_2_R|OSM_W1316908360_1_F|OSM_W1316908362_1_R|OSM_W936347797_3_F|OSM_W1509766473_1_R",
+        "filter_rule": "绕开缺行人许可标记的地下路段",
+        "candidate_id": "airport_6973",
+        "source_gate_id": "G_SOUTH",
+        "graph_endpoint_id": "OSM_N13801174300",
+        "target_ref": "OSM node/14336973973",
+        "sink_type": "bus",
+        "link_state": "PARTIAL_TO_ROAD_NODE",
+        "map_graph_ring_m": 500,
+        "verification_plan": "核对临空港大道高架与地面层，确认该站台可用的人行线路与过街端点。另核 1000 m 扩展圈归属。",
+        "evidence_ref": "OSM-OUTDOOR-20261213;PR4@531c6e5;https://www.dxh.gov.cn/XWZX/SHMS/202604/t20260413_2751983.html"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "stop-14336973974",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.1312176,
+          30.6401598
+        ]
+      },
+      "properties": {
+        "status": "UNVERIFIED",
+        "role": "bus_platform_candidate",
+        "label": "临空港大道五环体育中心",
+        "osm_node_id": "14336973974",
+        "candidate_id": "airport_6974",
+        "approx_straight_gap_m": 62.5,
+        "evidence_ref": "OSM-OUTDOOR-20261213;PR4@531c6e5;https://www.dxh.gov.cn/XWZX/SHMS/202604/t20260413_2751983.html"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "airport_6974-G_NORTH",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.1278416,
+            30.641018
+          ],
+          [
+            114.1278387,
+            30.6411219
+          ],
+          [
+            114.130625,
+            30.6412334
+          ],
+          [
+            114.1305752,
+            30.6409357
+          ],
+          [
+            114.1304891,
+            30.6399916
+          ],
+          [
+            114.1305962,
+            30.6399869
+          ]
+        ]
+      },
+      "properties": {
+        "status": "UNVERIFIED",
+        "role": "candidate_road_route",
+        "partial_length_m": 427.4,
+        "edge_ids": "OSM_W1509766474_1_F|OSM_W300389370_2_R|OSM_W936347797_4_R|OSM_W1509766473_1_R",
+        "filter_rule": "绕开缺行人许可标记的地下路段",
+        "candidate_id": "airport_6974",
+        "source_gate_id": "G_NORTH",
+        "graph_endpoint_id": "OSM_N13801174300",
+        "target_ref": "OSM node/14336973974",
+        "sink_type": "bus",
+        "link_state": "PARTIAL_TO_ROAD_NODE",
+        "map_graph_ring_m": 500,
+        "verification_plan": "优先实走站台至园区侧斑马线端点，记录道路侧别、高架与地面关系及全段长度，核算主圈。",
+        "evidence_ref": "OSM-OUTDOOR-20261213;PR4@531c6e5;https://www.dxh.gov.cn/XWZX/SHMS/202604/t20260413_2751983.html"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "airport_6974-G_SOUTH",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.1284549,
+            30.6376969
+          ],
+          [
+            114.1291697,
+            30.6376482
+          ],
+          [
+            114.1291911,
+            30.6379722
+          ],
+          [
+            114.1293975,
+            30.6381021
+          ],
+          [
+            114.1295978,
+            30.6382851
+          ],
+          [
+            114.1297272,
+            30.6385077
+          ],
+          [
+            114.1298443,
+            30.6388285
+          ],
+          [
+            114.1298751,
+            30.639136
+          ],
+          [
+            114.1298812,
+            30.6394037
+          ],
+          [
+            114.1298217,
+            30.6397636
+          ],
+          [
+            114.1304697,
+            30.6397787
+          ],
+          [
+            114.1304891,
+            30.6399916
+          ],
+          [
+            114.1305962,
+            30.6399869
+          ]
+        ]
+      },
+      "properties": {
+        "status": "UNVERIFIED",
+        "role": "candidate_road_route",
+        "partial_length_m": 422.7,
+        "edge_ids": "OSM_W936347796_2_R|OSM_W1316908360_1_F|OSM_W1316908362_1_R|OSM_W936347797_3_F|OSM_W1509766473_1_R",
+        "filter_rule": "绕开缺行人许可标记的地下路段",
+        "candidate_id": "airport_6974",
+        "source_gate_id": "G_SOUTH",
+        "graph_endpoint_id": "OSM_N13801174300",
+        "target_ref": "OSM node/14336973974",
+        "sink_type": "bus",
+        "link_state": "PARTIAL_TO_ROAD_NODE",
+        "map_graph_ring_m": 500,
+        "verification_plan": "优先实走站台至园区侧斑马线端点，记录道路侧别、高架与地面关系及全段长度，核算主圈。",
+        "evidence_ref": "OSM-OUTDOOR-20261213;PR4@531c6e5;https://www.dxh.gov.cn/XWZX/SHMS/202604/t20260413_2751983.html"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "stop-14336973975",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.129678,
+          30.6367374
+        ]
+      },
+      "properties": {
+        "status": "UNVERIFIED",
+        "role": "bus_platform_candidate",
+        "label": "金山大道临空港五环体育中心",
+        "osm_node_id": "14336973975",
+        "candidate_id": "gold_airport_6975",
+        "approx_straight_gap_m": 98.7,
+        "evidence_ref": "OSM-OUTDOOR-20261213;PR4@531c6e5;https://www.dxh.gov.cn/XWZX/SHMS/202604/t20260413_2751983.html"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_N8676367276",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.1302528,
+          30.6374746
+        ]
+      },
+      "properties": {
+        "status": "UNVERIFIED",
+        "role": "last_road_node",
+        "graph_endpoint_id": "OSM_N8676367276",
+        "label": "OSM_N8676367276",
+        "evidence_ref": "OSM-OUTDOOR-20261213;PR4@531c6e5;https://www.dxh.gov.cn/XWZX/SHMS/202604/t20260413_2751983.html"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "gold_airport_6975-G_NORTH",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.1278416,
+            30.641018
+          ],
+          [
+            114.1278387,
+            30.6411219
+          ],
+          [
+            114.130625,
+            30.6412334
+          ],
+          [
+            114.1305752,
+            30.6409357
+          ],
+          [
+            114.1304891,
+            30.6399916
+          ],
+          [
+            114.1304697,
+            30.6397787
+          ],
+          [
+            114.1304581,
+            30.6396519
+          ],
+          [
+            114.1302635,
+            30.6375386
+          ],
+          [
+            114.1302528,
+            30.6374746
+          ]
+        ]
+      },
+      "properties": {
+        "status": "UNVERIFIED",
+        "role": "candidate_road_route",
+        "partial_length_m": 698.0,
+        "edge_ids": "OSM_W1509766474_1_F|OSM_W300389370_2_R|OSM_W936347797_4_R|OSM_W936347797_3_R|OSM_W936347797_2_R|OSM_W936347797_1_R",
+        "filter_rule": "绕开缺行人许可标记的地下路段",
+        "candidate_id": "gold_airport_6975",
+        "source_gate_id": "G_NORTH",
+        "graph_endpoint_id": "OSM_N8676367276",
+        "target_ref": "OSM node/14336973975",
+        "sink_type": "bus",
+        "link_state": "PARTIAL_TO_ROAD_NODE",
+        "map_graph_ring_m": 500,
+        "verification_plan": "核对现有 sinks.csv 候选的站牌全名、方向、人行道及金山大道北侧辅路的实际连续线路。",
+        "evidence_ref": "OSM-OUTDOOR-20261213;PR4@531c6e5;https://www.dxh.gov.cn/XWZX/SHMS/202604/t20260413_2751983.html"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "gold_airport_6975-G_SOUTH",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.1284549,
+            30.6376969
+          ],
+          [
+            114.1291697,
+            30.6376482
+          ],
+          [
+            114.1293043,
+            30.637639
+          ],
+          [
+            114.1302635,
+            30.6375386
+          ],
+          [
+            114.1302528,
+            30.6374746
+          ]
+        ]
+      },
+      "properties": {
+        "status": "UNVERIFIED",
+        "role": "candidate_road_route",
+        "partial_length_m": 181.2,
+        "edge_ids": "OSM_W936347796_2_R|OSM_W936347796_1_R|OSM_W936347797_1_R",
+        "filter_rule": "绕开缺行人许可标记的地下路段",
+        "candidate_id": "gold_airport_6975",
+        "source_gate_id": "G_SOUTH",
+        "graph_endpoint_id": "OSM_N8676367276",
+        "target_ref": "OSM node/14336973975",
+        "sink_type": "bus",
+        "link_state": "PARTIAL_TO_ROAD_NODE",
+        "map_graph_ring_m": 500,
+        "verification_plan": "核对现有 sinks.csv 候选的站牌全名、方向、人行道及金山大道北侧辅路的实际连续线路。",
+        "evidence_ref": "OSM-OUTDOOR-20261213;PR4@531c6e5;https://www.dxh.gov.cn/XWZX/SHMS/202604/t20260413_2751983.html"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_W300389370_6_CUT1",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.12276714704382,
+          30.640720796461608
+        ]
+      },
+      "properties": {
+        "status": "UNVERIFIED",
+        "role": "mapped_boundary_candidate",
+        "graph_endpoint_id": "OSM_W300389370_6_CUT1",
+        "label": "OSM_W300389370_6_CUT1",
+        "evidence_ref": "OSM-OUTDOOR-20261213;PR4@531c6e5"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lingyun_500-G_NORTH",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.1278416,
+            30.641018
+          ],
+          [
+            114.1278387,
+            30.6411219
+          ],
+          [
+            114.1263872,
+            30.6410638
+          ],
+          [
+            114.1263131,
+            30.6410611
+          ],
+          [
+            114.1251525,
+            30.6410189
+          ],
+          [
+            114.1247353,
+            30.6410084
+          ],
+          [
+            114.1243292,
+            30.6409732
+          ],
+          [
+            114.1239151,
+            30.6409276
+          ],
+          [
+            114.1234203,
+            30.6408571
+          ],
+          [
+            114.12276714704382,
+            30.640720796461608
+          ]
+        ]
+      },
+      "properties": {
+        "status": "UNVERIFIED",
+        "role": "candidate_road_route",
+        "partial_length_m": 500.0,
+        "edge_ids": "OSM_W1509766474_1_F|OSM_W300389370_3_F|OSM_W300389370_4_F|OSM_W300389370_5_F|OSM_W300389370_6_P1_F",
+        "filter_rule": "绕开缺行人许可标记的地下路段",
+        "candidate_id": "lingyun_500",
+        "source_gate_id": "G_NORTH",
+        "graph_endpoint_id": "OSM_W300389370_6_CUT1",
+        "target_ref": "OSM_W300389370_6_CUT1",
+        "sink_type": "walk_home",
+        "link_state": "MAPPED_TO_BOUNDARY",
+        "map_graph_ring_m": 500,
+        "verification_plan": "现场核对全段通行方向、过街连续性、边界有效净宽及等候带；确认场景指定边界后按 D017 计入吸收。",
+        "evidence_ref": "OSM-OUTDOOR-20261213;PR4@531c6e5"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lingyun_500-G_SOUTH",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.1284549,
+            30.6376969
+          ],
+          [
+            114.1278037,
+            30.6377243
+          ],
+          [
+            114.1273118,
+            30.6377274
+          ],
+          [
+            114.1264123,
+            30.6377116
+          ],
+          [
+            114.1263387,
+            30.6377103
+          ],
+          [
+            114.1260978,
+            30.637706
+          ],
+          [
+            114.1252556,
+            30.6376799
+          ],
+          [
+            114.1251284,
+            30.6384245
+          ],
+          [
+            114.1250552,
+            30.6392255
+          ],
+          [
+            114.1250715,
+            30.64003
+          ],
+          [
+            114.1251525,
+            30.6410189
+          ],
+          [
+            114.1247353,
+            30.6410084
+          ],
+          [
+            114.1243292,
+            30.6409732
+          ],
+          [
+            114.1239151,
+            30.6409276
+          ],
+          [
+            114.1234203,
+            30.6408571
+          ],
+          [
+            114.12276714704382,
+            30.640720796461608
+          ]
+        ]
+      },
+      "properties": {
+        "status": "UNVERIFIED",
+        "role": "candidate_road_route",
+        "partial_length_m": 910.2,
+        "edge_ids": "OSM_W936347796_3_F|OSM_W936347796_4_F|OSM_W936347796_5_F|OSM_W635245718_5_R|OSM_W300389370_6_P1_F",
+        "filter_rule": "绕开缺行人许可标记的地下路段",
+        "candidate_id": "lingyun_500",
+        "source_gate_id": "G_SOUTH",
+        "graph_endpoint_id": "OSM_W300389370_6_CUT1",
+        "target_ref": "OSM_W300389370_6_CUT1",
+        "sink_type": "walk_home",
+        "link_state": "MAPPED_TO_BOUNDARY",
+        "map_graph_ring_m": 500,
+        "verification_plan": "现场核对全段通行方向、过街连续性、边界有效净宽及等候带；确认场景指定边界后按 D017 计入吸收。",
+        "evidence_ref": "OSM-OUTDOOR-20261213;PR4@531c6e5"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_W300389370_7_CUT1",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.11763400284491,
+          30.639991571760373
+        ]
+      },
+      "properties": {
+        "status": "UNVERIFIED",
+        "role": "mapped_boundary_candidate",
+        "graph_endpoint_id": "OSM_W300389370_7_CUT1",
+        "label": "OSM_W300389370_7_CUT1",
+        "evidence_ref": "OSM-OUTDOOR-20261213;PR4@531c6e5"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lingyun_1000-G_NORTH",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.1278416,
+            30.641018
+          ],
+          [
+            114.1278387,
+            30.6411219
+          ],
+          [
+            114.1263872,
+            30.6410638
+          ],
+          [
+            114.1263131,
+            30.6410611
+          ],
+          [
+            114.1251525,
+            30.6410189
+          ],
+          [
+            114.1247353,
+            30.6410084
+          ],
+          [
+            114.1243292,
+            30.6409732
+          ],
+          [
+            114.1239151,
+            30.6409276
+          ],
+          [
+            114.1234203,
+            30.6408571
+          ],
+          [
+            114.12276714704382,
+            30.640720796461608
+          ],
+          [
+            114.1200008,
+            30.6401435
+          ],
+          [
+            114.119851,
+            30.6401122
+          ],
+          [
+            114.1194225,
+            30.6400459
+          ],
+          [
+            114.1191013,
+            30.6400211
+          ],
+          [
+            114.11763400284491,
+            30.639991571760373
+          ]
+        ]
+      },
+      "properties": {
+        "status": "UNVERIFIED",
+        "role": "candidate_road_route",
+        "partial_length_m": 1000.0,
+        "edge_ids": "OSM_W1509766474_1_F|OSM_W300389370_3_F|OSM_W300389370_4_F|OSM_W300389370_5_F|OSM_W300389370_6_P1_F|OSM_W300389370_6_P2_F|OSM_W300389370_7_P1_F",
+        "filter_rule": "绕开缺行人许可标记的地下路段",
+        "candidate_id": "lingyun_1000",
+        "source_gate_id": "G_NORTH",
+        "graph_endpoint_id": "OSM_W300389370_7_CUT1",
+        "target_ref": "OSM_W300389370_7_CUT1",
+        "sink_type": "walk_home",
+        "link_state": "MAPPED_TO_BOUNDARY",
+        "map_graph_ring_m": 1000,
+        "verification_plan": "现场核对全段通行方向、过街连续性、边界有效净宽及等候带；确认场景指定边界后按 D017 计入吸收。",
+        "evidence_ref": "OSM-OUTDOOR-20261213;PR4@531c6e5"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lingyun_1000-G_SOUTH",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.1284549,
+            30.6376969
+          ],
+          [
+            114.1278037,
+            30.6377243
+          ],
+          [
+            114.1273118,
+            30.6377274
+          ],
+          [
+            114.1264123,
+            30.6377116
+          ],
+          [
+            114.1263387,
+            30.6377103
+          ],
+          [
+            114.1260978,
+            30.637706
+          ],
+          [
+            114.1252556,
+            30.6376799
+          ],
+          [
+            114.1251284,
+            30.6384245
+          ],
+          [
+            114.1250552,
+            30.6392255
+          ],
+          [
+            114.1250715,
+            30.64003
+          ],
+          [
+            114.1251525,
+            30.6410189
+          ],
+          [
+            114.1247353,
+            30.6410084
+          ],
+          [
+            114.1243292,
+            30.6409732
+          ],
+          [
+            114.1239151,
+            30.6409276
+          ],
+          [
+            114.1234203,
+            30.6408571
+          ],
+          [
+            114.12276714704382,
+            30.640720796461608
+          ],
+          [
+            114.1200008,
+            30.6401435
+          ],
+          [
+            114.119851,
+            30.6401122
+          ],
+          [
+            114.1194225,
+            30.6400459
+          ],
+          [
+            114.1191013,
+            30.6400211
+          ],
+          [
+            114.11763400284491,
+            30.639991571760373
+          ]
+        ]
+      },
+      "properties": {
+        "status": "UNVERIFIED",
+        "role": "candidate_road_route",
+        "partial_length_m": 1410.2,
+        "edge_ids": "OSM_W936347796_3_F|OSM_W936347796_4_F|OSM_W936347796_5_F|OSM_W635245718_5_R|OSM_W300389370_6_P1_F|OSM_W300389370_6_P2_F|OSM_W300389370_7_P1_F",
+        "filter_rule": "绕开缺行人许可标记的地下路段",
+        "candidate_id": "lingyun_1000",
+        "source_gate_id": "G_SOUTH",
+        "graph_endpoint_id": "OSM_W300389370_7_CUT1",
+        "target_ref": "OSM_W300389370_7_CUT1",
+        "sink_type": "walk_home",
+        "link_state": "MAPPED_TO_BOUNDARY",
+        "map_graph_ring_m": 1000,
+        "verification_plan": "现场核对全段通行方向、过街连续性、边界有效净宽及等候带；确认场景指定边界后按 D017 计入吸收。",
+        "evidence_ref": "OSM-OUTDOOR-20261213;PR4@531c6e5"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_W635245718_4_CUT1",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.12540263314575,
+          30.643086959270235
+        ]
+      },
+      "properties": {
+        "status": "UNVERIFIED",
+        "role": "mapped_boundary_candidate",
+        "graph_endpoint_id": "OSM_W635245718_4_CUT1",
+        "label": "OSM_W635245718_4_CUT1",
+        "evidence_ref": "OSM-OUTDOOR-20261213;PR4@531c6e5"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "jingxi6_500-G_NORTH",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.1278416,
+            30.641018
+          ],
+          [
+            114.1278387,
+            30.6411219
+          ],
+          [
+            114.1263872,
+            30.6410638
+          ],
+          [
+            114.1263131,
+            30.6410611
+          ],
+          [
+            114.1251525,
+            30.6410189
+          ],
+          [
+            114.1252179,
+            30.641571
+          ],
+          [
+            114.12540263314575,
+            30.643086959270235
+          ]
+        ]
+      },
+      "properties": {
+        "status": "UNVERIFIED",
+        "role": "candidate_road_route",
+        "partial_length_m": 500.0,
+        "edge_ids": "OSM_W1509766474_1_F|OSM_W300389370_3_F|OSM_W300389370_4_F|OSM_W300389370_5_F|OSM_W635245718_4_P2_R",
+        "filter_rule": "绕开缺行人许可标记的地下路段",
+        "candidate_id": "jingxi6_500",
+        "source_gate_id": "G_NORTH",
+        "graph_endpoint_id": "OSM_W635245718_4_CUT1",
+        "target_ref": "OSM_W635245718_4_CUT1",
+        "sink_type": "walk_home",
+        "link_state": "MAPPED_TO_BOUNDARY",
+        "map_graph_ring_m": 500,
+        "verification_plan": "现场核对全段通行方向、过街连续性、边界有效净宽及等候带；确认场景指定边界后按 D017 计入吸收。",
+        "evidence_ref": "OSM-OUTDOOR-20261213;PR4@531c6e5"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "jingxi6_500-G_SOUTH",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.1284549,
+            30.6376969
+          ],
+          [
+            114.1278037,
+            30.6377243
+          ],
+          [
+            114.1273118,
+            30.6377274
+          ],
+          [
+            114.1264123,
+            30.6377116
+          ],
+          [
+            114.1263387,
+            30.6377103
+          ],
+          [
+            114.1260978,
+            30.637706
+          ],
+          [
+            114.1252556,
+            30.6376799
+          ],
+          [
+            114.1251284,
+            30.6384245
+          ],
+          [
+            114.1250552,
+            30.6392255
+          ],
+          [
+            114.1250715,
+            30.64003
+          ],
+          [
+            114.1251525,
+            30.6410189
+          ],
+          [
+            114.1252179,
+            30.641571
+          ],
+          [
+            114.12540263314575,
+            30.643086959270235
+          ]
+        ]
+      },
+      "properties": {
+        "status": "UNVERIFIED",
+        "role": "candidate_road_route",
+        "partial_length_m": 910.2,
+        "edge_ids": "OSM_W936347796_3_F|OSM_W936347796_4_F|OSM_W936347796_5_F|OSM_W635245718_5_R|OSM_W635245718_4_P2_R",
+        "filter_rule": "绕开缺行人许可标记的地下路段",
+        "candidate_id": "jingxi6_500",
+        "source_gate_id": "G_SOUTH",
+        "graph_endpoint_id": "OSM_W635245718_4_CUT1",
+        "target_ref": "OSM_W635245718_4_CUT1",
+        "sink_type": "walk_home",
+        "link_state": "MAPPED_TO_BOUNDARY",
+        "map_graph_ring_m": 500,
+        "verification_plan": "现场核对全段通行方向、过街连续性、边界有效净宽及等候带；确认场景指定边界后按 D017 计入吸收。",
+        "evidence_ref": "OSM-OUTDOOR-20261213;PR4@531c6e5"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_W635245718_2_CUT1",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.12528045809535,
+          30.647533556287645
+        ]
+      },
+      "properties": {
+        "status": "UNVERIFIED",
+        "role": "mapped_boundary_candidate",
+        "graph_endpoint_id": "OSM_W635245718_2_CUT1",
+        "label": "OSM_W635245718_2_CUT1",
+        "evidence_ref": "OSM-OUTDOOR-20261213;PR4@531c6e5"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "jingxi6_1000-G_NORTH",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.1278416,
+            30.641018
+          ],
+          [
+            114.1278387,
+            30.6411219
+          ],
+          [
+            114.1263872,
+            30.6410638
+          ],
+          [
+            114.1263131,
+            30.6410611
+          ],
+          [
+            114.1251525,
+            30.6410189
+          ],
+          [
+            114.1252179,
+            30.641571
+          ],
+          [
+            114.12540263314575,
+            30.643086959270235
+          ],
+          [
+            114.1255753,
+            30.6445039
+          ],
+          [
+            114.1256524,
+            30.6453279
+          ],
+          [
+            114.1256685,
+            30.6458032
+          ],
+          [
+            114.125631,
+            30.6462463
+          ],
+          [
+            114.125513,
+            30.6468463
+          ],
+          [
+            114.1253949,
+            30.6472662
+          ],
+          [
+            114.12528045809535,
+            30.647533556287645
+          ]
+        ]
+      },
+      "properties": {
+        "status": "UNVERIFIED",
+        "role": "candidate_road_route",
+        "partial_length_m": 1000.0,
+        "edge_ids": "OSM_W1509766474_1_F|OSM_W300389370_3_F|OSM_W300389370_4_F|OSM_W300389370_5_F|OSM_W635245718_4_P2_R|OSM_W635245718_4_P1_R|OSM_W635245718_3_R|OSM_W635245718_2_P2_R",
+        "filter_rule": "绕开缺行人许可标记的地下路段",
+        "candidate_id": "jingxi6_1000",
+        "source_gate_id": "G_NORTH",
+        "graph_endpoint_id": "OSM_W635245718_2_CUT1",
+        "target_ref": "OSM_W635245718_2_CUT1",
+        "sink_type": "walk_home",
+        "link_state": "MAPPED_TO_BOUNDARY",
+        "map_graph_ring_m": 1000,
+        "verification_plan": "现场核对全段通行方向、过街连续性、边界有效净宽及等候带；确认场景指定边界后按 D017 计入吸收。",
+        "evidence_ref": "OSM-OUTDOOR-20261213;PR4@531c6e5"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "jingxi6_1000-G_SOUTH",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.1284549,
+            30.6376969
+          ],
+          [
+            114.1278037,
+            30.6377243
+          ],
+          [
+            114.1273118,
+            30.6377274
+          ],
+          [
+            114.1264123,
+            30.6377116
+          ],
+          [
+            114.1263387,
+            30.6377103
+          ],
+          [
+            114.1260978,
+            30.637706
+          ],
+          [
+            114.1252556,
+            30.6376799
+          ],
+          [
+            114.1251284,
+            30.6384245
+          ],
+          [
+            114.1250552,
+            30.6392255
+          ],
+          [
+            114.1250715,
+            30.64003
+          ],
+          [
+            114.1251525,
+            30.6410189
+          ],
+          [
+            114.1252179,
+            30.641571
+          ],
+          [
+            114.12540263314575,
+            30.643086959270235
+          ],
+          [
+            114.1255753,
+            30.6445039
+          ],
+          [
+            114.1256524,
+            30.6453279
+          ],
+          [
+            114.1256685,
+            30.6458032
+          ],
+          [
+            114.125631,
+            30.6462463
+          ],
+          [
+            114.125513,
+            30.6468463
+          ],
+          [
+            114.1253949,
+            30.6472662
+          ],
+          [
+            114.12528045809535,
+            30.647533556287645
+          ]
+        ]
+      },
+      "properties": {
+        "status": "UNVERIFIED",
+        "role": "candidate_road_route",
+        "partial_length_m": 1410.2,
+        "edge_ids": "OSM_W936347796_3_F|OSM_W936347796_4_F|OSM_W936347796_5_F|OSM_W635245718_5_R|OSM_W635245718_4_P2_R|OSM_W635245718_4_P1_R|OSM_W635245718_3_R|OSM_W635245718_2_P2_R",
+        "filter_rule": "绕开缺行人许可标记的地下路段",
+        "candidate_id": "jingxi6_1000",
+        "source_gate_id": "G_SOUTH",
+        "graph_endpoint_id": "OSM_W635245718_2_CUT1",
+        "target_ref": "OSM_W635245718_2_CUT1",
+        "sink_type": "walk_home",
+        "link_state": "MAPPED_TO_BOUNDARY",
+        "map_graph_ring_m": 1000,
+        "verification_plan": "现场核对全段通行方向、过街连续性、边界有效净宽及等候带；确认场景指定边界后按 D017 计入吸收。",
+        "evidence_ref": "OSM-OUTDOOR-20261213;PR4@531c6e5"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "tunnel-to-check",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.1263469,
+            30.6400875
+          ],
+          [
+            114.1263426,
+            30.6399336
+          ]
+        ]
+      },
+      "properties": {
+        "status": "UNVERIFIED",
+        "role": "unmarked_underground_segment",
+        "label": "OSM 地下车行路，行人通行待核",
+        "edge_ids": "OSM_W1317045653_1_R",
+        "evidence_ref": "OSM-OUTDOOR-20261213;way/1317045653"
+      }
+    }
+  ]
+}
