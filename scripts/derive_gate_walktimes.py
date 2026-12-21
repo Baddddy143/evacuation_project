@@ -9,8 +9,9 @@ import sys
 from collections import defaultdict
 from decimal import Decimal
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
-from build_graph import GATE_IDS, ROOT, ZONE_IDS, numeric, read_json, serialize
+from build_graph import GATE_IDS, ROOT, ZONE_IDS, numeric, serialize
 
 
 SLOW_SPEED = Decimal("1.14")
@@ -56,8 +57,6 @@ def shortest_paths(adjacency, start):
                 distances[next_node] = candidate
                 previous[next_node] = edge
                 heapq.heappush(queue, (candidate, next_node))
-    if remaining:
-        raise ValueError(f"{start} has no directed route to {', '.join(sorted(remaining))}")
     return distances, previous
 
 
@@ -70,9 +69,28 @@ def path_edges(start, target, previous):
     return list(reversed(edges))
 
 
-def update_row(row, nodes, paths, metadata, speed):
+def unreachable_row(row, distances, adjacency, metadata):
+    zone, gate = row["zone_id"], row["gate_id"]
+    proof = {**metadata, "zone_id": zone, "missing_gate_id": gate,
+             "reachable_node_ids": sorted(distances),
+             "outgoing_edge_ids": sorted(edge["edge_id"] for node in distances for edge in adjacency[node])}
+    return {**row, "reachable": "false", "distance_m": "", "walk_time_s": "", "stairs_up": "",
+            "stairs_down": "", "stair_width_m": "", "slope": "", "status": "UNREACHABLE",
+            "calculation_status": "DERIVED", "distance_basis": "No directed path in the supplied S0 graph",
+            "evidence_ref": f"{metadata['matrix_file']}#{gate}-{zone}.derivation_inputs",
+            "derivation_formula": "Exhaust directed shortest-path search; target absent from reachable nodes",
+            "derivation_inputs": json.dumps(proof),
+            "assumed_value": json.dumps({"reachable_in_supplied_graph": False}),
+            "sensitivity_range": json.dumps({"reachable": "Recheck with confirmed gate directions and connections"}),
+            "verification_plan": f"G2 前从 {zone} 实走至 {gate}，核对计划散场方向、门禁和隔离设施；"
+                                 "如发现可通行连线，记录节点和边并更新图后复算。"}
+
+
+def update_row(row, nodes, adjacency, paths, metadata, speed):
     zone, gate = row["zone_id"], row["gate_id"]
     distances, previous = paths[zone]
+    if gate not in distances:
+        return unreachable_row(row, distances, adjacency, metadata)
     edges = path_edges(zone, gate, previous)
     route_nodes = [nodes[zone], *(nodes[edge["to"]] for edge in edges)]
     records = route_nodes + edges
@@ -82,7 +100,7 @@ def update_row(row, nodes, paths, metadata, speed):
     bounds = [(distance / FAST_SPEED).quantize(Decimal("0.001")),
               (distance / SLOW_SPEED).quantize(Decimal("0.001"))]
     refs = sorted({record["evidence_ref"] for record in records})
-    return {**row, "distance_m": format(distance, "f"), "walk_time_s": format(walk_time, "f"),
+    return {**row, "reachable": "true", "distance_m": format(distance, "f"), "walk_time_s": format(walk_time, "f"),
             "status": status, "calculation_status": "DERIVED",
             "evidence_ref": ";".join(["PROJECT-G1", *refs]),
             "distance_basis": "Directed shortest path by graph length",
@@ -91,7 +109,26 @@ def update_row(row, nodes, paths, metadata, speed):
                                              "route_edge_ids": [edge["edge_id"] for edge in edges],
                                              "path_evidence_status": status}, default=serialize),
             "assumed_value": json.dumps({"distance_m": distance, "walk_time_s": walk_time}, default=serialize),
-            "sensitivity_range": json.dumps({"walk_time_s": bounds}, default=serialize)}
+            "sensitivity_range": json.dumps({"walk_time_s": bounds}, default=serialize),
+            "verification_plan": f"G2 前复走 {zone} 至 {gate}，核对路径可通行方向，量距、数上下阶并核梯宽和坡度。"}
+
+
+def write_matrix(output, template, fields, records):
+    same_file = output.resolve() == template.resolve()
+    target = output.resolve() if same_file else output
+    handle = (NamedTemporaryFile(mode="w", encoding="utf-8", newline="", dir=target.parent, delete=False)
+              if same_file else target.open("x", encoding="utf-8", newline=""))
+    temporary = Path(handle.name)
+    try:
+        with handle:
+            writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(records)
+        if same_file:
+            temporary.replace(target)
+    finally:
+        if same_file:
+            temporary.unlink(missing_ok=True)
 
 
 def main():
@@ -102,9 +139,11 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     try:
-        graph = read_json(args.graph)
-        config = read_json(args.config)
-        digest = hashlib.sha256(args.config.read_bytes()).hexdigest()
+        graph_bytes = args.graph.read_bytes()
+        graph = json.loads(graph_bytes.decode("utf-8-sig"), parse_float=Decimal)
+        config_bytes = args.config.read_bytes()
+        config = json.loads(config_bytes.decode("utf-8-sig"), parse_float=Decimal)
+        digest = hashlib.sha256(config_bytes).hexdigest()
         if graph["config_sha256"] != digest or graph.get("scenario_id", "S0") != "S0":
             raise ValueError("Supply an S0 or unmodified graph exported with this config")
         speed = config["walking_speed_m_s"]["v0"]
@@ -118,16 +157,18 @@ def main():
             raise ValueError("Walk-time template must contain exactly the 64 unique gate/zone pairs")
         nodes, adjacency = graph_index(graph)
         paths = {zone: shortest_paths(adjacency, zone) for zone in sorted(ZONE_IDS)}
-        metadata = {"graph": args.graph.name, "graph_sha256": hashlib.sha256(args.graph.read_bytes()).hexdigest(),
+        metadata = {"graph": args.graph.name, "graph_sha256": hashlib.sha256(graph_bytes).hexdigest(),
+                    "matrix_file": args.output.name, "synthetic": graph.get("synthetic", False),
                     "nodes": len(nodes), "edges": len(graph["edges"]), "config_sha256_prefix": digest[:12]}
-        result = [update_row(row, nodes, paths, metadata, speed) for row in rows]
+        if metadata["synthetic"] and args.output.resolve() == (ROOT / "data/processed/gate_walktimes.csv").resolve():
+            raise ValueError("Keep synthetic walk-time outputs outside the baseline matrix")
+        result = [update_row(row, nodes, adjacency, paths, metadata, speed) for row in rows]
         fields = list(dict.fromkeys(columns + list(result[0])))
-        with args.output.open("x", encoding="utf-8", newline="") as output:
-            writer = csv.DictWriter(output, fieldnames=fields, lineterminator="\n")
-            writer.writeheader()
-            writer.writerows(result)
-        print(json.dumps({"walktime_pairs": len(result), "distances_filled": len(result),
-                          "walktimes_filled": len(result), "graph_sha256": metadata["graph_sha256"]}))
+        write_matrix(args.output, args.template, fields, result)
+        reached = sum(row["reachable"] == "true" for row in result)
+        print(json.dumps({"walktime_pairs": len(result), "distances_filled": reached,
+                          "walktimes_filled": reached, "unreachable_pairs": len(result) - reached,
+                          "graph_sha256": metadata["graph_sha256"], "synthetic": metadata["synthetic"]}))
     except (OSError, ValueError, KeyError, TypeError) as error:
         print(error, file=sys.stderr)
         return 1

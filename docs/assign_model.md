@@ -2,7 +2,7 @@
 
 | 项 | 内容 |
 |---|---|
-| 版本 | v1.0-rc1（与 `docs/assign_contract.md` 同版） |
+| 版本 | v1.0-rc4（与 `docs/assign_contract.md`、`docs/assign_feasibility.md` 同版） |
 | 起草人 | M3 邓佩 |
 | 读者 | L0（答辩口径）、M2（实现带方案仿真）、任何会写 Python 的复核人 |
 | 对应代码 | `proto/assign_proto.py`、`proto/detour_check.py`、`proto/coverage.py` |
@@ -59,8 +59,8 @@ $$
 | `p_z` | 16 | 人 | 16/16，Σ=10,000 |
 | `C_g` | 4 | 人/s | 4/4 |
 | `μ_s` | 5 | 人/s | 5/5 |
-| `w_{zg}` | 16×4 | s | 64/64，缺失走契约 §4.5 |
-| `v_{gs}` | 4×5 | s | 20/20，缺失走契约 §4.5 |
+| `w_{zg}` | 16×4 | s | 64/64；`reachable` 三态与 §4.5：空=缺测，`true`+`UNVERIFIED`=草案待核（D026），正式报项停止；仅显式合成联调才估算，D026 只读已有值 |
+| `v_{gs}` | 4×5 | s | 20/20；同上 |
 | `D_z` | 16 | s | 16/16，缺失走契约 §4.6 |
 
 ---
@@ -422,7 +422,7 @@ G1 没有仿真，`proto/assign_proto.py` 用确定性流体代理：
 
 ### 8.4 写出字段
 
-严格按 `docs/assign_contract.md` §5.3 的 8 个字段；`route_id = R:{zone}:{gate}:{mode}`；`compliance = c_z`（同区一致）；`guide_count` 按覆盖比例分摊（同区最大余数，Σ = `round(p_z × cov_z)`）。
+严格按 `docs/assign_contract.md` §5.3 的 8 个字段；`route_id = R:{zone}:{gate}:{mode}`；`compliance = c_z`（同区一致；先取整数 `covered_pop` → `cov_z=covered_pop/pop` → `c_z`，写出保留 6 位）；`guide_count` 的目标为 `min(covered_pop, Σflow)`，按 `flow` 分摊（同区最大余数）。
 
 ---
 

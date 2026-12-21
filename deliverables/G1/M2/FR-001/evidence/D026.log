@@ -1,0 +1,89 @@
+9359f206b101690e3d7e33c99c85f5fc6bb25d9e
+Python 3.13.17 | win32
+$ python -B scripts/check_g1_data.py
+exit=0
+[stdout]
+{
+  "zone_rows": 16,
+  "zone_population": 10000,
+  "zone_group_populations": {
+    "vip_boxes": 400,
+    "floor": 1800,
+    "tier_1": 4200,
+    "tier_2": 3600
+  },
+  "zones_outside_400_900": [],
+  "mapping_rows": 156,
+  "mapping_zone_count": 16,
+  "mapping_raw_ids_unique": 156,
+  "mapping_seats": 10000,
+  "mapping_verified": 0,
+  "mapping_evidence_refs": 156,
+  "walktime_rows": 64,
+  "walktime_pairs": 64,
+  "distances_filled": 64,
+  "walktimes_filled": 64,
+  "reachable_pairs": 64,
+  "unreachable_pairs": 0,
+  "pending_reachability_pairs": 0,
+  "invalid_unreachable_pairs": 0,
+  "walktime_formula_rows": 64,
+  "sink_types": [
+    "bus",
+    "lodging",
+    "metro",
+    "taxi",
+    "walk_home"
+  ],
+  "sink_capacity_filled": 5,
+  "sink_service_rate_filled": 5,
+  "sinks_verified": 0,
+  "guide_candidates": 20,
+  "guide_points_verified": 0
+}
+[stderr]
+$ python -B scripts/build_graph.py --check
+exit=0
+[stdout]
+{"nodes": 154, "edges": 335, "isolated": 0, "exits_connected": true, "node_types": {"corridor": 24, "gate": 4, "plaza": 4, "road": 69, "sink": 5, "stair": 32, "zone": 16}, "outdoor_edges_500m": 98, "outdoor_edges_1000m": 158, "indoor_physical_segments": 97, "width_controlled_edges": 32, "zones_without_width_controlled_edge": [], "synthetic": false}
+[stderr]
+$ python -B scripts/load_scenario.py S0 --ring 500
+exit=0
+[stdout]
+{"scenario": "S0", "edges_before": 275, "edges_after": 275, "removed_edges": 0, "removed_edge_ids": [], "incoming_before": {}, "incoming_after": {}, "outdoor_ring_m": 500, "edges_removed_by_ring": 60}
+[stderr]
+$ python -B scripts/load_scenario.py S1 --ring 500
+exit=0
+[stdout]
+{"scenario": "S1", "edges_before": 275, "edges_after": 273, "removed_edges": 2, "removed_edge_ids": ["IND_GATE_APPROACH_G_NORTH_F", "IND_GATE_G_NORTH_F"], "incoming_before": {"G_NORTH": 1}, "incoming_after": {"G_NORTH": 0}, "outdoor_ring_m": 500, "edges_removed_by_ring": 60}
+[stderr]
+$ python -B scripts/load_scenario.py S2 --ring 500
+exit=0
+[stdout]
+{"scenario": "S2", "edges_before": 275, "edges_after": 275, "removed_edges": 0, "removed_edge_ids": [], "incoming_before": {}, "incoming_after": {}, "outdoor_ring_m": 500, "edges_removed_by_ring": 60, "incident": {"center_node_id": "G_NORTH", "status": "UNVERIFIED", "parameters": {"start_s": 60, "initial_radius_m": 10, "spread_m_s": 1.5, "max_radius_m": 80}}}
+[stderr]
+$ python -B scripts/load_scenario.py S3 --ring 500
+exit=0
+[stdout]
+{"scenario": "S3", "edges_before": 275, "edges_after": 275, "removed_edges": 0, "removed_edge_ids": [], "incoming_before": {}, "incoming_after": {}, "outdoor_ring_m": 500, "edges_removed_by_ring": 60, "incident": {"center_node_id": "Z03", "status": "UNVERIFIED", "parameters": {"start_s": 60, "initial_radius_m": 10, "spread_m_s": 1.5, "max_radius_m": 80}}}
+[stderr]
+$ python -B scripts/load_scenario.py S0 --ring 1000
+exit=0
+[stdout]
+{"scenario": "S0", "edges_before": 335, "edges_after": 335, "removed_edges": 0, "removed_edge_ids": [], "incoming_before": {}, "incoming_after": {}, "outdoor_ring_m": 1000, "edges_removed_by_ring": 0}
+[stderr]
+$ python -B scripts/load_scenario.py S1 --ring 1000
+exit=0
+[stdout]
+{"scenario": "S1", "edges_before": 335, "edges_after": 333, "removed_edges": 2, "removed_edge_ids": ["IND_GATE_APPROACH_G_NORTH_F", "IND_GATE_G_NORTH_F"], "incoming_before": {"G_NORTH": 1}, "incoming_after": {"G_NORTH": 0}, "outdoor_ring_m": 1000, "edges_removed_by_ring": 0}
+[stderr]
+$ python -B scripts/load_scenario.py S2 --ring 1000
+exit=0
+[stdout]
+{"scenario": "S2", "edges_before": 335, "edges_after": 335, "removed_edges": 0, "removed_edge_ids": [], "incoming_before": {}, "incoming_after": {}, "outdoor_ring_m": 1000, "edges_removed_by_ring": 0, "incident": {"center_node_id": "G_NORTH", "status": "UNVERIFIED", "parameters": {"start_s": 60, "initial_radius_m": 10, "spread_m_s": 1.5, "max_radius_m": 80}}}
+[stderr]
+$ python -B scripts/load_scenario.py S3 --ring 1000
+exit=0
+[stdout]
+{"scenario": "S3", "edges_before": 335, "edges_after": 335, "removed_edges": 0, "removed_edge_ids": [], "incoming_before": {}, "incoming_after": {}, "outdoor_ring_m": 1000, "edges_removed_by_ring": 0, "incident": {"center_node_id": "Z03", "status": "UNVERIFIED", "parameters": {"start_s": 60, "initial_radius_m": 10, "spread_m_s": 1.5, "max_radius_m": 80}}}
+[stderr]
