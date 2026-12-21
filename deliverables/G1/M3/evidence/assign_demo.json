@@ -2,12 +2,12 @@
   "format_version": "1.0",
   "contract_id": "IC-ASSIGN-01",
   "contract_version": "1.0",
-  "assign_id": "ASG-SYNTH-20261213T225256-18127258",
+  "assign_id": "ASG-SYNTH-20261220T222436-83de7efa",
   "scenario_id": "SYNTH",
   "synthetic": true,
   "data_status": "synthetic",
-  "created_at": "2026-12-13T22:52:56+08:00",
-  "config_hash": "c6ccaa37a84a18a72fa9b42b95d17807a9327e20eb7b4b025ace8409276a40d2",
+  "created_at": "2026-12-20T22:24:36+08:00",
+  "config_hash": "d5b761c4ac06263ceadd4b7138ad220c751b7a9fb527f94a23c5ca4e583aef1e",
   "graph_hash": "18127258d8f13ab6eed31c4e58b37465ec4fcdfa0dcb4792dd57b30d435f81c8",
   "clearance_time_s": 1800.0,
   "detour_limit": 1.2,
@@ -42,7 +42,7 @@
       "flow": 750,
       "guide_point": "GP_02",
       "guide_count": 188,
-      "compliance": 0.475
+      "compliance": 0.475467
     },
     {
       "zone_id": "Z03",
@@ -172,7 +172,7 @@
       "flow": 650,
       "guide_point": "GP_12",
       "guide_count": 162,
-      "compliance": 0.475
+      "compliance": 0.474462
     },
     {
       "zone_id": "Z13",
@@ -257,6 +257,508 @@
     "converged": true,
     "T95_hat_proxy_s": 1950.0,
     "T95_is_proxy": true,
-    "assign_hash": "3bf28ce408ecb591bb0a33ed0053c0d035b01e1a2aa5eb7aeb00bc40e3eb0c15"
+    "gate_scale": 1.0,
+    "sink_scale": 1.0,
+    "param_fingerprint": "c6ccaa37a84a18a72fa9b42b95d17807a9327e20eb7b4b025ace8409276a40d2",
+    "config_source": {
+      "file": "config/config.yaml",
+      "file_sha256": "d5b761c4ac06263ceadd4b7138ad220c751b7a9fb527f94a23c5ca4e583aef1e",
+      "hash_source": "file_bytes_sha256"
+    },
+    "assign_id_rule": "ASG-{scenario}-{time}-{8hex}; 8hex = sha256(assign_hash:nonce)[:8]",
+    "degradations": [],
+    "benefit": {
+      "allowed_ods": 81,
+      "allowed_total": 320,
+      "allowed_share": 0.2531,
+      "zones": 16,
+      "zones_with_multiple_od": 16,
+      "min_od_per_zone": 4,
+      "max_od_per_zone": 7,
+      "zones_with_faster_path": 0,
+      "faster_path_share": 0.0,
+      "benefit_zones_time": 4,
+      "benefit_share_time": 0.25,
+      "benefit_zone_ids": [
+        "Z02",
+        "Z03",
+        "Z04",
+        "Z15"
+      ],
+      "unchanged_zones": 3,
+      "unchanged_zone_ids": [
+        "Z06",
+        "Z07",
+        "Z14"
+      ],
+      "worse_zones": 9,
+      "worse_zone_ids": [
+        "Z01",
+        "Z05",
+        "Z08",
+        "Z09",
+        "Z10",
+        "Z11",
+        "Z12",
+        "Z13",
+        "Z16"
+      ],
+      "forced_detour_zones": 6,
+      "forced_detour_share": 0.375,
+      "forced_detour_ids": [
+        "Z01",
+        "Z05",
+        "Z08",
+        "Z13",
+        "Z15",
+        "Z16"
+      ],
+      "faster_path_zone_ids": [],
+      "default_feasible": false,
+      "default_overloads": {
+        "gate:G_NORTH": {
+          "load": 3000.0,
+          "cap": 2790.0
+        },
+        "sink:S_BUS": {
+          "load": 2000.0,
+          "cap": 1800.0
+        },
+        "sink:S_TAXI": {
+          "load": 2500.0,
+          "cap": 1800.0
+        }
+      },
+      "default_walk_person_s": 1807000.0,
+      "default_queue_person_s": 114972.914,
+      "default_total_person_s": 1921972.914,
+      "optimized_walk_person_s": 1840700.0,
+      "optimized_queue_person_s": 94433.582,
+      "optimized_total_person_s": 1935133.582,
+      "benefit_person_s": -13160.668,
+      "min_feasible_walk_person_s": 1833100.0,
+      "min_extra_walk_person_s": 26100.0,
+      "upper_bound_benefit_person_s": 88872.914,
+      "zone_rows": [
+        {
+          "zone_id": "Z01",
+          "pop": 700.0,
+          "default_total_s": 151.25,
+          "optimized_total_s": 159.9148776497368,
+          "delta_s": 8.664877649736809,
+          "has_faster_path": false,
+          "forced_detour": true,
+          "allowed_od_count": 4
+        },
+        {
+          "zone_id": "Z02",
+          "pop": 750.0,
+          "default_total_s": 171.25,
+          "optimized_total_s": 170.86111111111111,
+          "delta_s": -0.38888888888888573,
+          "has_faster_path": false,
+          "forced_detour": false,
+          "allowed_od_count": 4
+        },
+        {
+          "zone_id": "Z03",
+          "pop": 750.0,
+          "default_total_s": 191.25,
+          "optimized_total_s": 190.86111111111111,
+          "delta_s": -0.38888888888888573,
+          "has_faster_path": false,
+          "forced_detour": false,
+          "allowed_od_count": 4
+        },
+        {
+          "zone_id": "Z04",
+          "pop": 800.0,
+          "default_total_s": 211.25,
+          "optimized_total_s": 210.8611111111111,
+          "delta_s": -0.38888888888891415,
+          "has_faster_path": false,
+          "forced_detour": false,
+          "allowed_od_count": 6
+        },
+        {
+          "zone_id": "Z05",
+          "pop": 500.0,
+          "default_total_s": 174.49999999999997,
+          "optimized_total_s": 175.61225992317537,
+          "delta_s": 1.112259923175401,
+          "has_faster_path": false,
+          "forced_detour": true,
+          "allowed_od_count": 5
+        },
+        {
+          "zone_id": "Z06",
+          "pop": 500.0,
+          "default_total_s": 194.49999999999997,
+          "optimized_total_s": 194.49999999999997,
+          "delta_s": 0.0,
+          "has_faster_path": false,
+          "forced_detour": false,
+          "allowed_od_count": 5
+        },
+        {
+          "zone_id": "Z07",
+          "pop": 500.0,
+          "default_total_s": 214.49999999999997,
+          "optimized_total_s": 214.49999999999997,
+          "delta_s": 0.0,
+          "has_faster_path": false,
+          "forced_detour": false,
+          "allowed_od_count": 5
+        },
+        {
+          "zone_id": "Z08",
+          "pop": 500.0,
+          "default_total_s": 234.49999999999997,
+          "optimized_total_s": 236.1350832266325,
+          "delta_s": 1.6350832266325313,
+          "has_faster_path": false,
+          "forced_detour": true,
+          "allowed_od_count": 7
+        },
+        {
+          "zone_id": "Z09",
+          "pop": 600.0,
+          "default_total_s": 150.38916562889165,
+          "optimized_total_s": 151.0403329065301,
+          "delta_s": 0.6511672776384501,
+          "has_faster_path": false,
+          "forced_detour": false,
+          "allowed_od_count": 6
+        },
+        {
+          "zone_id": "Z10",
+          "pop": 600.0,
+          "default_total_s": 170.38916562889165,
+          "optimized_total_s": 171.0403329065301,
+          "delta_s": 0.6511672776384501,
+          "has_faster_path": false,
+          "forced_detour": false,
+          "allowed_od_count": 6
+        },
+        {
+          "zone_id": "Z11",
+          "pop": 650.0,
+          "default_total_s": 190.38916562889165,
+          "optimized_total_s": 191.04033290653007,
+          "delta_s": 0.6511672776384216,
+          "has_faster_path": false,
+          "forced_detour": false,
+          "allowed_od_count": 6
+        },
+        {
+          "zone_id": "Z12",
+          "pop": 650.0,
+          "default_total_s": 210.38916562889165,
+          "optimized_total_s": 211.0403329065301,
+          "delta_s": 0.6511672776384501,
+          "has_faster_path": false,
+          "forced_detour": false,
+          "allowed_od_count": 6
+        },
+        {
+          "zone_id": "Z13",
+          "pop": 600.0,
+          "default_total_s": 174.49999999999997,
+          "optimized_total_s": 175.74999999999997,
+          "delta_s": 1.25,
+          "has_faster_path": false,
+          "forced_detour": true,
+          "allowed_od_count": 4
+        },
+        {
+          "zone_id": "Z14",
+          "pop": 600.0,
+          "default_total_s": 194.49999999999997,
+          "optimized_total_s": 194.49999999999997,
+          "delta_s": 0.0,
+          "has_faster_path": false,
+          "forced_detour": false,
+          "allowed_od_count": 4
+        },
+        {
+          "zone_id": "Z15",
+          "pop": 650.0,
+          "default_total_s": 214.49999999999997,
+          "optimized_total_s": 214.375,
+          "delta_s": -0.12499999999997158,
+          "has_faster_path": false,
+          "forced_detour": true,
+          "allowed_od_count": 4
+        },
+        {
+          "zone_id": "Z16",
+          "pop": 650.0,
+          "default_total_s": 234.49999999999997,
+          "optimized_total_s": 241.14516645326503,
+          "delta_s": 6.6451664532650625,
+          "has_faster_path": false,
+          "forced_detour": true,
+          "allowed_od_count": 5
+        }
+      ],
+      "note": "受益区仅按总人时（步行+排队）比较；默认方案若不可行，其总人时不是可执行基线。"
+    },
+    "checks": {
+      "C1": {
+        "pass": true,
+        "max_abs_error": 0.0,
+        "rows": [
+          [
+            "Z01",
+            700.0,
+            0.0
+          ],
+          [
+            "Z02",
+            750.0,
+            0.0
+          ],
+          [
+            "Z03",
+            750.0,
+            0.0
+          ],
+          [
+            "Z04",
+            800.0,
+            0.0
+          ],
+          [
+            "Z05",
+            500.0,
+            0.0
+          ],
+          [
+            "Z06",
+            500.0,
+            0.0
+          ],
+          [
+            "Z07",
+            500.0,
+            0.0
+          ],
+          [
+            "Z08",
+            500.0,
+            0.0
+          ],
+          [
+            "Z09",
+            600.0,
+            0.0
+          ],
+          [
+            "Z10",
+            600.0,
+            0.0
+          ],
+          [
+            "Z11",
+            650.0,
+            0.0
+          ],
+          [
+            "Z12",
+            650.0,
+            0.0
+          ],
+          [
+            "Z13",
+            600.0,
+            0.0
+          ],
+          [
+            "Z14",
+            600.0,
+            0.0
+          ],
+          [
+            "Z15",
+            650.0,
+            0.0
+          ],
+          [
+            "Z16",
+            650.0,
+            0.0
+          ]
+        ]
+      },
+      "C2": {
+        "pass": true,
+        "max_util": 1.0,
+        "rows": [
+          {
+            "gate_id": "G_NORTH",
+            "load": 2790.0,
+            "cap": 2790.0,
+            "util": 1.0,
+            "pass": true
+          },
+          {
+            "gate_id": "G_SOUTH",
+            "load": 1810.0,
+            "cap": 2970.0,
+            "util": 0.6094276094276094,
+            "pass": true
+          },
+          {
+            "gate_id": "G_INNER_1",
+            "load": 2925.0,
+            "cap": 3060.0,
+            "util": 0.9558823529411765,
+            "pass": true
+          },
+          {
+            "gate_id": "G_INNER_2",
+            "load": 2475.0,
+            "cap": 3150.0,
+            "util": 0.7857142857142857,
+            "pass": true
+          }
+        ]
+      },
+      "C3": {
+        "pass": true,
+        "max_util": 1.0,
+        "rows": [
+          {
+            "sink_id": "S_METRO",
+            "load": 2790.0,
+            "cap": 3600.0,
+            "util": 0.775,
+            "pass": true
+          },
+          {
+            "sink_id": "S_BUS",
+            "load": 1800.0,
+            "cap": 1800.0,
+            "util": 1.0,
+            "pass": true
+          },
+          {
+            "sink_id": "S_TAXI",
+            "load": 1800.0,
+            "cap": 1800.0,
+            "util": 1.0,
+            "pass": true
+          },
+          {
+            "sink_id": "S_LODGING",
+            "load": 360.0,
+            "cap": 720.0,
+            "util": 0.5,
+            "pass": true
+          },
+          {
+            "sink_id": "S_WALK_HOME",
+            "load": 3250.0,
+            "cap": 3960.0000000000005,
+            "util": 0.8207070707070706,
+            "pass": true
+          }
+        ]
+      },
+      "C4": {
+        "pass": true,
+        "max_ratio": 1.2,
+        "violations": [],
+        "at_limit_count": 3
+      },
+      "total_flow": 10000.0,
+      "variables_total": 320,
+      "variables_allowed": 81,
+      "variables_fixed_zero": 239,
+      "all_pass": true
+    },
+    "zone_mass": [
+      {
+        "zone_id": "Z01",
+        "pop": 700,
+        "assigned": 700
+      },
+      {
+        "zone_id": "Z02",
+        "pop": 750,
+        "assigned": 750
+      },
+      {
+        "zone_id": "Z03",
+        "pop": 750,
+        "assigned": 750
+      },
+      {
+        "zone_id": "Z04",
+        "pop": 800,
+        "assigned": 800
+      },
+      {
+        "zone_id": "Z05",
+        "pop": 500,
+        "assigned": 500
+      },
+      {
+        "zone_id": "Z06",
+        "pop": 500,
+        "assigned": 500
+      },
+      {
+        "zone_id": "Z07",
+        "pop": 500,
+        "assigned": 500
+      },
+      {
+        "zone_id": "Z08",
+        "pop": 500,
+        "assigned": 500
+      },
+      {
+        "zone_id": "Z09",
+        "pop": 600,
+        "assigned": 600
+      },
+      {
+        "zone_id": "Z10",
+        "pop": 600,
+        "assigned": 600
+      },
+      {
+        "zone_id": "Z11",
+        "pop": 650,
+        "assigned": 650
+      },
+      {
+        "zone_id": "Z12",
+        "pop": 650,
+        "assigned": 650
+      },
+      {
+        "zone_id": "Z13",
+        "pop": 600,
+        "assigned": 600
+      },
+      {
+        "zone_id": "Z14",
+        "pop": 600,
+        "assigned": 600
+      },
+      {
+        "zone_id": "Z15",
+        "pop": 650,
+        "assigned": 650
+      },
+      {
+        "zone_id": "Z16",
+        "pop": 650,
+        "assigned": 650
+      }
+    ],
+    "assign_hash": "92544cad58f25da5c793d732b910656d3d5c6c9b12e35e26305e42f72278cc8e"
   }
 }
