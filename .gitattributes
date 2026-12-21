@@ -51,3 +51,10 @@
 # 4) 大体积数据文件不参与文本 diff（按需启用）
 # data/raw/**        -diff
 # results/**/*.json  -diff
+
+# 5) D026 基线数据：按验收包原始字节（CRLF）保存，不做 EOL 规范化
+#    原因：门禁证据哈希（如 graph.json 3a82e192…、nodes.geojson 58d33a33…）
+#    是对验收包原始字节算的；若被规范化为 LF，哈希会变、证据链断裂。
+data/processed/nodes.geojson -text
+data/processed/edges.geojson -text
+data/processed/graph.json    -text
