@@ -1,0 +1,73 @@
+G2 L0 基线更正与复验证据
+====================================================
+时间：2026-12-22 20:55 +08:00
+执行：L0 组长
+工作目录：D:\Course_Exercise\evacuation_project
+依据：M1 古政然 PR #14（commit 9036d7a）预审提出的门禁 #1 差异；L0 自查确认。
+
+## 1 发现的问题
+
+1. **L0 自身错误**：G2 W1 提交 `a4f117b` 修改了 `docs/INTERFACE_CONTRACTS.md`，而该文件在
+   `frozen/G1/SHA256SUMS.txt` 的 151 行清单内（G1 冻结快照）。因此工作树清单校验为
+   **150/151**（唯一 mismatch：`docs/INTERFACE_CONTRACTS.md`）。该文件同时是 G1 契约总表；
+   L0 的 G2 追加内容应放在 G2 续册，而不是改动冻结字面。
+2. **G1 归档缺陷**：清单内的四份 M2 日志未进入 git（`.gitignore` 的 `*.log` 规则导致未被跟踪）：
+   - `deliverables/G1/M2/demo_run.log`
+   - `deliverables/G1/M2/pytest_run.log`
+   - `deliverables/G1/M2/FR-001/evidence/D026.log`
+   - `deliverables/G1/M2/FR-001/evidence/FR001.log`
+   四份工作树原件哈希均匹配清单，但 git 中的 `frozen/G1` 归档缺这四份，故全新 clone 的归档校验
+   为 147/151。M1 在 PR #14 中如实上报该差异，未擅自改写归档。
+
+## 2 更正动作
+
+- `git checkout 50e0d34 -- docs/INTERFACE_CONTRACTS.md`：恢复 G1 冻结字面。
+  - 恢复后 SHA-256 = `f33182353bda7aacef6b7aa1dc3cee12629d5739a4e1374b39525f8a58c4f41c`，
+    与 `frozen/G1/SHA256SUMS.txt` 记录一致。
+- `git add -f` 上述四份日志到 `frozen/G1/`（原字节，不改内容；清单未改）。
+- 新建 G2 契约续册 `docs/INTERFACE_CONTRACTS_G2.md`，承载 G2 契约状态、冻结审计、变更登记；
+  G1 契约总表保持冻结字面。
+- 同步更新 G2 门禁单、W1 记录、任务分派表与台账中的 G2 契约引用。
+
+## 3 复验结果（现场）
+
+### 3.1 工作树清单校验（仓库根逐行解析 `frozen/G1/SHA256SUMS.txt`）
+```
+checked=151 bad=0
+```
+
+### 3.2 归档副本校验（`frozen/G1/<清单路径>`）
+```
+archive_checked=151 bad=0
+```
+
+### 3.3 Git 归档完整性
+```
+manifest_paths=151
+tracked_frozen=153（151 内容 + GATE_STATUS.md + SHA256SUMS.txt）
+missing_from_git=0
+```
+
+四份日志已跟踪：
+```
+frozen/G1/deliverables/G1/M2/FR-001/evidence/D026.log
+frozen/G1/deliverables/G1/M2/FR-001/evidence/FR001.log
+frozen/G1/deliverables/G1/M2/demo_run.log
+frozen/G1/deliverables/G1/M2/pytest_run.log
+```
+
+### 3.4 其他基线
+- `config/config.yaml` SHA-256：`c6eeff3752d6e9b429faf88a00277880223b8bb50a881fdcc83cf8e4901601b3`（未变）。
+- `docs/INTERFACE_CONTRACTS.md` 工作树与归档副本、清单三方哈希一致（`f3318235…`）。
+- 本次更正未修改 `config/`、`data/`、`sim/`、`proto/`、`results/`、`deliverables/G1/` 的任何字节；
+  仅恢复被 L0 改动的契约文件并补齐归档中被 `.gitignore` 漏掉的四份日志。
+
+## 4 结论
+
+- 门禁 #1 的清单校验恢复为 **151/151、无例外**；归档完整性在 git 层恢复为 **151/151、无缺失**。
+- 责任归属：`docs/INTERFACE_CONTRACTS.md` 的 150/151 是 **L0 W1 更正前的自身错误**；四份日志缺失是
+  **G1 归档缺陷**；两者均非 M1 PR #14 引入。
+- 口径：G1 冻结基线以 `frozen/G1/` 归档与 `SHA256SUMS.txt` 为准；G2 契约登记使用
+  `docs/INTERFACE_CONTRACTS_G2.md`；`docs/INTERFACE_CONTRACTS.md` 为只读 G1 快照。
+- 后续：M1 在 PR #14 rebase 到本次更正后的 main 后，应删除 `scripts/g2_m1.py` 中为上述两处异常
+  设置的例外分支，重新要求工作树与归档均 151/151、无 `work_exceptions` / `archive_exceptions`。
