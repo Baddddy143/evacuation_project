@@ -1,13 +1,6 @@
 {
-  "archive_exceptions": [
-    "deliverables/G1/M2/demo_run.log",
-    "deliverables/G1/M2/FR-001/evidence/D026.log",
-    "deliverables/G1/M2/FR-001/evidence/FR001.log",
-    "deliverables/G1/M2/pytest_run.log"
-  ],
-  "work_exceptions": [
-    "docs/INTERFACE_CONTRACTS.md"
-  ],
+  "work_exceptions": [],
+  "archive_exceptions": [],
   "manifest_each": 151,
   "config": "c6eeff3752d6e9b429faf88a00277880223b8bb50a881fdcc83cf8e4901601b3",
   "graph": "1d23e85cd3c87ff4524fabe82ed31dbaaa778ac7d846ea652e0b73c94102a372",
@@ -73,6 +66,6 @@
     "票务分区.csv": "015538acb6a2b6de53fd73aad9274d59700d34ef543c75f727ae9475e0fcbe18",
     "票务映射.csv": "2c0a91bc8330fa7e8c6443ecf3144ed6ca65626631c734b9fc16f75094144f7b"
   },
-  "IC-GRAPH-01_v1.0.md": "f68dfb4440ba59a820a9040c709f256734e1d693d7e9cf2837c501c234d798df",
+  "IC-GRAPH-01_v1.0.md": "6de28d1515faa24dae6362c8efc6447498de539d3aaa9db3117e1a9d212ef778",
   "DATA_DICTIONARY_v1.1.md": "8962eec5df55295b6f63aab0ca08a1077b2a86b373d0879f4f2a43a56120a1fb"
 }

@@ -40,14 +40,20 @@ def check(rows):
             ['evidence_ref','assumed_value','sensitivity_range','verification_plan'])
 
 manifest = (F/'SHA256SUMS.txt').read_text(encoding='utf8').splitlines()
-for line in manifest:
-    h,p = line.split('  ',1)
-    for label,f in [('work',Path(p)),('archive',F/p)]:
-        if not f.exists() or sha(f)!=h:
-            stats.setdefault(label+'_exceptions',[]).append(p)
-            assert (label=='work' and p=='docs/INTERFACE_CONTRACTS.md' and sha(F/p)==h) or (
-                label=='archive' and not f.exists() and p.startswith('deliverables/G1/M2/') and p.endswith('.log') and sha(p)==h),p
-stats['manifest_each']=len(manifest)
+entries = [line.split('  ', 1) for line in manifest]
+assert len(entries) == len({path for _, path in entries}) == 151, 'G1 清单须包含 151 个唯一文件'
+for label, root in [('work', Path('.')), ('archive', F)]:
+    mismatches = []
+    for expected_hash, path in entries:
+        file_path = root / path
+        if not file_path.is_file() or sha(file_path) != expected_hash:
+            mismatches.append(path)
+    stats[label + '_exceptions'] = mismatches
+assert not (stats['work_exceptions'] or stats['archive_exceptions']), (
+    f"G1 清单校验失败：work_exceptions={stats['work_exceptions']}, "
+    f"archive_exceptions={stats['archive_exceptions']}"
+)
+stats['manifest_each']=len(entries)
 cfg=read('config/config.yaml')
 g=read(P/'graph.json')
 assert sha('config/config.yaml')==g['config_sha256']=='c6eeff3752d6e9b429faf88a00277880223b8bb50a881fdcc83cf8e4901601b3'
@@ -216,7 +222,6 @@ for key,rows,ids in [('01',audit,'edge_id'),('02',W,'zone_id gate_id'),('03',inc
             measured_value_unit=None,measured_minus_model=None,time=None,observer=None,attachment=None,reviewer=None))
 write('待人工实测表',tasks)
 stats['tasks']=len(tasks)
-assert len(manifest)==151
 for k in ['nodes','edges']:
     src=read(P/(k+'.geojson'))['features']
     index=N if k=='nodes' else E
@@ -263,7 +268,6 @@ for p in O.iterdir():
 scratch.cleanup()
 assert table(out/'gate_walktimes_v2.csv')==W
 print((out/'自查.json').read_text(encoding='utf8'))
-if stats.get('archive_exceptions') or stats.get('work_exceptions'):
-    print('门禁 #1 未通过全量比对，详见 exceptions。')
+print(f"G1 冻结清单：工作树 {len(entries)}/151，归档 {len(entries)}/151。")
 if '合成图' in stats['M2_loader']:
     print('真实图尚未接入，不能签发 E1/E2。')
