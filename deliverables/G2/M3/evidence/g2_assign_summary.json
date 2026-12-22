@@ -1,0 +1,188 @@
+{
+  "input_id": "G2-M3-S0-1d23e85c",
+  "config_hash": "c6eeff3752d6e9b429faf88a00277880223b8bb50a881fdcc83cf8e4901601b3",
+  "graph_hash": "1d23e85cd3c87ff4524fabe82ed31dbaaa778ac7d846ea652e0b73c94102a372",
+  "solver_status": "OPTIMAL",
+  "backend": "builtin-simplex",
+  "variables_total": 320,
+  "allowed_ods": 110,
+  "total_flow": 10000.0,
+  "objective_person_seconds": 3471420.990796657,
+  "checks": {
+    "C1": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "rows": [
+        [
+          "Z01",
+          400.0,
+          0.0
+        ],
+        [
+          "Z02",
+          400.0,
+          0.0
+        ],
+        [
+          "Z03",
+          700.0,
+          0.0
+        ],
+        [
+          "Z04",
+          700.0,
+          0.0
+        ],
+        [
+          "Z05",
+          750.0,
+          0.0
+        ],
+        [
+          "Z06",
+          750.0,
+          0.0
+        ],
+        [
+          "Z07",
+          700.0,
+          0.0
+        ],
+        [
+          "Z08",
+          750.0,
+          0.0
+        ],
+        [
+          "Z09",
+          700.0,
+          0.0
+        ],
+        [
+          "Z10",
+          550.0,
+          0.0
+        ],
+        [
+          "Z11",
+          600.0,
+          0.0
+        ],
+        [
+          "Z12",
+          600.0,
+          0.0
+        ],
+        [
+          "Z13",
+          600.0,
+          0.0
+        ],
+        [
+          "Z14",
+          600.0,
+          0.0
+        ],
+        [
+          "Z15",
+          600.0,
+          0.0
+        ],
+        [
+          "Z16",
+          600.0,
+          0.0
+        ]
+      ]
+    },
+    "C2": {
+      "pass": true,
+      "max_util": 0.7183641975308642,
+      "rows": [
+        {
+          "gate_id": "G_NORTH",
+          "load": 2560.000006,
+          "cap": 6480.0,
+          "util": 0.3950617293209877,
+          "pass": true
+        },
+        {
+          "gate_id": "G_SOUTH",
+          "load": 4655.0,
+          "cap": 6480.0,
+          "util": 0.7183641975308642,
+          "pass": true
+        },
+        {
+          "gate_id": "G_INNER_1",
+          "load": 0.0,
+          "cap": 6480.0,
+          "util": 0.0,
+          "pass": true
+        },
+        {
+          "gate_id": "G_INNER_2",
+          "load": 2784.999994,
+          "cap": 6480.0,
+          "util": 0.42978394969135797,
+          "pass": true
+        }
+      ]
+    },
+    "C3": {
+      "pass": true,
+      "max_util": 1.0,
+      "rows": [
+        {
+          "sink_id": "PENDING_METRO",
+          "load": 7200.0,
+          "cap": 7200.0,
+          "util": 1.0,
+          "pass": true
+        },
+        {
+          "sink_id": "PENDING_BUS",
+          "load": 239.99999399999996,
+          "cap": 239.999994,
+          "util": 0.9999999999999999,
+          "pass": true
+        },
+        {
+          "sink_id": "PENDING_TAXI",
+          "load": 45.0,
+          "cap": 45.0,
+          "util": 1.0,
+          "pass": true
+        },
+        {
+          "sink_id": "PENDING_LODGING",
+          "load": 30.000006000000003,
+          "cap": 30.000006000000003,
+          "util": 1.0,
+          "pass": true
+        },
+        {
+          "sink_id": "PENDING_WALK_HOME",
+          "load": 2485.0,
+          "cap": 4320.0,
+          "util": 0.5752314814814815,
+          "pass": true
+        }
+      ]
+    },
+    "C4": {
+      "pass": true,
+      "max_ratio": 1.0,
+      "violations": [],
+      "at_limit_count": 0
+    },
+    "total_flow": 10000.0,
+    "variables_total": 320,
+    "variables_allowed": 110,
+    "variables_fixed_zero": 210,
+    "all_pass": true
+  },
+  "elapsed_ms": 8.755799999562441,
+  "assign_id": "ASG-S0-20261222T232916-4a01c308",
+  "assign_hash": "1459217837e10d822b27d27053b7c83c2fa93eb27722a10f580aa7bed8037cb6"
+}

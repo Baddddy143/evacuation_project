@@ -521,3 +521,15 @@ for g in gates:
 | 6 | `python proto/sensitivity.py` | 门/汇点各 ±20% 的 CSV + SVG；不可行组合有标记 |
 
 > 所有数字必须来自一次真实执行；报告里的命令、输出摘要、耗时与本节一一对应。
+
+---
+
+## 13. G2 真实图联调输入（2026-12-22，不改冻结字段）
+
+M3 的 G2 输入构造见 `deliverables/G2/M3/G2输入映射说明.md`，产物为
+`deliverables/G2/M3/inputs/assign_inputs_S0.json`。该文件只读冻结 `data/processed/` 与
+`config/config.yaml`；F5 正式表缺失时使用从冻结图派生的 20 格，标记
+`DERIVED_F5_G2` + `UNVERIFIED`，不冒充 M1 正式供数。默认汇点使用 `G2-M3-01` 联调假设
+（M1 R6 待补）；`clearance_time_s=1800` 为 `G2-M3-03` 假设。真实图静态 LP 与
+`check_assign` 结果见 `deliverables/G2/M3/G2分配器真实图联调报告.md`；这些假设不改变
+IC-ASSIGN-01 的字段名、类型、单位或空值语义，也不替代 G3/G4 的正式结论。

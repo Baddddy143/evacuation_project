@@ -14,3 +14,29 @@
 `assign_proto.py --demo` 默认读取 `config/config.yaml`；配置文件缺失时退出码 2，不用内存参数摘要替代 D021 的 `config_hash`。`audit.param_fingerprint` 另存内存参数指纹。
 
 运行方式见 `deliverables/G1/M3/优化层契约与原型验证报告.md` 的“复现命令”一节。
+
+## G2 真实图联调（2026-12-22）
+
+G2 新增只读真实冻结图的脚本，结果写入 `deliverables/G2/M3/`，不改 `data/`、`config/`、`sim/`：
+
+| 文件 | 作用 |
+|---|---|
+| `g2_build_inputs.py` | 从冻结区/门/汇点/图构造输入；F5 正式表缺失时标明派生/UNVERIFIED |
+| `g2_input_check.py` | 输入与 M1 冻结文件 5 条抽样核对 |
+| `g2_assign.py` | 真实图静态 LP，输出 `assign_S0.json` |
+| `check_assign.py` | assign 的 V1–V15 + C1–C4 独立检查 |
+| `g2_feasibility.py` | Σ出口/Σ汇点能力与 T 触发条件 |
+
+复现：
+
+```powershell
+python -B proto/g2_build_inputs.py
+python -B proto/g2_input_check.py
+python -B proto/g2_assign.py
+python -B proto/check_assign.py
+python -B proto/g2_feasibility.py
+```
+
+G2 输入仍标注 `UNVERIFIED`；F5 正式表（R5）、默认汇点（R6）和 `T=1800` 是联调假设，
+详见 `deliverables/G2/M3/G2分配器真实图联调报告.md`。W3 需要 M2 的真实内核/`--assign`
+消费和阻抗快照，当前主干 `sim` 仍是 G1 stub，未伪造闭环。

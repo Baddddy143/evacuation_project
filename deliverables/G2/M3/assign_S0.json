@@ -1,0 +1,509 @@
+{
+  "format_version": "1.0",
+  "contract_id": "IC-ASSIGN-01",
+  "contract_version": "1.0",
+  "assign_id": "ASG-S0-20261222T232916-4a01c308",
+  "scenario_id": "S0",
+  "synthetic": false,
+  "data_status": "unverified",
+  "created_at": "2026-12-22T23:29:16+08:00",
+  "config_hash": "c6eeff3752d6e9b429faf88a00277880223b8bb50a881fdcc83cf8e4901601b3",
+  "graph_hash": "1d23e85cd3c87ff4524fabe82ed31dbaaa778ac7d846ea652e0b73c94102a372",
+  "clearance_time_s": 1800.0,
+  "detour_limit": 1.2,
+  "c0": 0.3,
+  "total_flow": 10000,
+  "records": [
+    {
+      "zone_id": "Z01",
+      "gate_id": "G_NORTH",
+      "route_id": "R:Z01:G_NORTH:taxi",
+      "mode": "taxi",
+      "flow": 45,
+      "guide_point": null,
+      "guide_count": 0,
+      "compliance": 0.3
+    },
+    {
+      "zone_id": "Z01",
+      "gate_id": "G_SOUTH",
+      "route_id": "R:Z01:G_SOUTH:metro",
+      "mode": "metro",
+      "flow": 355,
+      "guide_point": null,
+      "guide_count": 0,
+      "compliance": 0.3
+    },
+    {
+      "zone_id": "Z02",
+      "gate_id": "G_SOUTH",
+      "route_id": "R:Z02:G_SOUTH:metro",
+      "mode": "metro",
+      "flow": 400,
+      "guide_point": null,
+      "guide_count": 0,
+      "compliance": 0.3
+    },
+    {
+      "zone_id": "Z03",
+      "gate_id": "G_SOUTH",
+      "route_id": "R:Z03:G_SOUTH:metro",
+      "mode": "metro",
+      "flow": 700,
+      "guide_point": null,
+      "guide_count": 0,
+      "compliance": 0.3
+    },
+    {
+      "zone_id": "Z04",
+      "gate_id": "G_INNER_2",
+      "route_id": "R:Z04:G_INNER_2:metro",
+      "mode": "metro",
+      "flow": 700,
+      "guide_point": null,
+      "guide_count": 0,
+      "compliance": 0.3
+    },
+    {
+      "zone_id": "Z05",
+      "gate_id": "G_NORTH",
+      "route_id": "R:Z05:G_NORTH:home",
+      "mode": "home",
+      "flow": 750,
+      "guide_point": null,
+      "guide_count": 0,
+      "compliance": 0.3
+    },
+    {
+      "zone_id": "Z06",
+      "gate_id": "G_INNER_2",
+      "route_id": "R:Z06:G_INNER_2:metro",
+      "mode": "metro",
+      "flow": 750,
+      "guide_point": null,
+      "guide_count": 0,
+      "compliance": 0.3
+    },
+    {
+      "zone_id": "Z07",
+      "gate_id": "G_SOUTH",
+      "route_id": "R:Z07:G_SOUTH:metro",
+      "mode": "metro",
+      "flow": 700,
+      "guide_point": null,
+      "guide_count": 0,
+      "compliance": 0.3
+    },
+    {
+      "zone_id": "Z08",
+      "gate_id": "G_SOUTH",
+      "route_id": "R:Z08:G_SOUTH:metro",
+      "mode": "metro",
+      "flow": 750,
+      "guide_point": null,
+      "guide_count": 0,
+      "compliance": 0.3
+    },
+    {
+      "zone_id": "Z09",
+      "gate_id": "G_NORTH",
+      "route_id": "R:Z09:G_NORTH:home",
+      "mode": "home",
+      "flow": 700,
+      "guide_point": null,
+      "guide_count": 0,
+      "compliance": 0.3
+    },
+    {
+      "zone_id": "Z10",
+      "gate_id": "G_SOUTH",
+      "route_id": "R:Z10:G_SOUTH:metro",
+      "mode": "metro",
+      "flow": 550,
+      "guide_point": null,
+      "guide_count": 0,
+      "compliance": 0.3
+    },
+    {
+      "zone_id": "Z11",
+      "gate_id": "G_INNER_2",
+      "route_id": "R:Z11:G_INNER_2:metro",
+      "mode": "metro",
+      "flow": 135,
+      "guide_point": null,
+      "guide_count": 0,
+      "compliance": 0.3
+    },
+    {
+      "zone_id": "Z11",
+      "gate_id": "G_NORTH",
+      "route_id": "R:Z11:G_NORTH:home",
+      "mode": "home",
+      "flow": 435,
+      "guide_point": null,
+      "guide_count": 0,
+      "compliance": 0.3
+    },
+    {
+      "zone_id": "Z11",
+      "gate_id": "G_NORTH",
+      "route_id": "R:Z11:G_NORTH:lodging",
+      "mode": "lodging",
+      "flow": 30,
+      "guide_point": null,
+      "guide_count": 0,
+      "compliance": 0.3
+    },
+    {
+      "zone_id": "Z12",
+      "gate_id": "G_INNER_2",
+      "route_id": "R:Z12:G_INNER_2:metro",
+      "mode": "metro",
+      "flow": 600,
+      "guide_point": null,
+      "guide_count": 0,
+      "compliance": 0.3
+    },
+    {
+      "zone_id": "Z13",
+      "gate_id": "G_SOUTH",
+      "route_id": "R:Z13:G_SOUTH:metro",
+      "mode": "metro",
+      "flow": 600,
+      "guide_point": null,
+      "guide_count": 0,
+      "compliance": 0.3
+    },
+    {
+      "zone_id": "Z14",
+      "gate_id": "G_SOUTH",
+      "route_id": "R:Z14:G_SOUTH:metro",
+      "mode": "metro",
+      "flow": 600,
+      "guide_point": null,
+      "guide_count": 0,
+      "compliance": 0.3
+    },
+    {
+      "zone_id": "Z15",
+      "gate_id": "G_NORTH",
+      "route_id": "R:Z15:G_NORTH:home",
+      "mode": "home",
+      "flow": 600,
+      "guide_point": null,
+      "guide_count": 0,
+      "compliance": 0.3
+    },
+    {
+      "zone_id": "Z16",
+      "gate_id": "G_INNER_2",
+      "route_id": "R:Z16:G_INNER_2:bus",
+      "mode": "bus",
+      "flow": 239,
+      "guide_point": null,
+      "guide_count": 0,
+      "compliance": 0.3
+    },
+    {
+      "zone_id": "Z16",
+      "gate_id": "G_INNER_2",
+      "route_id": "R:Z16:G_INNER_2:metro",
+      "mode": "metro",
+      "flow": 360,
+      "guide_point": null,
+      "guide_count": 0,
+      "compliance": 0.3
+    },
+    {
+      "zone_id": "Z16",
+      "gate_id": "G_NORTH",
+      "route_id": "R:Z16:G_NORTH:home",
+      "mode": "home",
+      "flow": 1,
+      "guide_point": null,
+      "guide_count": 0,
+      "compliance": 0.3
+    }
+  ],
+  "audit": {
+    "solver_status": "OPTIMAL",
+    "variables_total": 320,
+    "variables_allowed": 110,
+    "variables_fixed_zero": 210,
+    "objective_person_seconds": 3471420.990797,
+    "walk_person_seconds": 3294319.89804,
+    "queue_person_seconds": 177101.092757,
+    "msa_rounds": 1,
+    "converged": false,
+    "T95_hat_proxy_s": 1976.836,
+    "T95_is_proxy": true,
+    "gate_scale": 1.0,
+    "sink_scale": 1.0,
+    "param_fingerprint": "a8f6d7073de3c258274b566feabe07ecdae7c858809fdb9ce820032bdf059b84",
+    "config_source": {
+      "file": "config/config.yaml",
+      "file_sha256": "c6eeff3752d6e9b429faf88a00277880223b8bb50a881fdcc83cf8e4901601b3",
+      "hash_source": "file_bytes_sha256"
+    },
+    "assign_id_rule": "ASG-{scenario}-{time}-{8hex}; 8hex = sha256(assign_hash:nonce)[:8]",
+    "degradations": [],
+    "benefit": null,
+    "checks": {
+      "C1": {
+        "pass": true,
+        "max_abs_error": 0.0,
+        "rows": [
+          [
+            "Z01",
+            400.0,
+            0.0
+          ],
+          [
+            "Z02",
+            400.0,
+            0.0
+          ],
+          [
+            "Z03",
+            700.0,
+            0.0
+          ],
+          [
+            "Z04",
+            700.0,
+            0.0
+          ],
+          [
+            "Z05",
+            750.0,
+            0.0
+          ],
+          [
+            "Z06",
+            750.0,
+            0.0
+          ],
+          [
+            "Z07",
+            700.0,
+            0.0
+          ],
+          [
+            "Z08",
+            750.0,
+            0.0
+          ],
+          [
+            "Z09",
+            700.0,
+            0.0
+          ],
+          [
+            "Z10",
+            550.0,
+            0.0
+          ],
+          [
+            "Z11",
+            600.0,
+            0.0
+          ],
+          [
+            "Z12",
+            600.0,
+            0.0
+          ],
+          [
+            "Z13",
+            600.0,
+            0.0
+          ],
+          [
+            "Z14",
+            600.0,
+            0.0
+          ],
+          [
+            "Z15",
+            600.0,
+            0.0
+          ],
+          [
+            "Z16",
+            600.0,
+            0.0
+          ]
+        ]
+      },
+      "C2": {
+        "pass": true,
+        "max_util": 0.7183641975308642,
+        "rows": [
+          {
+            "gate_id": "G_NORTH",
+            "load": 2561.0,
+            "cap": 6480.0,
+            "util": 0.39521604938271604,
+            "pass": true
+          },
+          {
+            "gate_id": "G_SOUTH",
+            "load": 4655.0,
+            "cap": 6480.0,
+            "util": 0.7183641975308642,
+            "pass": true
+          },
+          {
+            "gate_id": "G_INNER_1",
+            "load": 0.0,
+            "cap": 6480.0,
+            "util": 0.0,
+            "pass": true
+          },
+          {
+            "gate_id": "G_INNER_2",
+            "load": 2784.0,
+            "cap": 6480.0,
+            "util": 0.42962962962962964,
+            "pass": true
+          }
+        ]
+      },
+      "C3": {
+        "pass": true,
+        "max_util": 1.0,
+        "rows": [
+          {
+            "sink_id": "PENDING_METRO",
+            "load": 7200.0,
+            "cap": 7200.0,
+            "util": 1.0,
+            "pass": true
+          },
+          {
+            "sink_id": "PENDING_BUS",
+            "load": 239.0,
+            "cap": 239.999994,
+            "util": 0.9958333582291673,
+            "pass": true
+          },
+          {
+            "sink_id": "PENDING_TAXI",
+            "load": 45.0,
+            "cap": 45.0,
+            "util": 1.0,
+            "pass": true
+          },
+          {
+            "sink_id": "PENDING_LODGING",
+            "load": 30.0,
+            "cap": 30.000006000000003,
+            "util": 0.99999980000004,
+            "pass": true
+          },
+          {
+            "sink_id": "PENDING_WALK_HOME",
+            "load": 2486.0,
+            "cap": 4320.0,
+            "util": 0.575462962962963,
+            "pass": true
+          }
+        ]
+      },
+      "C4": {
+        "pass": true,
+        "max_ratio": 1.1043171917368972,
+        "violations": [],
+        "at_limit_count": 0
+      },
+      "total_flow": 10000.0,
+      "variables_total": 320,
+      "variables_allowed": 110,
+      "variables_fixed_zero": 210,
+      "all_pass": true
+    },
+    "zone_mass": [
+      {
+        "zone_id": "Z01",
+        "pop": 400,
+        "assigned": 400
+      },
+      {
+        "zone_id": "Z02",
+        "pop": 400,
+        "assigned": 400
+      },
+      {
+        "zone_id": "Z03",
+        "pop": 700,
+        "assigned": 700
+      },
+      {
+        "zone_id": "Z04",
+        "pop": 700,
+        "assigned": 700
+      },
+      {
+        "zone_id": "Z05",
+        "pop": 750,
+        "assigned": 750
+      },
+      {
+        "zone_id": "Z06",
+        "pop": 750,
+        "assigned": 750
+      },
+      {
+        "zone_id": "Z07",
+        "pop": 700,
+        "assigned": 700
+      },
+      {
+        "zone_id": "Z08",
+        "pop": 750,
+        "assigned": 750
+      },
+      {
+        "zone_id": "Z09",
+        "pop": 700,
+        "assigned": 700
+      },
+      {
+        "zone_id": "Z10",
+        "pop": 550,
+        "assigned": 550
+      },
+      {
+        "zone_id": "Z11",
+        "pop": 600,
+        "assigned": 600
+      },
+      {
+        "zone_id": "Z12",
+        "pop": 600,
+        "assigned": 600
+      },
+      {
+        "zone_id": "Z13",
+        "pop": 600,
+        "assigned": 600
+      },
+      {
+        "zone_id": "Z14",
+        "pop": 600,
+        "assigned": 600
+      },
+      {
+        "zone_id": "Z15",
+        "pop": 600,
+        "assigned": 600
+      },
+      {
+        "zone_id": "Z16",
+        "pop": 600,
+        "assigned": 600
+      }
+    ],
+    "assign_hash": "1459217837e10d822b27d27053b7c83c2fa93eb27722a10f580aa7bed8037cb6"
+  }
+}
