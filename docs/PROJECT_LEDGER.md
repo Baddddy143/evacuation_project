@@ -109,6 +109,7 @@
 | P-0033 | 2026-12-21 20:35 | L0 | 合并 | M1 | 合并 PR #10（分支 `kcin0927-patch-1`，`e13862f`，M1 补签 config 冻结记录）：解决 `docs/config_freeze_note.md` 冲突——保留主分支 §6 重建登记，§5 签署行取 PR 的 M1 已签版本；冲突标记已清除。冻结说明 L0/M1 双方签署完成，门禁 #8 证据链闭合 | `docs/config_freeze_note.md` |
 | P-0034 | 2026-12-21 20:50 | L0 | 门禁 | 全体 | **G1 正式门禁评审**：10 项 PASS（#3–#12）+ 2 项 CONDITIONAL（#1 票务逐项对应、#2 真实原始号牌）+ 0 项 FAIL，红线 0 命中；判 **CONDITIONAL PASS**，NCR-G1-01/02 限 48h（至 2026-12-23 20:40），NCR-G1-03～12 关闭。L0 现场复跑：`--check` exit 0（154/335）、S0–S3 exit 0（S1 275→273）、64/64、capacity 335/335、pytest 123 passed、schema 通过、config↔graph 指纹一致。`frozen/G1/` 暂不归档（待 48h 补齐与 M1/M2/M3 会签） | `deliverables/G1/G1_门禁验收单.md`（G1-GATE-v1.1）、`deliverables/G1/L0/evidence/G1-02_正式评审复跑_2026-12-21.txt` |
 | P-0035 | 2026-12-22 15:55 | L0 | 合并+归档 | 全体 | 顺序合并 PR #11（M1 降级移交）、#12（M2 补签+自验证据）、#13（M3 补签+冻结配置证据刷新），冲突均保留正式门禁单 v1.1 并并入签字；L0 复验后**接受 M1 降级移交**，NCR-G1-01/02 关闭（转 G2 遗留 L-01/L-02）；门禁单升 **v1.2**（三方会签完成）。`frozen/G1/` 归档 **151 文件**，`SHA256SUMS.txt` 151 行逐一校验 0 错，清单 SHA-256 = `0f07e671d49cc73e49f9310389630b23037a7c379d62a0083ed1ee853a1e6bef`；`GATE_STATUS.md` 改写为 FROZEN | `deliverables/G1/G1_门禁验收单.md`、`frozen/G1/GATE_STATUS.md`、`frozen/G1/SHA256SUMS.txt` |
+| P-0036 | 2026-12-22 16:30 | L0 | 交接 | G2 的 L0 | 出具 **G1→G2 交接卡** `deliverables/G1/HANDOFF_L0_G1toG2.md`（按模板：门禁结论、冻结件哈希、已裁定口径、未关闭风险 Top、G2 预告、人员、降级范围、启动自检）与 **G1 阶段报告** `deliverables/G1/G1_阶段报告.md`；两者为归档后新增，不纳入 `frozen/G1/SHA256SUMS.txt` | `deliverables/G1/HANDOFF_L0_G1toG2.md`、`deliverables/G1/G1_阶段报告.md` |
 
 ---
 
