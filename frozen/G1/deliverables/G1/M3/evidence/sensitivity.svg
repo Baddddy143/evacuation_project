@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="640" viewBox="0 0 1080 640">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#222}.axis{stroke:#888;stroke-width:1}.grid{stroke:#e5e5e5;stroke-width:1}.bar{fill:#3b7ddd}.bad{fill:#d64545}.ok{fill:#2e9e5b}</style>
+<text x="540.0" y="34" text-anchor="middle" font-size="20" font-weight="bold">门能力 / 汇点能力 ±20% 灵敏度（合成 16×4×5，T=1800s）</text>
+<text x="540.0" y="58" text-anchor="middle" font-size="12" fill="#666">目标 = 总人时（步行 + M/D/1 排队）；INFEASIBLE 表示该能力组合下 LP 无可行解</text>
+<text x="70" y="78" font-size="14" font-weight="bold">目标总人时（人·s）</text>
+<line class="axis" x1="70" y1="90" x2="70" y2="470"/>
+<line class="axis" x1="70" y1="470" x2="510" y2="470"/>
+<line class="grid" x1="70" y1="470.0" x2="510" y2="470.0"/>
+<text x="62" y="474.0" text-anchor="end" font-size="10">1.92M</text>
+<line class="grid" x1="70" y1="375.0" x2="510" y2="375.0"/>
+<text x="62" y="379.0" text-anchor="end" font-size="10">1.93M</text>
+<line class="grid" x1="70" y1="280.0" x2="510" y2="280.0"/>
+<text x="62" y="284.0" text-anchor="end" font-size="10">1.95M</text>
+<line class="grid" x1="70" y1="185.0" x2="510" y2="185.0"/>
+<text x="62" y="189.0" text-anchor="end" font-size="10">1.96M</text>
+<line class="grid" x1="70" y1="90.0" x2="510" y2="90.0"/>
+<text x="62" y="94.0" text-anchor="end" font-size="10">1.97M</text>
+<rect class="bar" x="81.9" y="106.0" width="39.0" height="364.0"/>
+<text x="101.4" y="102.0" text-anchor="middle" font-size="10">+0.00%</text>
+<text x="101.4" y="488" text-anchor="middle" font-size="11">baseline</text>
+<rect class="bad" x="144.8" y="464" width="39.0" height="6"/>
+<text x="164.3" y="458" text-anchor="middle" font-size="11" fill="#d64545">INFEAS</text>
+<text x="164.3" y="488" text-anchor="middle" font-size="11">gate -20%</text>
+<rect class="bar" x="207.7" y="146.3" width="39.0" height="323.7"/>
+<text x="227.1" y="142.3" text-anchor="middle" font-size="10">-0.28%</text>
+<text x="227.1" y="488" text-anchor="middle" font-size="11">gate +20%</text>
+<rect class="bad" x="270.5" y="464" width="39.0" height="6"/>
+<text x="290.0" y="458" text-anchor="middle" font-size="11" fill="#d64545">INFEAS</text>
+<text x="290.0" y="488" text-anchor="middle" font-size="11">sink -20%</text>
+<rect class="bar" x="333.4" y="426.8" width="39.0" height="43.2"/>
+<text x="352.9" y="422.8" text-anchor="middle" font-size="10">-2.21%</text>
+<text x="352.9" y="488" text-anchor="middle" font-size="11">sink +20%</text>
+<rect class="bad" x="396.2" y="464" width="39.0" height="6"/>
+<text x="415.7" y="458" text-anchor="middle" font-size="11" fill="#d64545">INFEAS</text>
+<text x="415.7" y="488" text-anchor="middle" font-size="11">both -20%</text>
+<rect class="bar" x="459.1" y="466.0" width="39.0" height="4.0"/>
+<text x="478.6" y="462.0" text-anchor="middle" font-size="10">-2.48%</text>
+<text x="478.6" y="488" text-anchor="middle" font-size="11">both +20%</text>
+<text x="600" y="78" font-size="14" font-weight="bold">排队人时（人·s）</text>
+<line class="axis" x1="600" y1="90" x2="600" y2="470"/>
+<line class="axis" x1="600" y1="470" x2="1040" y2="470"/>
+<line class="grid" x1="600" y1="470.0" x2="1040" y2="470.0"/>
+<text x="592" y="474.0" text-anchor="end" font-size="10">0k</text>
+<line class="grid" x1="600" y1="375.0" x2="1040" y2="375.0"/>
+<text x="592" y="379.0" text-anchor="end" font-size="10">34k</text>
+<line class="grid" x1="600" y1="280.0" x2="1040" y2="280.0"/>
+<text x="592" y="284.0" text-anchor="end" font-size="10">69k</text>
+<line class="grid" x1="600" y1="185.0" x2="1040" y2="185.0"/>
+<text x="592" y="189.0" text-anchor="end" font-size="10">103k</text>
+<line class="grid" x1="600" y1="90.0" x2="1040" y2="90.0"/>
+<text x="592" y="94.0" text-anchor="end" font-size="10">137k</text>
+<rect class="ok" x="614.1" y="108.2" width="34.6" height="361.8"/>
+<text x="631.4" y="104.2" text-anchor="middle" font-size="10">136.5k</text>
+<text x="631.4" y="488" text-anchor="middle" font-size="11">baseline</text>
+<rect class="bad" x="677.0" y="464" width="34.6" height="6"/>
+<text x="694.3" y="458" text-anchor="middle" font-size="11" fill="#d64545">INFEAS</text>
+<text x="694.3" y="488" text-anchor="middle" font-size="11">gate -20%</text>
+<rect class="ok" x="739.9" y="106.0" width="34.6" height="364.0"/>
+<text x="757.1" y="102.0" text-anchor="middle" font-size="10">137.3k</text>
+<text x="757.1" y="488" text-anchor="middle" font-size="11">gate +20%</text>
+<rect class="bad" x="802.7" y="464" width="34.6" height="6"/>
+<text x="820.0" y="458" text-anchor="middle" font-size="11" fill="#d64545">INFEAS</text>
+<text x="820.0" y="488" text-anchor="middle" font-size="11">sink -20%</text>
+<rect class="ok" x="865.6" y="188.0" width="34.6" height="282.0"/>
+<text x="882.9" y="184.0" text-anchor="middle" font-size="10">106.0k</text>
+<text x="882.9" y="488" text-anchor="middle" font-size="11">sink +20%</text>
+<rect class="bad" x="928.4" y="464" width="34.6" height="6"/>
+<text x="945.7" y="458" text-anchor="middle" font-size="11" fill="#d64545">INFEAS</text>
+<text x="945.7" y="488" text-anchor="middle" font-size="11">both -20%</text>
+<rect class="ok" x="991.3" y="185.4" width="34.6" height="284.6"/>
+<text x="1008.6" y="181.4" text-anchor="middle" font-size="10">107.0k</text>
+<text x="1008.6" y="488" text-anchor="middle" font-size="11">both +20%</text>
+<text x="600" y="514" font-size="11" fill="#666">汇点 +20%：排队人时从 136.5k 降到 106.0k</text>
+</svg>

@@ -1,0 +1,32 @@
+命令: python -B proto/detour_check.py --demo
+退出码: 0
+
+[detour_check] 公平性硬约束：分配步行时间 ≤ 1.2 × 默认路径；等于允许
+
+[case A 合规] default=200s assigned=220s limit=1.2
+[COMPLIANT 参考] 反事实 assigned=220s ratio=1.100000 cap=240s
+[input] assigned=220s ratio=1.100000 cap=240s excess=0s status=COMPLIANT
+[SCALED] assigned=220s → capped=220s scale=1.000000000 hard_feasible=True
+[formal] COMPLIANT lp_action=allow
+
+[case B 超限 1.30] default=200s assigned=260s limit=1.2
+[COMPLIANT 参考] 反事实 assigned=220s ratio=1.100000 cap=240s
+[input] assigned=260s ratio=1.300000 cap=240s excess=20s status=EXCEEDED
+[SCALED] assigned=260s → capped=240s scale=0.923076923 hard_feasible=False
+[formal] EXCEEDED lp_action=x=0
+
+[case C 边界 1.20] default=200s assigned=240s limit=1.2
+[COMPLIANT 参考] 反事实 assigned=220s ratio=1.100000 cap=240s
+[input] assigned=240s ratio=1.200000 cap=240s excess=0s status=COMPLIANT
+[SCALED] assigned=240s → capped=240s scale=1.000000000 hard_feasible=True
+[formal] COMPLIANT lp_action=allow
+
+[split] 同一超限路径拆成两段：默认 80+120=200，分配 100+160=260
+[split] total=260s ratio=1.300000 cap=240s status=EXCEEDED
+[split] zone_to_gate   default=80s assigned=100s cap=96s ratio=1.250000 EXCEEDED need_cut=4s
+[split] gate_to_sink   default=120s assigned=160s cap=144s ratio=1.333333 EXCEEDED need_cut=16s
+[split] over_legs=['zone_to_gate', 'gate_to_sink']；总超限 20s，两段各超 4s/16s
+[split] 处理：换汇点使 gate_to_sink 160→140，总 240s=1.2 倍；再换门使 zone_to_gate 100→96，两段都合规
+
+[self-test]
+[self-test] PASS

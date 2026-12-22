@@ -1,0 +1,78 @@
+G1 正式评审 · L0 现场复跑记录
+==================================================
+日期    : 2026-12-21 20:50（Asia/Shanghai）
+基准提交: a369c9a42612f79d00fb88873c1a7964c127ef90
+环境    : Windows x64 / Python 3.13.17
+执行人  : L0 组长
+
+1) build_graph --check
+--------------------------------------------------
+{"nodes": 154, "edges": 335, "isolated": 0, "exits_connected": true,
+ "node_types": {"corridor": 24, "gate": 4, "plaza": 4, "road": 69, "sink": 5, "stair": 32, "zone": 16},
+ "outdoor_edges_500m": 98, "outdoor_edges_1000m": 158,
+ "indoor_physical_segments": 97, "width_controlled_edges": 32,
+ "zones_without_width_controlled_edge": [], "synthetic": false}
+exit=0
+
+2) capacity / 空值检查（L0 脚本，全量 335 条）
+--------------------------------------------------
+edges 335 capacity_mismatch 0 null_fields 0
+
+3) 人数与映射（L0 脚本）
+--------------------------------------------------
+zones 16 sum 10000 min 400 max 750
+mapping 156 raw_unique 156 zones 16 seats 10000
+
+4) 汇点（data/processed/sinks.csv）
+--------------------------------------------------
+metro    capacity=1200 service_rate=4          batch_size=1200 headway=300
+bus      capacity=80   service_rate=0.13333333 batch_size=40   headway=300
+taxi     capacity=3    service_rate=0.025      batch_size=1.5  headway=60
+lodging  capacity=20   service_rate=0.01666667
+walk_home capacity=144 service_rate=2.4
+5 类全部 status=UNVERIFIED，capacity/service_rate 均非空
+
+5) derive_gate_walktimes 复跑（输出到 results/synthetic/_l0gate/gate_walktimes.csv）
+--------------------------------------------------
+{"walktime_pairs": 64, "distances_filled": 64, "walktimes_filled": 64,
+ "unreachable_pairs": 0,
+ "graph_sha256": "1d23e85cd3c87ff4524fabe82ed31dbaaa778ac7d846ea652e0b73c94102a372",
+ "synthetic": false}
+exit=0
+产出的 gate_walktimes.csv SHA-256 = 85469d7d9c581754036bb54aa4252c751a8c9ddf4895a402b46200b0fa010007
+与已提交 data/processed/gate_walktimes.csv 哈希一致（逐字节可复现）
+
+6) check_g1_data / --check
+--------------------------------------------------
+zone_rows=16, zone_population=10000, mapping_rows=156, mapping_seats=10000,
+distances_filled=64, walktimes_filled=64, pending_reachability_pairs=0,
+sink_capacity_filled=5, sink_service_rate_filled=5, guide_candidates=20
+
+7) load_scenario S0–S3（--graph data/processed/graph.json）
+--------------------------------------------------
+S0 exit=0  edges_before=275 edges_after=275  removed=0  outdoor_ring_m=500
+S1 exit=0  edges_before=275 edges_after=273  removed=2  incoming G_NORTH 1→0
+           removed_edge_ids=["IND_GATE_APPROACH_G_NORTH_F","IND_GATE_G_NORTH_F"]
+S2 exit=0  incident center G_NORTH, status UNVERIFIED
+S3 exit=0  incident center Z03, status UNVERIFIED
+
+8) run_record schema 校验
+--------------------------------------------------
+冻结见证 run（归档副本 deliverables/G1/L0/evidence/freeze_run_record_synthetic_E1_s1_t600_982ada971272.json）
+jsonschema.validate OK；run_id=synthetic_E1_s1_t600_982ada971272；
+config_hash=c6eeff3752d6e9b429faf88a00277880223b8bb50a881fdcc83cf8e4901601b3；
+data_status=synthetic、strategy=default、group=E1
+
+9) pytest -q
+--------------------------------------------------
+123 passed in 2.65s（exit 0）
+
+注：在 workspace-write 沙箱内跑 pytest 时，pytest 临时目录的 sessionfinish 清理被
+沙箱 ACL 拒绝（PermissionError），表现为 70 passed + 53 errors；改用更大权限复跑
+得到 123 passed。该错误来自沙箱，不是测试或代码失败。
+
+10) config ↔ graph 绑定
+--------------------------------------------------
+graph.json config_sha256 = c6eeff3752d6e9b429faf88a00277880223b8bb50a881fdcc83cf8e4901601b3
+sha256(config/config.yaml)  = c6eeff3752d6e9b429faf88a00277880223b8bb50a881fdcc83cf8e4901601b3
+一致；freeze_status=FROZEN；strategy=default

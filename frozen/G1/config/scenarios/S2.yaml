@@ -1,0 +1,19 @@
+{
+  "scenario_id": "S2",
+  "name": "北门事故",
+  "strategy": "default",
+  "status": "READY_FOR_GRAPH",
+  "closed_gate_ids": [],
+  "incident": {
+    "location_hint": "北门",
+    "gate_id": "G_NORTH",
+    "center_node_id": "G_NORTH",
+    "center_node_type": "gate",
+    "parameter_ref": "config.yaml#incident",
+    "evidence_ref": "PROJECT-G1;D015",
+    "status": "UNVERIFIED",
+    "assumed_value": {"center_node_id": "G_NORTH", "basis": "以北门节点作为事故中心的联调选值"},
+    "sensitivity_range": {"center_position": "在门内侧和门外集散空间选备选中心，取实测坐标后复算"},
+    "verification_plan": "G2 前核对实体北门位置与门内外障碍，按 L0 审定的事故情景标记中心并更新节点引用。"
+  }
+}

@@ -1,0 +1,60 @@
+# ─────────────────────────────────────────────────────────────
+# 「散场」仓库属性
+# 目的：统一行尾、区分文本与二进制，避免多人/多平台协作时出现
+#       "整文件都改了" 的假 diff，以及 .docx 被当文本 diff 的噪音。
+# ─────────────────────────────────────────────────────────────
+
+# 1) 行尾统一为 LF（仓库内与工作区一致）
+#    Windows 上若旧文件仍是 CRLF，首次执行一次：
+#      git add --renormalize .
+#      git commit -m "chore: 统一行尾为 LF"
+#    之后不再需要。
+* text=auto eol=lf
+
+# 2) 明确声明为文本的文件类型
+*.md       text
+*.txt      text
+*.csv      text
+*.json     text
+*.geojson  text
+*.yaml     text
+*.yml      text
+*.py       text
+*.ps1      text
+*.html     text
+*.css      text
+*.js       text
+*.ts       text
+*.sql      text
+
+# 3) 二进制：不做行尾转换、不做文本 diff、不自动合并
+*.docx    binary
+*.doc     binary
+*.xlsx    binary
+*.xls     binary
+*.pptx    binary
+*.pdf     binary
+*.png     binary
+*.jpg     binary
+*.jpeg    binary
+*.gif     binary
+*.svg     text
+*.zip     binary
+*.7z      binary
+*.rar     binary
+*.sqlite  binary
+*.db      binary
+*.pyc     binary
+*.pt      binary
+*.pkl     binary
+
+# 4) 大体积数据文件不参与文本 diff（按需启用）
+# data/raw/**        -diff
+# results/**/*.json  -diff
+
+# 5) D026 基线数据：按验收包原始字节（CRLF）保存，不做 EOL 规范化
+#    原因：门禁证据哈希（如 graph.json 3a82e192…、nodes.geojson 58d33a33…）
+#    是对验收包原始字节算的；若被规范化为 LF，哈希会变、证据链断裂。
+data/processed/nodes.geojson -text
+data/processed/edges.geojson -text
+data/processed/graph.json    -text

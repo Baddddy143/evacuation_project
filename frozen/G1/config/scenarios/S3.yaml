@@ -1,0 +1,18 @@
+{
+  "scenario_id": "S3",
+  "name": "内场事故",
+  "strategy": "default",
+  "status": "READY_FOR_GRAPH",
+  "closed_gate_ids": [],
+  "incident": {
+    "location_hint": "内场",
+    "center_node_id": "Z03",
+    "center_node_type": "zone",
+    "parameter_ref": "config.yaml#incident",
+    "evidence_ref": "PROJECT-G1;PROJECT-HANDOFF;D016",
+    "status": "UNVERIFIED",
+    "assumed_value": {"center_node_id": "Z03", "basis": "以内场 A 的图节点作联调事故中心"},
+    "sensitivity_range": {"center_node_id": ["Z02", "Z03", "Z04"]},
+    "verification_plan": "G2 前用场内平面及活动布置确认内场中心与障碍，核对内场 A 的实际位置并审定事故中心节点。"
+  }
+}

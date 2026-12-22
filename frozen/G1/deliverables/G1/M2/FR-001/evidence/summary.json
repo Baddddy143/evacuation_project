@@ -1,0 +1,746 @@
+{
+  "time": "2026-12-20T13:09:26+08:00",
+  "python": "3.13.17",
+  "script_sha256": "3393fd7598fe3a6961900da463c633cc5e6e2d4f84be03d1dc9e0b5462640330",
+  "input_manifest_sha256": {
+    "FR001": "821f564c3a3f9b2ab2306a7705eb83bb204c7b2bad852d537a810cbade80224e",
+    "D026": "91229474530d8033b982363766b7db2bd22b26e0af2ef34cef530aa63933d13a"
+  },
+  "snapshots": {
+    "FR001": {
+      "version": "531c6e5cd81a6e0604ce4420c3841233fc40e5ae",
+      "snapshot": "05-M1-531c6e5",
+      "input_files": 112,
+      "config_hash": "d5b761c4ac06263ceadd4b7138ad220c751b7a9fb527f94a23c5ca4e583aef1e",
+      "freeze": "DRAFT",
+      "config_sha256_file": false,
+      "graph_sha256": null,
+      "zip_comparison": null,
+      "check_g1_data": {
+        "exit": 0,
+        "result": {
+          "zone_rows": 16,
+          "zone_population": 10000,
+          "zone_group_populations": {
+            "vip_boxes": 400,
+            "floor": 1800,
+            "tier_1": 4200,
+            "tier_2": 3600
+          },
+          "zones_outside_400_900": [],
+          "mapping_rows": 156,
+          "mapping_zone_count": 16,
+          "mapping_raw_ids_unique": 156,
+          "mapping_seats": 10000,
+          "mapping_verified": 0,
+          "mapping_evidence_refs": 156,
+          "walktime_rows": 64,
+          "walktime_pairs": 64,
+          "distances_filled": 0,
+          "walktimes_filled": 0,
+          "reachable_pairs": 0,
+          "unreachable_pairs": 0,
+          "pending_reachability_pairs": 64,
+          "invalid_unreachable_pairs": 0,
+          "walktime_formula_rows": 64,
+          "sink_types": [
+            "bus",
+            "lodging",
+            "metro",
+            "taxi",
+            "walk_home"
+          ],
+          "sink_capacity_filled": 5,
+          "sink_service_rate_filled": 5,
+          "sinks_verified": 0,
+          "guide_candidates": 20,
+          "guide_points_verified": 0
+        },
+        "errors": []
+      },
+      "build_graph": {
+        "exit": 1,
+        "result": {
+          "nodes": 69,
+          "edges": 158,
+          "isolated": 0,
+          "exits_connected": false,
+          "node_types": {
+            "corridor": 0,
+            "gate": 0,
+            "plaza": 0,
+            "road": 69,
+            "sink": 0,
+            "stair": 0,
+            "zone": 0
+          },
+          "outdoor_edges_500m": 98,
+          "outdoor_edges_1000m": 158,
+          "indoor_physical_segments": 0,
+          "width_controlled_edges": 0,
+          "zones_without_width_controlled_edge": [
+            "Z01",
+            "Z02",
+            "Z03",
+            "Z04",
+            "Z05",
+            "Z06",
+            "Z07",
+            "Z08",
+            "Z09",
+            "Z10",
+            "Z11",
+            "Z12",
+            "Z13",
+            "Z14",
+            "Z15",
+            "Z16"
+          ],
+          "synthetic": false
+        },
+        "errors": [
+          "All seven node types are required",
+          "D022 requires at least 120 nodes and 330 directed edges",
+          "Isolated nodes or incomplete directed exit connectivity",
+          "Expected at least 16 stair and 24 corridor nodes, four plazas, and five sinks",
+          "D022 requires at least 90 source-backed indoor or venue access segments",
+          "D022 requires at least 16 width-controlled edges",
+          "Every zone needs an outgoing width-controlled passage"
+        ]
+      },
+      "load_scenario": {},
+      "provenance": {
+        "zones": {
+          "rows": 16,
+          "status": {
+            "UNVERIFIED": 16
+          },
+          "missing_unverified_metadata": {}
+        },
+        "mapping": {
+          "rows": 156,
+          "status": {
+            "UNVERIFIED": 156
+          },
+          "missing_unverified_metadata": {}
+        },
+        "sinks": {
+          "rows": 5,
+          "status": {
+            "UNVERIFIED": 5
+          },
+          "missing_unverified_metadata": {}
+        },
+        "guide": {
+          "rows": 20,
+          "status": {
+            "UNVERIFIED": 20
+          },
+          "missing_unverified_metadata": {}
+        },
+        "walks": {
+          "rows": 64,
+          "status": {
+            "UNVERIFIED": 64
+          },
+          "missing_unverified_metadata": {}
+        },
+        "nodes": {
+          "rows": 69,
+          "status": {
+            "UNVERIFIED": 69
+          },
+          "missing_unverified_metadata": {}
+        },
+        "edges": {
+          "rows": 158,
+          "status": {
+            "UNVERIFIED": 158
+          },
+          "missing_unverified_metadata": {}
+        }
+      },
+      "network": {
+        "nodes": 69,
+        "edges": 158,
+        "isolated": 0,
+        "outdoor_edges_500m": 98,
+        "outdoor_edges_1000m": 158,
+        "indoor_physical_segments": 0,
+        "width_controlled_edges": 0,
+        "zones_without_width_controlled_edge": [
+          "Z01",
+          "Z02",
+          "Z03",
+          "Z04",
+          "Z05",
+          "Z06",
+          "Z07",
+          "Z08",
+          "Z09",
+          "Z10",
+          "Z11",
+          "Z12",
+          "Z13",
+          "Z14",
+          "Z15",
+          "Z16"
+        ],
+        "node_types": {
+          "corridor": 0,
+          "gate": 0,
+          "plaza": 0,
+          "road": 69,
+          "sink": 0,
+          "stair": 0,
+          "zone": 0
+        },
+        "edge_types": {
+          "corridor": 158
+        },
+        "segments": 79,
+        "shared_segments": 79,
+        "controlled_segments": 0,
+        "controlled_zones": 0,
+        "capacity_mismatches": [],
+        "gate_ids": []
+      },
+      "graph_config_link": null,
+      "graph_matches_geojson": null,
+      "matrix": {
+        "unique_keys": 64,
+        "default_routes_checked": 0,
+        "pending": 64,
+        "reachable": 0,
+        "unreachable": 0,
+        "chain_verified": 0,
+        "derivation_checked": 0,
+        "paths_with_stairs": 0,
+        "empty_fields": {
+          "stairs_up": 64,
+          "stairs_down": 64,
+          "stair_width_m": 64,
+          "slope": 64
+        }
+      },
+      "gate_to_sinks": {},
+      "taxi_arithmetic": {
+        "berths": 1,
+        "people_per_car": "1.5",
+        "seconds_per_car": "60",
+        "per_step": "0.125",
+        "people_in_120s": 3
+      },
+      "sinks": {
+        "metro": {
+          "capacity": 1200,
+          "rate": "4",
+          "rate_ok": true,
+          "node_found": false,
+          "batch_start_field": false
+        },
+        "bus": {
+          "capacity": 80,
+          "rate": "0.13333333",
+          "rate_ok": true,
+          "node_found": false,
+          "batch_start_field": false
+        },
+        "taxi": {
+          "capacity": 3,
+          "rate": "0.025",
+          "rate_ok": true,
+          "node_found": false,
+          "batch_start_field": null
+        },
+        "lodging": {
+          "capacity": 20,
+          "rate": "0.01666667",
+          "rate_ok": true,
+          "node_found": false,
+          "batch_start_field": null
+        },
+        "walk_home": {
+          "capacity": 144,
+          "rate": "2.4",
+          "rate_ok": true,
+          "node_found": false,
+          "batch_start_field": null
+        }
+      },
+      "issues": [],
+      "inputs_unchanged": true
+    },
+    "D026": {
+      "version": "9359f206b101690e3d7e33c99c85f5fc6bb25d9e",
+      "snapshot": "02-PR4-D026",
+      "input_files": 120,
+      "config_hash": "d5b761c4ac06263ceadd4b7138ad220c751b7a9fb527f94a23c5ca4e583aef1e",
+      "freeze": "DRAFT",
+      "config_sha256_file": false,
+      "graph_sha256": "3a82e19256cb552c3aefc51528f2675e91665d469f0a260b26e955c4c1a4d670",
+      "zip_comparison": {
+        "nodes.geojson": {
+          "sha256": "58d33a3328b2baa85764f1d75e88887e4f80b7540255082213631d681ab25fe0",
+          "matches_zip_readme": true,
+          "matches_processed": true
+        },
+        "edges.geojson": {
+          "sha256": "2293dcd72ff417ba18f8c811bcfb8af31f6f93e01d0f92ad2a091a3b8564ef5e",
+          "matches_zip_readme": true,
+          "matches_processed": true
+        },
+        "graph.json": {
+          "sha256": "3a82e19256cb552c3aefc51528f2675e91665d469f0a260b26e955c4c1a4d670",
+          "matches_zip_readme": true,
+          "matches_processed": true
+        },
+        "gate_walktimes.csv": {
+          "sha256": "3e81f5929428913e3f368bf6839b7ce359a552aa3e44ba500d78cbaba0105b6b",
+          "matches_zip_readme": true,
+          "matches_processed": true
+        },
+        "sinks.csv": {
+          "sha256": "2138323ee6735b9381bc305b5915d224efe329c536a69f3e875729bbd3ac4121",
+          "matches_zip_readme": true,
+          "matches_processed": true
+        }
+      },
+      "check_g1_data": {
+        "exit": 0,
+        "result": {
+          "zone_rows": 16,
+          "zone_population": 10000,
+          "zone_group_populations": {
+            "vip_boxes": 400,
+            "floor": 1800,
+            "tier_1": 4200,
+            "tier_2": 3600
+          },
+          "zones_outside_400_900": [],
+          "mapping_rows": 156,
+          "mapping_zone_count": 16,
+          "mapping_raw_ids_unique": 156,
+          "mapping_seats": 10000,
+          "mapping_verified": 0,
+          "mapping_evidence_refs": 156,
+          "walktime_rows": 64,
+          "walktime_pairs": 64,
+          "distances_filled": 64,
+          "walktimes_filled": 64,
+          "reachable_pairs": 64,
+          "unreachable_pairs": 0,
+          "pending_reachability_pairs": 0,
+          "invalid_unreachable_pairs": 0,
+          "walktime_formula_rows": 64,
+          "sink_types": [
+            "bus",
+            "lodging",
+            "metro",
+            "taxi",
+            "walk_home"
+          ],
+          "sink_capacity_filled": 5,
+          "sink_service_rate_filled": 5,
+          "sinks_verified": 0,
+          "guide_candidates": 20,
+          "guide_points_verified": 0
+        },
+        "errors": []
+      },
+      "build_graph": {
+        "exit": 0,
+        "result": {
+          "nodes": 154,
+          "edges": 335,
+          "isolated": 0,
+          "exits_connected": true,
+          "node_types": {
+            "corridor": 24,
+            "gate": 4,
+            "plaza": 4,
+            "road": 69,
+            "sink": 5,
+            "stair": 32,
+            "zone": 16
+          },
+          "outdoor_edges_500m": 98,
+          "outdoor_edges_1000m": 158,
+          "indoor_physical_segments": 97,
+          "width_controlled_edges": 32,
+          "zones_without_width_controlled_edge": [],
+          "synthetic": false
+        },
+        "errors": []
+      },
+      "load_scenario": {
+        "500-S0": {
+          "exit": 0,
+          "result": {
+            "scenario": "S0",
+            "edges_before": 275,
+            "edges_after": 275,
+            "removed_edges": 0,
+            "removed_edge_ids": [],
+            "incoming_before": {},
+            "incoming_after": {},
+            "outdoor_ring_m": 500,
+            "edges_removed_by_ring": 60
+          },
+          "errors": []
+        },
+        "500-S1": {
+          "exit": 0,
+          "result": {
+            "scenario": "S1",
+            "edges_before": 275,
+            "edges_after": 273,
+            "removed_edges": 2,
+            "removed_edge_ids": [
+              "IND_GATE_APPROACH_G_NORTH_F",
+              "IND_GATE_G_NORTH_F"
+            ],
+            "incoming_before": {
+              "G_NORTH": 1
+            },
+            "incoming_after": {
+              "G_NORTH": 0
+            },
+            "outdoor_ring_m": 500,
+            "edges_removed_by_ring": 60
+          },
+          "errors": []
+        },
+        "500-S2": {
+          "exit": 0,
+          "result": {
+            "scenario": "S2",
+            "edges_before": 275,
+            "edges_after": 275,
+            "removed_edges": 0,
+            "removed_edge_ids": [],
+            "incoming_before": {},
+            "incoming_after": {},
+            "outdoor_ring_m": 500,
+            "edges_removed_by_ring": 60,
+            "incident": {
+              "center_node_id": "G_NORTH",
+              "status": "UNVERIFIED",
+              "parameters": {
+                "start_s": 60,
+                "initial_radius_m": 10,
+                "spread_m_s": 1.5,
+                "max_radius_m": 80
+              }
+            }
+          },
+          "errors": []
+        },
+        "500-S3": {
+          "exit": 0,
+          "result": {
+            "scenario": "S3",
+            "edges_before": 275,
+            "edges_after": 275,
+            "removed_edges": 0,
+            "removed_edge_ids": [],
+            "incoming_before": {},
+            "incoming_after": {},
+            "outdoor_ring_m": 500,
+            "edges_removed_by_ring": 60,
+            "incident": {
+              "center_node_id": "Z03",
+              "status": "UNVERIFIED",
+              "parameters": {
+                "start_s": 60,
+                "initial_radius_m": 10,
+                "spread_m_s": 1.5,
+                "max_radius_m": 80
+              }
+            }
+          },
+          "errors": []
+        },
+        "1000-S0": {
+          "exit": 0,
+          "result": {
+            "scenario": "S0",
+            "edges_before": 335,
+            "edges_after": 335,
+            "removed_edges": 0,
+            "removed_edge_ids": [],
+            "incoming_before": {},
+            "incoming_after": {},
+            "outdoor_ring_m": 1000,
+            "edges_removed_by_ring": 0
+          },
+          "errors": []
+        },
+        "1000-S1": {
+          "exit": 0,
+          "result": {
+            "scenario": "S1",
+            "edges_before": 335,
+            "edges_after": 333,
+            "removed_edges": 2,
+            "removed_edge_ids": [
+              "IND_GATE_APPROACH_G_NORTH_F",
+              "IND_GATE_G_NORTH_F"
+            ],
+            "incoming_before": {
+              "G_NORTH": 1
+            },
+            "incoming_after": {
+              "G_NORTH": 0
+            },
+            "outdoor_ring_m": 1000,
+            "edges_removed_by_ring": 0
+          },
+          "errors": []
+        },
+        "1000-S2": {
+          "exit": 0,
+          "result": {
+            "scenario": "S2",
+            "edges_before": 335,
+            "edges_after": 335,
+            "removed_edges": 0,
+            "removed_edge_ids": [],
+            "incoming_before": {},
+            "incoming_after": {},
+            "outdoor_ring_m": 1000,
+            "edges_removed_by_ring": 0,
+            "incident": {
+              "center_node_id": "G_NORTH",
+              "status": "UNVERIFIED",
+              "parameters": {
+                "start_s": 60,
+                "initial_radius_m": 10,
+                "spread_m_s": 1.5,
+                "max_radius_m": 80
+              }
+            }
+          },
+          "errors": []
+        },
+        "1000-S3": {
+          "exit": 0,
+          "result": {
+            "scenario": "S3",
+            "edges_before": 335,
+            "edges_after": 335,
+            "removed_edges": 0,
+            "removed_edge_ids": [],
+            "incoming_before": {},
+            "incoming_after": {},
+            "outdoor_ring_m": 1000,
+            "edges_removed_by_ring": 0,
+            "incident": {
+              "center_node_id": "Z03",
+              "status": "UNVERIFIED",
+              "parameters": {
+                "start_s": 60,
+                "initial_radius_m": 10,
+                "spread_m_s": 1.5,
+                "max_radius_m": 80
+              }
+            }
+          },
+          "errors": []
+        }
+      },
+      "provenance": {
+        "zones": {
+          "rows": 16,
+          "status": {
+            "UNVERIFIED": 16
+          },
+          "missing_unverified_metadata": {}
+        },
+        "mapping": {
+          "rows": 156,
+          "status": {
+            "UNVERIFIED": 156
+          },
+          "missing_unverified_metadata": {}
+        },
+        "sinks": {
+          "rows": 5,
+          "status": {
+            "UNVERIFIED": 5
+          },
+          "missing_unverified_metadata": {}
+        },
+        "guide": {
+          "rows": 20,
+          "status": {
+            "UNVERIFIED": 20
+          },
+          "missing_unverified_metadata": {}
+        },
+        "walks": {
+          "rows": 64,
+          "status": {
+            "UNVERIFIED": 64
+          },
+          "missing_unverified_metadata": {}
+        },
+        "nodes": {
+          "rows": 154,
+          "status": {
+            "UNVERIFIED": 154
+          },
+          "missing_unverified_metadata": {}
+        },
+        "edges": {
+          "rows": 335,
+          "status": {
+            "UNVERIFIED": 335
+          },
+          "missing_unverified_metadata": {}
+        }
+      },
+      "network": {
+        "nodes": 154,
+        "edges": 335,
+        "isolated": 0,
+        "outdoor_edges_500m": 98,
+        "outdoor_edges_1000m": 158,
+        "indoor_physical_segments": 97,
+        "width_controlled_edges": 32,
+        "zones_without_width_controlled_edge": [],
+        "node_types": {
+          "corridor": 24,
+          "gate": 4,
+          "plaza": 4,
+          "road": 69,
+          "sink": 5,
+          "stair": 32,
+          "zone": 16
+        },
+        "edge_types": {
+          "corridor": 267,
+          "stair_down": 32,
+          "stair_up": 32,
+          "door": 4
+        },
+        "segments": 176,
+        "shared_segments": 159,
+        "controlled_segments": 16,
+        "controlled_zones": 16,
+        "capacity_mismatches": [],
+        "gate_ids": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "exit_ids": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "inner_angles": {
+          "G_INNER_1": -41,
+          "G_INNER_2": 42
+        }
+      },
+      "graph_config_link": true,
+      "graph_matches_geojson": true,
+      "matrix": {
+        "unique_keys": 64,
+        "default_routes_checked": 16,
+        "pending": 0,
+        "reachable": 64,
+        "unreachable": 0,
+        "chain_verified": 64,
+        "derivation_checked": 64,
+        "paths_with_stairs": 64,
+        "empty_fields": {
+          "stairs_up": 64,
+          "stairs_down": 64,
+          "stair_width_m": 64,
+          "slope": 64
+        }
+      },
+      "gate_to_sinks": {
+        "G_INNER_1": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ],
+        "G_INNER_2": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ],
+        "G_NORTH": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ],
+        "G_SOUTH": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ]
+      },
+      "taxi_arithmetic": {
+        "berths": 1,
+        "people_per_car": "1.5",
+        "seconds_per_car": "60",
+        "per_step": "0.125",
+        "people_in_120s": 3
+      },
+      "sinks": {
+        "metro": {
+          "capacity": 1200,
+          "rate": "4",
+          "rate_ok": true,
+          "node_found": true,
+          "batch_start_field": false
+        },
+        "bus": {
+          "capacity": 80,
+          "rate": "0.13333333",
+          "rate_ok": true,
+          "node_found": true,
+          "batch_start_field": false
+        },
+        "taxi": {
+          "capacity": 3,
+          "rate": "0.025",
+          "rate_ok": true,
+          "node_found": true,
+          "batch_start_field": null
+        },
+        "lodging": {
+          "capacity": 20,
+          "rate": "0.01666667",
+          "rate_ok": true,
+          "node_found": true,
+          "batch_start_field": null
+        },
+        "walk_home": {
+          "capacity": 144,
+          "rate": "2.4",
+          "rate_ok": true,
+          "node_found": true,
+          "batch_start_field": null
+        }
+      },
+      "issues": [],
+      "inputs_unchanged": true
+    }
+  },
+  "same_config": true
+}

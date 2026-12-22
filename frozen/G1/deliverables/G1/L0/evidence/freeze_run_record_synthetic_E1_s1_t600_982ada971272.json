@@ -1,0 +1,47 @@
+{
+  "run_id": "synthetic_E1_s1_t600_982ada971272",
+  "data_status": "synthetic",
+  "synthetic": true,
+  "group": "E1",
+  "strategy": "default",
+  "assign_hash": null,
+  "assign_file": null,
+  "iterations": 0,
+  "converged": null,
+  "T95_s": 115,
+  "T100_s": 130,
+  "peak_density": 4.444444444444445,
+  "high_risk_duration_s": 20,
+  "bottleneck_top3": [
+    {
+      "edge_id": "aisle",
+      "travel_time_share": 0.4271412680756396
+    },
+    {
+      "edge_id": "n_bus",
+      "travel_time_share": 0.25027808676307006
+    },
+    {
+      "edge_id": "s_home",
+      "travel_time_share": 0.13348164627363737
+    }
+  ],
+  "gate_gini": 0.2,
+  "guide_coverage": 0.0,
+  "effective_compliance": 0.3,
+  "served_by_gate": {
+    "G_NORTH": 50,
+    "G_SOUTH": 30,
+    "G_INNER_1": 20,
+    "G_INNER_2": 0
+  },
+  "served_by_mode": {
+    "metro": 0,
+    "bus": 70,
+    "taxi": 0,
+    "lodging": 0,
+    "home": 30
+  },
+  "config_hash": "c6eeff3752d6e9b429faf88a00277880223b8bb50a881fdcc83cf8e4901601b3",
+  "run_fingerprint": "982ada971272cf5e5e39b7cf0d46864d0f9dffc40df48de73c69d341bc7f2101"
+}
