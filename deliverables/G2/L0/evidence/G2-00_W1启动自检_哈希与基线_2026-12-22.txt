@@ -1,0 +1,133 @@
+G2 W1 启动自检证据：冻结基线哈希与基线快照
+====================================================
+时间：2026-12-22 16:29:36 +08:00
+执行：L0 组长
+工作目录：D:\Course_Exercise\evacuation_project
+git HEAD：50e0d346c7263d5bb3edcc97d349131570c73112（50e0d34）
+证据口径：本文件由 L0 现场执行命令生成；数值为本次执行结果。
+
+## 1 冻结清单校验（现场）
+清单：`frozen/G1/SHA256SUMS.txt`
+- 可解析清单行数：151
+- 按清单原始路径（相对仓库根）校验：151/151 OK，mismatch/missing = 0
+- 按归档副本 `frozen/G1/<清单路径>` 校验：151/151 OK，mismatch/missing = 0
+- 清单自身 SHA-256：`0f07e671d49cc73e49f9310389630b23037a7c379d62a0083ed1ee853a1e6bef`
+- 与 G1 交接卡记录的清单哈希 `0f07e671…` 一致：是
+- `frozen/G1` 文件总数：153（151 个内容文件 + `GATE_STATUS.md` + `SHA256SUMS.txt`）
+- 工作树（frozen/G1、config、data/processed、results/run_record.schema.json）：`git status --short` 无输出（冻结基线与 config 工作树干净）
+
+**结论：通过。151/151 校验 0 错；清单本身哈希与交接卡记录一致；仓库根与归档副本两处均一致。**
+
+可复现命令（PowerShell，仓库根）：
+
+```powershell
+$OutputEncoding = [Console]::OutputEncoding = [Text.UTF8Encoding]::new()
+$bad = 0; $n = 0
+Get-Content -Encoding UTF8 frozen/G1/SHA256SUMS.txt | ForEach-Object {
+  if ($_ -match '^([0-9a-f]{64})\s+\*?(.+)$') {
+    $h = $Matches[1]; $p = $Matches[2]; $n++
+    if ((Get-FileHash -Algorithm SHA256 -LiteralPath $p).Hash.ToLower() -ne $h) { $bad++ }
+    $ap = Join-Path 'frozen/G1' $p
+    if ((Get-FileHash -Algorithm SHA256 -LiteralPath $ap).Hash.ToLower() -ne $h) { $bad++ }
+  }
+}
+"checked=$n bad=$bad"
+(Get-FileHash frozen/G1/SHA256SUMS.txt -Algorithm SHA256).Hash.ToLower()
+```
+
+Unix 等价（仓库根）：`sha256sum -c frozen/G1/SHA256SUMS.txt`（校验清单所列路径）；归档副本需对 `frozen/G1/<path>` 另行逐项比对。
+
+## 2 config 指纹（只读）
+- `config/config.yaml` SHA-256：`c6eeff3752d6e9b429faf88a00277880223b8bb50a881fdcc83cf8e4901601b3`
+- `config/config.sha256` 内容：`c6eeff3752d6e9b429faf88a00277880223b8bb50a881fdcc83cf8e4901601b3  config/config.yaml`
+- 与冻结哈希 `c6eeff3752d6e9b429faf88a00277880223b8bb50a881fdcc83cf8e4901601b3` 一致：是
+- 字段快照：`freeze_status=FROZEN`，`phase=G1`，`strategy=default`，`audience=10000`，`dt_s=5`，`duration_s=7200`
+
+**结论：config 未变；哈希、冻结状态、策略与人数总量均与 G1 冻结基线一致。**
+
+## 3 基线规模与数据状态
+### 3.1 `python scripts/build_graph.py --check`（exit 0）
+```json
+{"nodes": 154, "edges": 335, "isolated": 0, "exits_connected": true, "node_types": {"corridor": 24, "gate": 4, "plaza": 4, "road": 69, "sink": 5, "stair": 32, "zone": 16}, "outdoor_edges_500m": 98, "outdoor_edges_1000m": 158, "indoor_physical_segments": 97, "width_controlled_edges": 32, "zones_without_width_controlled_edge": [], "synthetic": false}
+```
+### 3.2 `python scripts/check_g1_data.py`
+```json
+{
+  "zone_rows": 16,
+  "zone_population": 10000,
+  "zone_group_populations": {
+    "vip_boxes": 400,
+    "floor": 1800,
+    "tier_1": 4200,
+    "tier_2": 3600
+  },
+  "zones_outside_400_900": [],
+  "mapping_rows": 156,
+  "mapping_zone_count": 16,
+  "mapping_raw_ids_unique": 156,
+  "mapping_seats": 10000,
+  "mapping_verified": 0,
+  "mapping_evidence_refs": 156,
+  "walktime_rows": 64,
+  "walktime_pairs": 64,
+  "distances_filled": 64,
+  "walktimes_filled": 64,
+  "reachable_pairs": 64,
+  "unreachable_pairs": 0,
+  "pending_reachability_pairs": 0,
+  "invalid_unreachable_pairs": 0,
+  "walktime_formula_rows": 64,
+  "sink_types": [
+    "bus",
+    "lodging",
+    "metro",
+    "taxi",
+    "walk_home"
+  ],
+  "sink_capacity_filled": 5,
+  "sink_service_rate_filled": 5,
+  "sinks_verified": 0,
+  "guide_candidates": 20,
+  "guide_points_verified": 0
+}
+```
+### 3.3 情景加载 `python scripts/load_scenario.py S0|S1|S2|S3`
+```
+S0 exit=0
+{"scenario": "S0", "edges_before": 275, "edges_after": 275, "removed_edges": 0, "removed_edge_ids": [], "incoming_before": {}, "incoming_after": {}, "outdoor_ring_m": 500, "edges_removed_by_ring": 60}
+S1 exit=0
+{"scenario": "S1", "edges_before": 275, "edges_after": 273, "removed_edges": 2, "removed_edge_ids": ["IND_GATE_APPROACH_G_NORTH_F", "IND_GATE_G_NORTH_F"], "incoming_before": {"G_NORTH": 1}, "incoming_after": {"G_NORTH": 0}, "outdoor_ring_m": 500, "edges_removed_by_ring": 60}
+S2 exit=0
+{"scenario": "S2", "edges_before": 275, "edges_after": 275, "removed_edges": 0, "removed_edge_ids": [], "incoming_before": {}, "incoming_after": {}, "outdoor_ring_m": 500, "edges_removed_by_ring": 60, "incident": {"center_node_id": "G_NORTH", "status": "UNVERIFIED", "parameters": {"start_s": 60, "initial_radius_m": 10, "spread_m_s": 1.5, "max_radius_m": 80}}}
+S3 exit=0
+{"scenario": "S3", "edges_before": 275, "edges_after": 275, "removed_edges": 0, "removed_edge_ids": [], "incoming_before": {}, "incoming_after": {}, "outdoor_ring_m": 500, "edges_removed_by_ring": 60, "incident": {"center_node_id": "Z03", "status": "UNVERIFIED", "parameters": {"start_s": 60, "initial_radius_m": 10, "spread_m_s": 1.5, "max_radius_m": 80}}}
+```
+
+**结论：154 节点 / 335 边、16 区 Σ=10,000、5 类汇点、64 格可达；S0–S3 均 exit 0（S1 275→273，北门入边 1→0）。64 格 `status=UNVERIFIED`、`calculation_status=DERIVED` 未变。**
+
+## 4 关键冻结件哈希（本次重算）
+| 文件 | SHA-256 |
+|---|---|
+| `config/config.yaml` | `c6eeff3752d6e9b429faf88a00277880223b8bb50a881fdcc83cf8e4901601b3` |
+| `data/processed/nodes.geojson` | `58d33a3328b2baa85764f1d75e88887e4f80b7540255082213631d681ab25fe0` |
+| `data/processed/edges.geojson` | `2293dcd72ff417ba18f8c811bcfb8af31f6f93e01d0f92ad2a091a3b8564ef5e` |
+| `data/processed/graph.json` | `1d23e85cd3c87ff4524fabe82ed31dbaaa778ac7d846ea652e0b73c94102a372` |
+| `data/processed/zones.csv` | `845e74da2a58d01976be637f649d5608b75a17b4e9c4e06cb5d3c6b3b835411d` |
+| `data/processed/sinks.csv` | `2138323ee6735b9381bc305b5915d224efe329c536a69f3e875729bbd3ac4121` |
+| `data/processed/gate_walktimes.csv` | `85469d7d9c581754036bb54aa4252c751a8c9ddf4895a402b46200b0fa010007` |
+| `results/run_record.schema.json` | `ff1283d478279c3a7fadb0a3b3de84f1fed341abb678bbb935f0910fb68f0680` |
+
+## 5 启动时点 G2 交付状态快照（只作事实记录，不作判定）
+- `sim/` 仍为 G1 stub：`speed_density`、`edge_capacity`、`sink_absorb`、`route`、`split_by_compliance`、`hazard_radius` 仍抛 `NotImplementedError`（`sim/engine.py:10,19`、`sim/queue.py:31`、`sim/router.py:20`、`sim/demand.py:24`、`sim/hazard.py:10`）。
+- `run_sim` 仍只接收 `synthetic=true` 图（`sim/runner.py:43-44`）；真实图 E1/E2/S0–S3 运行记录尚未产出。
+- QA 的 Q4/Q6 仍为 `not_implemented`（`scripts/qa_group.py:97,130-132`）；G1 冻结日志 `deliverables/G1/M2/pytest_run.log` 记录 123 passed。
+- 未见 G2 成员交付物：无 G2 四项单测、无真实图运行记录、无 G2 实测数据包、无 IC-GRAPH-01/IC-RESULTS-01 G2 签署。
+- 交接卡第 4 节遗留项（L-01/L-02、L-17、G2-01～G2-05）均未关闭，均带 UNVERIFIED/证据路径，不阻塞 W1；M2 真内核接入是 G2 门禁项 2–9 的硬前置。
+
+## 6 环境附注
+本次 L0 在 DSH Windows 沙箱中尝试现场复跑 `python -m pytest -q`，因临时目录权限（`PermissionError`，`pytest-of-25375`）出现 70 passed / 53 errors（主要是 `tmp_path` 用例）；该结果**不纳入 W1 哈希/基线结论**，也不替代 G1 冻结日志。W5 正式评审前须在可写临时目录或非沙箱环境现场重跑全量 pytest，并留 stdout/stderr。
+
+## 7 结论
+- 启动自检第 1 条：**通过**（哈希 151/151，归档副本 151/151，config 哈希一致）。
+- 启动自检第 2 条：**W1 无阻塞项**；M2 真内核接入是 G2 后续门禁项硬前置，登记为风险 R26。
+- 启动自检第 3 条：**已完成**（已读交接卡与 G2 提示词；G2 门禁单、台账 G2 段、任务分派表已建）。
