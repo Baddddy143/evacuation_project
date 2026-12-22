@@ -1,0 +1,78 @@
+{
+  "archive_exceptions": [
+    "deliverables/G1/M2/demo_run.log",
+    "deliverables/G1/M2/FR-001/evidence/D026.log",
+    "deliverables/G1/M2/FR-001/evidence/FR001.log",
+    "deliverables/G1/M2/pytest_run.log"
+  ],
+  "work_exceptions": [
+    "docs/INTERFACE_CONTRACTS.md"
+  ],
+  "manifest_each": 151,
+  "config": "c6eeff3752d6e9b429faf88a00277880223b8bb50a881fdcc83cf8e4901601b3",
+  "graph": "1d23e85cd3c87ff4524fabe82ed31dbaaa778ac7d846ea652e0b73c94102a372",
+  "controlled_directed": 32,
+  "walk_status": {
+    "UNVERIFIED": 64
+  },
+  "measured_fraction": 0.0,
+  "population": {
+    "tertiary": 158,
+    "residential": 242,
+    "unclassified": 12,
+    "tertiary_link": 6,
+    "service": 20
+  },
+  "sample": {
+    "residential": 74,
+    "service": 6,
+    "tertiary": 48,
+    "tertiary_link": 2,
+    "unclassified": 4
+  },
+  "max_abs_desk_delta_m": 0.004854,
+  "B_with_graph_overlap": 116,
+  "tasks": 509,
+  "pre_2024": [
+    1.5,
+    32,
+    1.95,
+    1.95
+  ],
+  "post_2024": [
+    5.1,
+    32,
+    6.63,
+    6.63
+  ],
+  "geometry_rows": 80,
+  "zones_population": [
+    16,
+    10000
+  ],
+  "graph_counts": [
+    154,
+    335
+  ],
+  "max_walk_residual": {
+    "distance_m": 0.0,
+    "walk_time_s": 0.0004930000000058499
+  },
+  "M2_loader": "G1 stub 只接收 synthetic=true 的合成图",
+  "csv_sha256": {
+    "5.1m适用.csv": "1e2c1fd8d2e53661c3c9fe879b929bc1c95dcfbdb511481e98bd3432aa068e44",
+    "B抽核.csv": "eefe33ba6e444c829adf41ede4cf24dd6dc73dc79a7720064df46c49527131ac",
+    "gate_walktimes_v2.csv": "365b9f8210b1e1906d64853b5af7f4f78cd61b834f66bb7faa03dc4653263bf2",
+    "事故.csv": "18c4f1b626964dc749f1b53aac68e9fad4604ade49584e9f108768824913aac6",
+    "几何差值.csv": "4f09993c0a17e83ce635b605c69c8180e2ab18dc6f7a5d07a72d07493e6efb9e",
+    "引导.csv": "ca9dc05aec3a7a95bca7c41fb723f85540cd3137fbf179de7e6ebb1101439b58",
+    "待人工实测表.csv": "44eb1d95ef4539365123082f20000010d406a8b400af8197f8b66f57f5916270",
+    "未覆盖.csv": "9b78fd7fc1178a76daa9fa52749316ce8214fe2e1c352bcc6edc2eb4a729856d",
+    "步行差值.csv": "94057b15f9f7419caab9e1b9ea24b9d71e7f2ec3dcf829ead918574cadded4e1",
+    "汇点.csv": "3ce03f598ce48784cb0aef37edc98fa6ec55af0965e90c75d56f062a7ae72562",
+    "票务分区.csv": "015538acb6a2b6de53fd73aad9274d59700d34ef543c75f727ae9475e0fcbe18",
+    "票务映射.csv": "2c0a91bc8330fa7e8c6443ecf3144ed6ca65626631c734b9fc16f75094144f7b"
+  },
+  "IC-GRAPH-01_v1.0.md": "f68dfb4440ba59a820a9040c709f256734e1d693d7e9cf2837c501c234d798df",
+  "DATA_DICTIONARY_v1.1.md": "8962eec5df55295b6f63aab0ca08a1077b2a86b373d0879f4f2a43a56120a1fb"
+}
