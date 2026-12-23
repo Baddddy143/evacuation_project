@@ -3,10 +3,10 @@
 | 项 | 内容 |
 |---|---|
 | 项目 | 散场 · 大型活动人群疏散沙盘（中国大学生计算机设计大赛·软件应用与开发） |
-| 当前阶段 | **G2 内核打通期**（M1 PR #14 `edebf04` 现场复验通过，阶段材料可申请合并；契约待 M2/M3 确认） |
+| 当前阶段 | **G2 内核打通期**（M2 PR #16 预检一通过；M2 已确认 IC-GRAPH-01；契约待 M3，W4–W7 待交付） |
 | 阶段窗口 | 按依赖推进，无日历日程（G2 任务包明确“按依赖，无日程”）；W5 前置满足后触发 |
 | 台账维护人 | L0 组长（唯一可写人；成员只读，通过站会/汇报驱动更新） |
-| 版本 | v1.6（2026-12-23 G2：M1 PR #14 `edebf04` 现场复验通过） |
+| 版本 | v1.7（2026-12-23 G2：M2 PR #16 预检一通过 + M2 消费方确认） |
 | 更新频率 | 每日站会后、每个里程碑/预检/评审后即时更新 |
 
 > **读法**：先看第 0 节门禁摘要，再按需查四张表。表内状态用词固定为：未开始 / 进行中 / 待验收 / 通过 / 打回 / 阻塞。
@@ -24,9 +24,10 @@
 - **主责**：M2 刘鑫（仿真内核与实验）；M1/M3 并行交付数据、契约与分配器联调。
 - **当前状态（2026-12-22 20:55）**：G1 冻结基线校验通过（`frozen/G1` 工作树与归档均 151/151；L0 已更正归档缺件与契约快照）；config `c6eeff37…` 未变；G2 门禁单建档（G2-GATE-v0.1，**未评审**）；M1 第一版 W1–W8 已提交 PR #14（`9036d7a`），L0 阶段性预审 **有条件通过（材料层面）**；任务确认 M1 1/3（按交付行为），M2/M3 待确认；W2 契约冻结前置未满足，W3 两项预检仍未触发，W4 默认基线无变更，W5 未开展。
 - **2026-12-23 16:15 更新**：M1 PR #14 最新提交 `edebf04` L0 现场复验 **通过**：`g2_m1.py` exit 0；工作树/归档 151/151，`work_exceptions=[]`、`archive_exceptions=[]`；stdout 已留存。M1 已签 IC-GRAPH-01 v1.0（contract `6de28d15…`、字典 `8962eec5…`）；评审请求 REV-G2-IC-GRAPH-01-01 待 M2/M3 回复；**阶段材料可申请合并**；契约**未冻结**；M2_loader 仍拒绝真实图；G2-01～05、L-01/L-02、L-17 仍开放；预检二仍不触发（实测率 0）。
-- **W2–W5**：W2 阻塞（IC-GRAPH-01 v1.0 已由 M1 签，待 M2/M3 书面确认 + L0 批准登记；IC-RESULTS-01 未到）；W3 两项预检仍未触发（M2 未交付；M1 实测率 0/64，PR #14 为旁路复核包）；W4 默认基线无变更；W5 未开展（前置未满足）。`frozen/G2/` 未创建。
+- **2026-12-23 21:10 更新**：M2 PR #16（`g2/m2-precheck1-20261223` / `d5ba878`）提交 W1–W3 四项机制与边界单测；L0 现场预检一 **通过**（36/36，全量 159 passed，`review_graph.py` exit 0，G1 151/151）。M2 另出具 IC-GRAPH-01 v1.0 消费方评审「可按此开工」（正确绑定 `edebf04` 同一对摘要），L0 确认有效并登记。**M1 已签、M2 已确认、M3 待确认；IC-GRAPH-01 仍不冻结。** M2 已以 PR #16 正文确认任务包（成员确认 **2/3**）。W4–W7、Q1–Q7、性能、M3 阻抗闭环仍待；M2 的 `hazard_radius` 80 m 文字对齐转入 IC-RESULTS-01 v1.0。
+- **W2–W5**：W2 阻塞（IC-GRAPH-01 v1.0 已由 M1 签、M2 确认，待 M3 书面确认 + L0 批准登记；IC-RESULTS-01 未到）；W3 预检一已触发并通过，预检二仍未触发（M1 实测率 0/64）；W4 默认基线无变更；W5 未开展（前置未满足）。`frozen/G2/` 未创建。
 - **G2 门禁规则**：12 项全过 → PASS；≤2 项非阻塞且不影响下游 → CONDITIONAL PASS（48h 补齐）；其余 FAIL；红线一票 FAIL（伪造/静默填数、改人数总量、config 无哈希或与 run 不匹配、A 段 strategy 非 default、改冻结数据不走变更单）。
-- **G2 门禁证据**：`deliverables/G2/G2_门禁验收单.md`；`deliverables/G2/L0/evidence/G2-00_W1启动自检_哈希与基线_2026-12-22.txt`；`deliverables/G2/L0/G2_M1_PR14_edebf04_现场复验_2026-12-23.md`；`deliverables/G2/L0/evidence/G2-02_M1_PR14_edebf04_g2_m1_stdout.txt`；`docs/INTERFACE_CONTRACTS_G2.md`。
+- **G2 门禁证据**：`deliverables/G2/G2_门禁验收单.md`；`deliverables/G2/L0/evidence/G2-00_W1启动自检_哈希与基线_2026-12-22.txt`；`deliverables/G2/L0/G2_M1_PR14_edebf04_现场复验_2026-12-23.md`；`deliverables/G2/L0/evidence/G2-02_M1_PR14_edebf04_g2_m1_stdout.txt`；`deliverables/G2/L0/G2_M2_PR16_评审确认_2026-12-23.md`；`deliverables/G2/L0/G2_预检一_M2_PR16_通过_2026-12-23.md`；`deliverables/G2/L0/evidence/G2-03_M2_PR16_*`；`docs/INTERFACE_CONTRACTS_G2.md`。
 
 ### 0.2 G1（已结项，2026-12-22）
 
@@ -85,13 +86,13 @@
 
 | 任务ID | 任务包 | 负责人 | 前置 | 截止时点（事件） | 验收人 | 状态 | 备注/证据 |
 |---|---|---|---|---|---|---|---|
-| L0-W1 | 启动与接管 | L0 | 无 | G2 启动即办 | M1/M2/M3 + 项目组 | 进行中 | 哈希/基线证据已落盘；G2 门禁单 v0.1、台账 G2 段、分派表已建；成员确认 1/3（M1 以 PR #14 交付确认；M2/M3 待确认，L0 不代签）；`deliverables/G2/L0/G2_W1_启动接管记录.md` |
-| L0-W2 | 契约冻结 | L0 | W1 + M1/M2 交付 | 前置闭合后 24h | M1/M2/M3 + L0 | 阻塞 | IC-GRAPH-01 v1.0 已由 M1 签（`edebf04`），待 M2/M3 书面确认 + L0 批准登记；IC-RESULTS-01 未到；见 `docs/INTERFACE_CONTRACTS_G2.md` §2 |
-| L0-W3 | 触发式预检 | L0 | M2 四项单测 / M1 实测数据包 | 触发后 24h | M1/M2/M3 | 进行中（未触发） | 两项均未触发，不预判；`deliverables/G2/L0/G2_预检记录.md` |
+| L0-W1 | 启动与接管 | L0 | 无 | G2 启动即办 | M1/M2/M3 + 项目组 | 进行中 | 哈希/基线证据已落盘；G2 门禁单 v0.1、台账 G2 段、分派表已建；成员确认 2/3（M1 PR #14、M2 PR #16 交付确认；M3 待确认，L0 不代签）；`deliverables/G2/L0/G2_W1_启动接管记录.md` |
+| L0-W2 | 契约冻结 | L0 | W1 + M1/M2 交付 | 前置闭合后 24h | M1/M2/M3 + L0 | 阻塞 | IC-GRAPH-01 v1.0 已由 M1 签、M2 确认（PR #16 / `d5ba878`），待 M3 书面确认 + L0 批准登记；IC-RESULTS-01 未到；见 `docs/INTERFACE_CONTRACTS_G2.md` §2 |
+| L0-W3 | 触发式预检 | L0 | M2 四项单测 / M1 实测数据包 | 触发后 24h | M1/M2/M3 | 进行中 | 预检一已触发并 **通过**（L0 现场 36/36、全量 159 passed、`review_graph.py` exit 0）；预检二未触发（M1 实测率 0）；见 `deliverables/G2/L0/G2_预检记录.md` |
 | L0-W4 | 数据与配置修订审批 | L0 | 无（全程） | 变更提出后 1 个工作日 | 全体 | 进行中（无变更） | 当前无变更；`deliverables/G2/L0/G2_变更登记表.md` |
 | L0-W5 | 门禁评审与签发 | L0 | W1–W4 + 12 项证据 + 成员交付 | 前置满足后 | 项目组 | 未开始 | 门禁单 v0.1 未评审；`frozen/G2/` 未创建 |
 | M1-W1～W8 | 数据与场景工程 | M1 | 见分派表 | 按依赖触发 | L0 | 已提交最新版（PR #14 / `edebf04`；L0 现场复验通过，阶段材料可申请合并） | G2-01～05、L-01/L-02、L-17 仍开放；IC-GRAPH-01 v1.0 已由 M1 签，待 M2/M3 确认；详见 `G2_M1_PR14_edebf04_现场复验_2026-12-23.md` |
-| M2-W1～W7 | 仿真内核与实验 | M2 | 见分派表 | 按依赖触发 | L0 | 未开始（未收到交付物） | sim 仍 stub；Q4/Q6 not_implemented；真实图/四项单测/运行记录待交付 |
+| M2-W1～W7 | 仿真内核与实验 | M2 | 见分派表 | 按依赖触发 | L0 | 部分交付（W1–W3 已提交 PR #16 / `d5ba878`，预检一通过；W4–W7 未交付） | W1–W3 机制/边界单测 L0 通过；IC-GRAPH-01 v1.0 M2 已确认（可按此开工）；Q4/Q6/Q1–Q7、真实图运行与性能仍待 |
 | M3-W1～W5 | 优化与决策算法 | M3 | 见分派表 | 按依赖触发 | L0 | 未开始（未收到交付物） | 真实输入、静态 LP、一次阻抗闭环、可行性、报告 |
 
 ---
@@ -146,6 +147,8 @@
 | P-0042 | 2026-12-22 20:55 | L0 | 预审 | M1/M2/M3 | **M1 PR #14 阶段性预审**：PR #14（`g2/m1-data` / `9036d7a`，18 files +1589/−0，Draft）材料审阅 **有条件通过（材料层面）**；CR-G2-DATA-01～14 受理为旁路复核件（不切换默认），CR-15 受理为 IC-GRAPH-01 v1.0 送审稿（不冻结）；G2-01～05、L-01/L-02、L-17 仍开放；M1-REV-01～05 返工；M2/M3 消费方评审待回复；M1 以 PR #14 交付实质确认任务包（1/3）；L0 本会话 `git fetch` 被网络阻断，现场复跑待 rebase 后 | `deliverables/G2/L0/G2_M1_PR14_阶段性预审_2026-12-22.md`、`docs/INTERFACE_CONTRACTS_G2.md` |
 | P-0043 | 2026-12-23 16:15 | L0 | 复验 | M1 | **PR #14 `edebf04` L0 现场复验通过**：`python -B -X utf8 scripts/g2_m1.py` exit 0；工作树与归档 151/151；`work_exceptions=[]`、`archive_exceptions=[]`；stdout 留存；受保护路径相对 `d32b7e2` 无差异；M1 已签 IC-GRAPH-01 v1.0（contract `6de28d15…`、字典 `8962eec5…`）；**阶段材料可申请合并**；契约仍未冻结 | `deliverables/G2/L0/G2_M1_PR14_edebf04_现场复验_2026-12-23.md`、`deliverables/G2/L0/evidence/G2-02_M1_PR14_edebf04_g2_m1_stdout.txt` |
 | P-0044 | 2026-12-23 16:15 | L0 | 评审请求 | M2/M3 | **IC-GRAPH-01 v1.0 消费方评审请求 REV-G2-IC-GRAPH-01-01**：M2/M3 按 `v2/自查.json` 同一对摘要（contract `6de28d15…`、字典 `8962eec5…`）书面评审，回复“可按此开工”或列需修改条款；待回复；L0 未冻结、未代签 | `deliverables/G2/L0/G2_IC-GRAPH-01_v1.0_消费方评审请求_2026-12-23.md`、`docs/INTERFACE_CONTRACTS_G2.md` §4 |
+| P-0045 | 2026-12-23 21:10 | L0 | 评审确认 | M2 | **M2 消费方确认 IC-GRAPH-01 v1.0**：PR #16 / `d5ba878` 的 `deliverables/G2/M2/IC-GRAPH-01_M2.md` 明确“可按此开工”，绑定 `edebf04` 同一对摘要；L0 核对有效并登记；M1 已签、M2 已确认、M3 待确认；IC-GRAPH-01 仍不冻结 | `deliverables/G2/L0/G2_M2_PR16_评审确认_2026-12-23.md`、`docs/INTERFACE_CONTRACTS_G2.md` §4/§5 |
+| P-0046 | 2026-12-23 21:10 | L0 | 预检 | M2 | **预检一通过**：M2 PR #16 / `d5ba878` 提交 W1–W3；L0 独立 worktree 现场 `tests/test_g2_engine.py` + `tests/test_g2_routing.py` **36 passed**、全量 `pytest -q` **159 passed**、`review_graph.py` **exit 0**（G1 151/151）；边界覆盖 ρ=0/5.4/5.5、截断计数、上下楼梯比流量、队列守恒、批量入账、30 s 重路由、事故 80 m 上限均通过；W4–W7 等仍待；预检二未触发 | `deliverables/G2/L0/G2_预检一_M2_PR16_通过_2026-12-23.md`、`deliverables/G2/L0/evidence/G2-03_M2_PR16_*` |
 
 ---
 
@@ -179,11 +182,12 @@
 | R24 | config 仍是 DRAFT；冻结时若改动任何字节，图的 `config_sha256` 立即失效、`load_scenario` 拒载，图与 64 格须用冻结后的 config 重建 | **已确认** | 中 | 高 | 顺序固定：先传 draft 进 PR #4 → L0 复验 → L0 见证 config 冻结并出 `config.sha256` → 用冻结 config 重建 graph、重出矩阵、重跑 S0–S3 → 门禁评审；不得先冻结后仍用旧图 | M1/L0 | 新开 |
 | R25 | D026 导入的三个 JSON 以 CRLF 字节入库，与 `.gitattributes` 的 `eol=lf` 冲突：`git status` 误报修改，一旦被 `add`/renormalize 就会改哈希、破坏验收证据 | **已修复** | 中 | 中 | 为这三个路径加 `-text`（保留原始 CRLF 字节，哈希不变），状态恢复干净；冻结后重建的 `graph.json` 会以新字节登记新哈希。**禁止在重建前对这三个文件做 `git add --renormalize`** | L0 | 已关闭 |
 | R26 | **G2 真内核未接入**：`sim` 仍 stub，`run_sim` 只收 `synthetic=true` 图，Q4/Q6 `not_implemented` | 高 | 极高 | 极高 | M2 按 W1–W7 交付；四项单测落盘即触发预检一；真实图运行记录/性能/阻抗输出作为 W5 证据；L0 只验收不代写；触发点未交付 24h 内开 NCR | M2 | 新开 |
-| R27 | **IC-GRAPH-01 v1.0 已由 M1 签署，但仍待 M2/M3 书面确认；IC-RESULTS-01 仍 G1 草稿**，§6 冻结前置未满足 | 高 | 高 | 高 | M2/M3 按同一对摘要书面确认；M2 提交 IC-RESULTS-01 v1.0；L0 不冻结、不代签；W5 前未冻结则门禁 #10 FAIL | M1/M2/M3 | 整改中 |
-| R28 | **成员 G2 任务确认 1/3（M1 以 PR #14 交付确认）、M2/M3 未确认；成员交付部分到位** | 中 | 中 | 中 | M1 已交付第一版（PR #14）；M2/M3 待书面确认；L0 不代签；无日程按触发点推进，逾期开 NCR | M1/M2/M3 | 监控中 |
+| R27 | **IC-GRAPH-01 v1.0 已由 M1 签、M2 确认，仍待 M3 书面确认；IC-RESULTS-01 仍 G1 草稿**，§6 冻结前置未满足 | 高 | 高 | 高 | M3 按同一对摘要书面确认；M2 提交 IC-RESULTS-01 v1.0（含 `hazard_radius` 80 m 上限对齐）；L0 不冻结、不代签；W5 前未冻结则门禁 #10 FAIL | M1/M2/M3 | 整改中 |
+| R28 | **成员 G2 任务确认 2/3（M1 PR #14、M2 PR #16）、M3 未确认** | 中 | 中 | 中 | M1/M2 已交付；M3 待确认与交付；L0 不代签；无日程按触发点推进，逾期开 NCR | M1/M2/M3 | 监控中 |
 | R29 | L0 现场复跑 `pytest` 受 DSH Windows 沙箱临时目录权限限制（70 passed / 53 errors，多为 `tmp_path`） | 中 | 中 | 中 | W1 哈希结论不受影响；W5 前在可写临时目录或非沙箱环境重跑全量 pytest 并留 stdout/stderr | L0 | 新开 |
 | R30 | **G1 归档缺陷/L0 误改冻结契约**：`frozen/G1` 清单内四份 M2 `.log` 未跟踪（`.gitignore`）；W1 误改 `docs/INTERFACE_CONTRACTS.md`（工作树 150/151） | **已确认** | 高 | 高 | L0 已恢复契约冻结字面并以原字节补入四份日志（清单未改），工作树与归档均 151/151；G2 契约登记移入 `docs/INTERFACE_CONTRACTS_G2.md`；后续 M1 rebase 删除脚本例外 | L0 | **已关闭** |
 | R31 | L0 现场复跑 PR #14 待完成（已解决） | 已解决 | 中 | 低 | 2026-12-23 在 `edebf04` 现场复跑 `g2_m1.py` exit 0；工作树/归档 151/151；exceptions 均为 `[]`；stdout 已留存 | L0 | **已关闭** |
+| R32 | **IC-RESULTS-01 v1.0 需对齐事故半径 80 m 上限**：G1 `docs/kernel_api.md` §6 未写上限；M2 代码按冻结 `incident.max_radius_m=80` 实现并通过测试 | 中 | 中 | 中 | M2 在 IC-RESULTS-01 v1.0 正文写入 `hazard_radius` 上限并与 `kernel_api.md`/`metrics_spec.md` 对齐；配置不变；不阻塞 IC-GRAPH-01 | M2 | 新开 |
 
 ---
 
@@ -233,6 +237,7 @@
 | D040 | 2026-12-22 | G1 归档补全与冻结契约快照更正 | 恢复 `docs/INTERFACE_CONTRACTS.md` 为 G1 冻结字面（SHA `f3318235…`；该文件在 151 清单内）；以原字节强补 `frozen/G1` 四份 M2 `.log`（`demo_run.log`、`pytest_run.log`、`FR-001/evidence/D026.log`、`FR-001/evidence/FR001.log`）；`SHA256SUMS.txt` 与 config 未改；G2 契约登记移入 `docs/INTERFACE_CONTRACTS_G2.md`；门禁 #1 口径为工作树与归档均 151/151、无例外 | W1 误改冻结文件必须恢复；`.gitignore` 导致日志漏归档是 G1 缺陷，补件不改任何字节；避免以“例外”长期绕开门禁 #1；G1 快照与 G2 续册分离 | L0 更正，M1 rebase；G2 全体 | L0 |
 | D041 | 2026-12-22 | M1 PR #14 阶段性预审 | PR #14（`9036d7a`，基于 `a4f117b`）材料审阅 **有条件通过**；CR-G2-DATA-01～14 批准为旁路复核件（不切换默认、不关闭 G2-01～05/L-01/L-02/L-17、保持 UNVERIFIED）；CR-15 受理为 IC-GRAPH-01 v1.0 送审稿（不冻结）；M1-REV-01～05 返工；M2/M3 消费方评审待回复；M2 真内核接入仍为联调硬前置；L0 现场复跑待 M1 rebase 后 | 阶段材料可受理但不满足门禁/冻结条件；不因阶段交付降低验证标准 | M1/M2/M3；G2 门禁 #10/#11 | L0 |
 | D042 | 2026-12-23 | M1 PR #14 `edebf04` 现场复验与合并申请 | PR #14 最新提交 `edebf04` L0 现场复验通过（`g2_m1.py` exit 0；工作树/归档 151/151；work/archive exceptions 均为 `[]`）；M1 已签 IC-GRAPH-01 v1.0；阶段材料**可申请合并**（PR 保持 Draft，由 M1/项目组操作）；契约仍待 M2/M3 书面确认后由 L0 批准登记冻结；G2-01～05、L-01/L-02、L-17 仍开放；M2_loader 仍拒绝真实图，预检二仍不触发 | 复验以现场命令和留档为准；阶段材料合并不等于门禁通过；契约冻结与消费者确认分离；避免把阶段交付当最终成果 | M1/M2/M3；G2 门禁 #10/#11 | L0 |
+| D043 | 2026-12-23 | M2 PR #16：预检一通过 + M2 消费方确认 | PR #16（`d5ba878`）提交 W1–W3 四项机制与边界单测，L0 现场预检一 **通过**（36/36、全量 159 passed、`review_graph.py` exit 0，G1 151/151）；M2 对 IC-GRAPH-01 v1.0 出具“可按此开工”（绑定 `edebf04` 同一对摘要），L0 核对有效并登记；M2 任务包确认（成员确认 2/3）；**IC-GRAPH-01 仍不冻结（待 M3）**；M2 提请 IC-RESULTS-01 v1.0 对齐 80 m 上限 | 预检一按 M2 四项单测触发阈值开检；消费方确认必须绑定同一对摘要；M2 确认不等于 M3，冻结待两位确认后由 L0 批准；W1–W3 通过不等于 Q1–Q7/门禁通过 | M1/M2/M3；G2 门禁 #3/#6/#10 | L0 |
 
 ---
 
@@ -290,19 +295,20 @@
 3. 台账/分派表：已更新到 G2；任务分派表、预检记录、变更登记表已建；成员确认 0/3。
 4. **2026-12-22 20:55 更新**：M1 PR #14 阶段性预审 **有条件通过（材料层面）**；L0 更正 G1 归档/契约快照（见 P-0041/P-0042、D040/D041）；M1 以交付确认任务包（1/3），M2/M3 待确认；预检二仍因实测率 0 未触发；契约未冻结；G2-01～05、L-01/L-02、L-17 仍开放。
 5. **2026-12-23 16:15 更新**：M1 `edebf04` L0 现场复验通过（脚本 exit 0，工作树/归档 151/151，exceptions 均为空）；M1 已签 IC-GRAPH-01 v1.0；M2/M3 消费方评审请求待回复；**阶段材料可申请合并**；契约未冻结；M2_loader 仍 stub；预检二仍不触发。
+6. **2026-12-23 21:10 更新**：M2 PR #16 / `d5ba878` 预检一 L0 现场 **通过**（36/36、全量 159 passed、`review_graph.py` exit 0，G1 151/151）；M2 已确认 IC-GRAPH-01 v1.0“可按此开工”；成员确认 2/3（M3 待确认）；IC-GRAPH-01 仍不冻结；W4–W7、Q1–Q7、性能、M3 阻抗闭环仍待。
 
-**当前状态（截至 2026-12-23 16:15）**：
+**当前状态（截至 2026-12-23 21:10）**：
 
 | 项 | 状态 |
 |---|---|
-| W1 | 管理件已落盘；M1 已以 PR #14 交付确认（1/3）；M2/M3 待确认（0/2，L0 不代签） |
-| W2 | 阻塞：IC-GRAPH-01 v1.0 已由 M1 签（`edebf04`），待 M2/M3 书面确认 + L0 批准登记；IC-RESULTS-01 未到；见 `docs/INTERFACE_CONTRACTS_G2.md` §2 |
-| W3 | 预检一未触发（M2 未交付）；预检二未触发（M1 实测率 0/64，PR #14 为旁路复核包）；不预判 |
+| W1 | 管理件已落盘；成员确认 2/3（M1 PR #14、M2 PR #16 交付确认）；M3 待确认（L0 不代签） |
+| W2 | 阻塞：IC-GRAPH-01 v1.0 已由 M1 签、M2 确认（PR #16 / `d5ba878`），待 M3 书面确认 + L0 批准登记；IC-RESULTS-01 未到；见 `docs/INTERFACE_CONTRACTS_G2.md` §2 |
+| W3 | 预检一已触发并 **通过**（L0 现场 36/36、全量 159 passed、`review_graph.py` exit 0）；预检二未触发（M1 实测率 0/64）；见 `deliverables/G2/L0/G2_预检记录.md` |
 | W4 | 默认基线无 config/数据变更；M1 PR #14 v2 已登记为旁路复核件（CR-G2-DATA-01～14），不切换默认 |
 | W5 | 未开始（前置未满足）；`frozen/G2/` 未创建 |
-| 成员交付 | M1 PR #14 `edebf04` 已现场复验通过、阶段材料可申请合并；M1 已签 IC-GRAPH-01 v1.0；G2-01～05、L-01/L-02、L-17 仍开放；sim 仍 stub、Q4/Q6 not_implemented、无真实图 run；M2/M3 未交付 |
+| 成员交付 | M1 PR #14 `edebf04` 已现场复验通过、阶段材料可申请合并；M2 PR #16 `d5ba878` W1–W3 已提交、预检一通过、IC-GRAPH-01 消费方确认；M2 已确认任务包；G2-01～05、L-01/L-02、L-17 仍开放；W4 真实图运行器未接入、Q4/Q6/Q1–Q7 与性能仍待；M3 未交付 |
 
-**证据与文件**：`deliverables/G2/G2_门禁验收单.md`、`deliverables/G2/L0/G2_M1_PR14_edebf04_现场复验_2026-12-23.md`、`deliverables/G2/L0/evidence/G2-02_M1_PR14_edebf04_g2_m1_stdout.txt`、`deliverables/G2/L0/G2_IC-GRAPH-01_v1.0_消费方评审请求_2026-12-23.md`、`deliverables/G2/L0/G2_任务分派表.md`、`deliverables/G2/L0/G2_预检记录.md`、`deliverables/G2/L0/G2_变更登记表.md`、`deliverables/G2/L0/G2_M1_PR14_阶段性预审_2026-12-22.md`、`docs/INTERFACE_CONTRACTS_G2.md` §2/§4。
+**证据与文件**：`deliverables/G2/G2_门禁验收单.md`、`deliverables/G2/L0/G2_M1_PR14_edebf04_现场复验_2026-12-23.md`、`deliverables/G2/L0/evidence/G2-02_M1_PR14_edebf04_g2_m1_stdout.txt`、`deliverables/G2/L0/G2_M2_PR16_评审确认_2026-12-23.md`、`deliverables/G2/L0/G2_预检一_M2_PR16_通过_2026-12-23.md`、`deliverables/G2/L0/evidence/G2-03_M2_PR16_*`、`deliverables/G2/L0/G2_IC-GRAPH-01_v1.0_消费方评审请求_2026-12-23.md`、`deliverables/G2/L0/G2_任务分派表.md`、`deliverables/G2/L0/G2_预检记录.md`、`deliverables/G2/L0/G2_变更登记表.md`、`deliverables/G2/L0/G2_M1_PR14_阶段性预审_2026-12-22.md`、`docs/INTERFACE_CONTRACTS_G2.md` §2/§4。
 
 **环境附注**：L0 现场 `pytest` 受 DSH Windows 沙箱临时目录权限限制（70 passed / 53 errors，多为 tmp_path）；W1 哈希结论不受影响，W5 前须在可写临时目录/非沙箱环境重跑并留证（R29）。
 

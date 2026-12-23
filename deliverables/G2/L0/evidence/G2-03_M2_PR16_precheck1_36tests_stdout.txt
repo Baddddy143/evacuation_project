@@ -1,0 +1,6 @@
+................................S0 edges 275
+.S1 edges 273
+.S2 t=60 closed 8 target IND_INTER_2F_3F_4_LOW_F
+.S3 t=60 closed 2 target IND_STAND_Z10_F
+.
+36 passed in 1.16s
