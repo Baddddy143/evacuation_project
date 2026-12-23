@@ -6,19 +6,11 @@ import json
 from pathlib import Path
 
 from . import synthetic
-from .config import DEFAULT_CONFIG, RunConfig, load_config
+from .config import DEFAULT_CONFIG, GROUP_STRATEGIES, RunConfig, load_config
 from .metrics import compute_metrics, step_observations
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
 SYNTHETIC_DIR = RESULTS / "synthetic"
-
-GROUP_STRATEGIES = {
-    **{f"E{i}": "default" for i in range(1, 13)},
-    "B1": "default",
-    "B2": "route",
-    "B3": "route+mode",
-    "B4": "route+mode",
-}
 
 
 def resolve_strategy(group: str, strategy: str | None, assign: Path | None) -> str:

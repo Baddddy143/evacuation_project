@@ -5,9 +5,26 @@ from hashlib import sha256
 import json
 from math import isfinite
 from pathlib import Path
+from types import MappingProxyType
 
 
 DEFAULT_CONFIG = Path(__file__).resolve().parents[1] / "config" / "config.yaml"
+
+# G2 预检按冻结基线绑定常数。纯函数调用时不再打开文件。
+_baseline = json.loads(DEFAULT_CONFIG.read_bytes())
+FLOW = MappingProxyType(_baseline["flow_per_m_s"])
+MAX_DENSITY = _baseline["density_people_per_m2"]["max"]
+INCIDENT = MappingProxyType(_baseline["incident"])
+DT_S = _baseline["dt_s"]
+V0 = _baseline["walking_speed_m_s"]["v0"]
+del _baseline
+GROUP_STRATEGIES = {
+    **{f"E{i}": "default" for i in range(1, 13)},
+    "B1": "default",
+    "B2": "route",
+    "B3": "route+mode",
+    "B4": "route+mode",
+}
 
 
 @dataclass(frozen=True)

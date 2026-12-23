@@ -3,6 +3,8 @@
 from collections.abc import Mapping
 from typing import Any, TypedDict
 
+from .engine import observe_density
+
 
 class Bottleneck(TypedDict):
     edge_id: str
@@ -24,18 +26,18 @@ def step_observations(state):
     """按 W1 逐时刻提取在网人数、峰值密度和当步超限边数。"""
     for k, served in enumerate(state["absorbed_cumulative"]):
         occupancy = {key: e["occupancy"][k] for key, e in state["edges"].items()}
-        raw = [
-            occupancy[key] / (edge["length"] * edge["width"])
+        observed = observe_density({
+            key: occupancy[key] / (edge["length"] * edge["width"])
             for key, edge in state["edges"].items()
-        ]
+        })
         yield {
             "time_s": k * state["dt_s"],
             "absorbed": served,
             "in_network": sum(occupancy.values()),
             "queued": 0,  # G1 stub 到达即吸收，无独立汇点队列。
             "edge_occupancy": occupancy,
-            "peak_density": min(5.4, max(raw)),
-            "density_clip_count": sum(d > 5.4 for d in raw),
+            "peak_density": max(observed["density"].values()),
+            "density_clip_count": observed["density_clip_count"],
         }
 
 
