@@ -1,0 +1,35 @@
+IC-GRAPH-01 v1.0 消费方 M3 评审事实核对（2026-12-23）
+对象：PR #14 / edebf04
+
+1) 送审文件字节 SHA-256：
+   deliverables/G2/M1/IC-GRAPH-01_v1.0.md
+   6de28d1515faa24dae6362c8efc6447498de539d3aaa9db3117e1a9d212ef778
+   docs/DATA_DICTIONARY_v1.1.md
+   8962eec5df55295b6f63aab0ca08a1077b2a86b373d0879f4f2a43a56120a1fb
+   （两份摘要与 M1 v2/自查.json 的记录一致。）
+
+2) 冻结基线：
+   config/config.yaml  c6eeff3752d6e9b429faf88a00277880223b8bb50a881fdcc83cf8e4901601b3
+   graph.json          1d23e85cd3c87ff4524fabe82ed31dbaaa778ac7d846ea652e0b73c94102a372
+   154 nodes / 335 edges；freeze_status=FROZEN；stand_passage_width_variant=post_2024
+   all 335 edges direction=forward
+
+3) F4 gate_walktimes.csv：
+   64 rows；reachable=true 64/64；
+   Z01→G_NORTH: distance_m=146.390, walk_time_s=109.246, reachable=true,
+   calculation_status=DERIVED, status=UNVERIFIED
+
+4) sinks.csv：
+   PENDING_METRO  rate=4       batch=1200 headway=300
+   PENDING_BUS    rate=0.13333 batch=40   headway=300
+   PENDING_TAXI   rate=0.025   batch=1.5  headway=60
+   PENDING_LODGING rate=0.01667 batch empty headway empty
+   PENDING_WALK_HOME rate=2.4  batch empty headway empty
+
+5) 范围核对：
+   M3 读取的 F4/guide_points/区/门/汇点键在本稿有定义；
+   本稿字典未定义 gate_sink_walktimes（F5）与 default_paths（R6）；
+   M3 的 G2 联调派生 F5 与 G2-M3-01 默认汇点仅作为 UNVERIFIED 联调输入。
+
+结论：M3 可按 IC-GRAPH-01 v1.0 已定义范围开工；F5/R6 未包含在本稿冻结范围。
+签字：邓佩  2026-12-23

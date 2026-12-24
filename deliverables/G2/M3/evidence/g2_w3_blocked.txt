@@ -1,0 +1,15 @@
+G2 W3 真实图/assign 内核消费阻塞记录（2026-12-22）
+
+命令：
+  python -B scripts/run_sim.py --graph data/processed/graph.json --group B2 \
+    --assign deliverables/G2/M3/assign_S0.json --seed 1 --duration 7200 --dry
+退出码：1
+本机输出：ModuleNotFoundError: No module named 'jsonschema'（在 scripts/run_sim.py:47）
+
+同时核对主干代码（origin/main d32b7e2）：
+  sim/runner.py:72-75 仍写“G1 stub 仅接入人造图”，run_simulation 仅支持 E1/E2/B1；
+  sim/runner.py:100 的 run_record.assign_hash 仍固定为 null；
+  sim 尚未实现真实图 data_status=unverified 与 B2/B3 --assign 消费。
+
+结论：W3 需要 M2 的 G2 W3/W6；在 M2 交付真实内核、assign 消费和 30 s 阻抗快照前，
+M3 不执行/不伪造阻抗闭环。M3 的 assign 已通过 check_assign（V1–V15、C1–C4）。

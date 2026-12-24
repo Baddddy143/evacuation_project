@@ -1,0 +1,1776 @@
+{
+  "format_version": "g2-assign-input-1.0",
+  "input_id": "G2-M3-S0-1d23e85c",
+  "scenario_id": "S0",
+  "synthetic": false,
+  "data_status": "unverified",
+  "created_at": "2026-12-22T23:25:00+08:00",
+  "config_hash": "c6eeff3752d6e9b429faf88a00277880223b8bb50a881fdcc83cf8e4901601b3",
+  "graph_hash": "1d23e85cd3c87ff4524fabe82ed31dbaaa778ac7d846ea652e0b73c94102a372",
+  "clearance_time_s": 1800.0,
+  "detour_limit": 1.2,
+  "c0": 0.3,
+  "zones": [
+    {
+      "zone_id": "Z01",
+      "pop": 400,
+      "default_gate": "G_SOUTH",
+      "level": "3F",
+      "status": "UNVERIFIED",
+      "evidence_ref": "PROJECT-HANDOFF"
+    },
+    {
+      "zone_id": "Z02",
+      "pop": 400,
+      "default_gate": "G_SOUTH",
+      "level": "1F",
+      "status": "UNVERIFIED",
+      "evidence_ref": "PROJECT-HANDOFF;D016"
+    },
+    {
+      "zone_id": "Z03",
+      "pop": 700,
+      "default_gate": "G_INNER_1",
+      "level": "1F",
+      "status": "UNVERIFIED",
+      "evidence_ref": "PROJECT-HANDOFF;D016"
+    },
+    {
+      "zone_id": "Z04",
+      "pop": 700,
+      "default_gate": "G_INNER_2",
+      "level": "1F",
+      "status": "UNVERIFIED",
+      "evidence_ref": "PROJECT-HANDOFF;D016"
+    },
+    {
+      "zone_id": "Z05",
+      "pop": 750,
+      "default_gate": "G_NORTH",
+      "level": "1F",
+      "status": "UNVERIFIED",
+      "evidence_ref": "PROJECT-HANDOFF"
+    },
+    {
+      "zone_id": "Z06",
+      "pop": 750,
+      "default_gate": "G_NORTH",
+      "level": "1F",
+      "status": "UNVERIFIED",
+      "evidence_ref": "PROJECT-HANDOFF"
+    },
+    {
+      "zone_id": "Z07",
+      "pop": 700,
+      "default_gate": "G_SOUTH",
+      "level": "1F",
+      "status": "UNVERIFIED",
+      "evidence_ref": "PROJECT-HANDOFF"
+    },
+    {
+      "zone_id": "Z08",
+      "pop": 750,
+      "default_gate": "G_SOUTH",
+      "level": "1F",
+      "status": "UNVERIFIED",
+      "evidence_ref": "PROJECT-HANDOFF"
+    },
+    {
+      "zone_id": "Z09",
+      "pop": 700,
+      "default_gate": "G_NORTH",
+      "level": "1F",
+      "status": "UNVERIFIED",
+      "evidence_ref": "PROJECT-HANDOFF"
+    },
+    {
+      "zone_id": "Z10",
+      "pop": 550,
+      "default_gate": "G_INNER_1",
+      "level": "1F",
+      "status": "UNVERIFIED",
+      "evidence_ref": "PROJECT-HANDOFF"
+    },
+    {
+      "zone_id": "Z11",
+      "pop": 600,
+      "default_gate": "G_NORTH",
+      "level": "2F",
+      "status": "UNVERIFIED",
+      "evidence_ref": "PROJECT-HANDOFF"
+    },
+    {
+      "zone_id": "Z12",
+      "pop": 600,
+      "default_gate": "G_NORTH",
+      "level": "2F",
+      "status": "UNVERIFIED",
+      "evidence_ref": "PROJECT-HANDOFF"
+    },
+    {
+      "zone_id": "Z13",
+      "pop": 600,
+      "default_gate": "G_SOUTH",
+      "level": "2F",
+      "status": "UNVERIFIED",
+      "evidence_ref": "PROJECT-HANDOFF"
+    },
+    {
+      "zone_id": "Z14",
+      "pop": 600,
+      "default_gate": "G_SOUTH",
+      "level": "2F",
+      "status": "UNVERIFIED",
+      "evidence_ref": "PROJECT-HANDOFF"
+    },
+    {
+      "zone_id": "Z15",
+      "pop": 600,
+      "default_gate": "G_NORTH",
+      "level": "2F",
+      "status": "UNVERIFIED",
+      "evidence_ref": "PROJECT-HANDOFF"
+    },
+    {
+      "zone_id": "Z16",
+      "pop": 600,
+      "default_gate": "G_INNER_1",
+      "level": "2F",
+      "status": "UNVERIFIED",
+      "evidence_ref": "PROJECT-HANDOFF"
+    }
+  ],
+  "gates": [
+    {
+      "gate_id": "G_NORTH",
+      "capacity_persons_per_s": 3.6,
+      "width_m": 3.0,
+      "flow_per_m_s": 1.2,
+      "status": "UNVERIFIED",
+      "evidence_ref": "D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_edge_id": "IND_GATE_G_NORTH_F"
+    },
+    {
+      "gate_id": "G_SOUTH",
+      "capacity_persons_per_s": 3.6,
+      "width_m": 3.0,
+      "flow_per_m_s": 1.2,
+      "status": "UNVERIFIED",
+      "evidence_ref": "D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_edge_id": "IND_GATE_G_SOUTH_F"
+    },
+    {
+      "gate_id": "G_INNER_1",
+      "capacity_persons_per_s": 3.6,
+      "width_m": 3.0,
+      "flow_per_m_s": 1.2,
+      "status": "UNVERIFIED",
+      "evidence_ref": "D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_edge_id": "IND_GATE_G_INNER_1_F"
+    },
+    {
+      "gate_id": "G_INNER_2",
+      "capacity_persons_per_s": 3.6,
+      "width_m": 3.0,
+      "flow_per_m_s": 1.2,
+      "status": "UNVERIFIED",
+      "evidence_ref": "D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_edge_id": "IND_GATE_G_INNER_2_F"
+    }
+  ],
+  "sinks": [
+    {
+      "sink_id": "PENDING_METRO",
+      "type": "metro",
+      "capacity": 1200,
+      "service_rate": 4.0,
+      "batch_size": 1200.0,
+      "headway": 300.0,
+      "status": "UNVERIFIED",
+      "evidence_ref": "PROJECT-G1;C4-TRANSIT-20261107;OSM-OUTDOOR-20261213;node/9401734903;D026;docs/evidence/C4/C4_场外汇点接入候选_20261214.csv"
+    },
+    {
+      "sink_id": "PENDING_BUS",
+      "type": "bus",
+      "capacity": 80,
+      "service_rate": 0.13333333,
+      "batch_size": 40.0,
+      "headway": 300.0,
+      "status": "UNVERIFIED",
+      "evidence_ref": "C4-TRANSIT-20261107;OSM-OUTDOOR-20261213;node/14336973975;D026;docs/evidence/C4/C4_场外汇点接入候选_20261214.csv"
+    },
+    {
+      "sink_id": "PENDING_TAXI",
+      "type": "taxi",
+      "capacity": 3,
+      "service_rate": 0.025,
+      "batch_size": 1.5,
+      "headway": 60.0,
+      "status": "UNVERIFIED",
+      "evidence_ref": "PROJECT-G1;C4;D026;docs/evidence/C4/C4_场外汇点接入候选_20261214.csv"
+    },
+    {
+      "sink_id": "PENDING_LODGING",
+      "type": "lodging",
+      "capacity": 20,
+      "service_rate": 0.01666667,
+      "batch_size": null,
+      "headway": null,
+      "status": "UNVERIFIED",
+      "evidence_ref": "PROJECT-G1;C5;D017;D026;docs/evidence/C4/C4_场外汇点接入候选_20261214.csv"
+    },
+    {
+      "sink_id": "PENDING_WALK_HOME",
+      "type": "walk_home",
+      "capacity": 144,
+      "service_rate": 2.4,
+      "batch_size": null,
+      "headway": null,
+      "status": "UNVERIFIED",
+      "evidence_ref": "PROJECT-G1;D017;D026;docs/evidence/C4/C4_场外汇点接入候选_20261214.csv"
+    }
+  ],
+  "zone_gate_walktimes": [
+    {
+      "zone_id": "Z01",
+      "gate_id": "G_INNER_1",
+      "walk_time_s": 173.196,
+      "distance_m": 232.082,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z01",
+      "gate_id": "G_INNER_2",
+      "walk_time_s": 292.076,
+      "distance_m": 391.382,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z01",
+      "gate_id": "G_NORTH",
+      "walk_time_s": 109.246,
+      "distance_m": 146.39,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z01",
+      "gate_id": "G_SOUTH",
+      "walk_time_s": 231.563,
+      "distance_m": 310.294,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z02",
+      "gate_id": "G_INNER_1",
+      "walk_time_s": 110.087,
+      "distance_m": 147.516,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z02",
+      "gate_id": "G_INNER_2",
+      "walk_time_s": 111.119,
+      "distance_m": 148.9,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z02",
+      "gate_id": "G_NORTH",
+      "walk_time_s": 284.16,
+      "distance_m": 380.775,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z02",
+      "gate_id": "G_SOUTH",
+      "walk_time_s": 50.606,
+      "distance_m": 67.812,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z03",
+      "gate_id": "G_INNER_1",
+      "walk_time_s": 32.863,
+      "distance_m": 44.036,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z03",
+      "gate_id": "G_INNER_2",
+      "walk_time_s": 151.743,
+      "distance_m": 203.336,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z03",
+      "gate_id": "G_NORTH",
+      "walk_time_s": 206.937,
+      "distance_m": 277.295,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z03",
+      "gate_id": "G_SOUTH",
+      "walk_time_s": 91.23,
+      "distance_m": 122.248,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z04",
+      "gate_id": "G_INNER_1",
+      "walk_time_s": 152.316,
+      "distance_m": 204.103,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z04",
+      "gate_id": "G_INNER_2",
+      "walk_time_s": 32.975,
+      "distance_m": 44.187,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z04",
+      "gate_id": "G_NORTH",
+      "walk_time_s": 209.289,
+      "distance_m": 280.447,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z04",
+      "gate_id": "G_SOUTH",
+      "walk_time_s": 92.835,
+      "distance_m": 124.399,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z05",
+      "gate_id": "G_INNER_1",
+      "walk_time_s": 199.391,
+      "distance_m": 267.184,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z05",
+      "gate_id": "G_INNER_2",
+      "walk_time_s": 201.171,
+      "distance_m": 269.569,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z05",
+      "gate_id": "G_NORTH",
+      "walk_time_s": 44.446,
+      "distance_m": 59.557,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z05",
+      "gate_id": "G_SOUTH",
+      "walk_time_s": 257.758,
+      "distance_m": 345.396,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z06",
+      "gate_id": "G_INNER_1",
+      "walk_time_s": 203.734,
+      "distance_m": 273.003,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z06",
+      "gate_id": "G_INNER_2",
+      "walk_time_s": 84.393,
+      "distance_m": 113.087,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z06",
+      "gate_id": "G_NORTH",
+      "walk_time_s": 153.831,
+      "distance_m": 206.133,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z06",
+      "gate_id": "G_SOUTH",
+      "walk_time_s": 144.253,
+      "distance_m": 193.299,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z07",
+      "gate_id": "G_INNER_1",
+      "walk_time_s": 93.763,
+      "distance_m": 125.642,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z07",
+      "gate_id": "G_INNER_2",
+      "walk_time_s": 94.796,
+      "distance_m": 127.026,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z07",
+      "gate_id": "G_NORTH",
+      "walk_time_s": 267.837,
+      "distance_m": 358.901,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z07",
+      "gate_id": "G_SOUTH",
+      "walk_time_s": 34.282,
+      "distance_m": 45.938,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z08",
+      "gate_id": "G_INNER_1",
+      "walk_time_s": 83.543,
+      "distance_m": 111.947,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z08",
+      "gate_id": "G_INNER_2",
+      "walk_time_s": 202.423,
+      "distance_m": 271.247,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z08",
+      "gate_id": "G_NORTH",
+      "walk_time_s": 152.916,
+      "distance_m": 204.908,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z08",
+      "gate_id": "G_SOUTH",
+      "walk_time_s": 141.91,
+      "distance_m": 190.159,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z09",
+      "gate_id": "G_INNER_1",
+      "walk_time_s": 215.082,
+      "distance_m": 288.21,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z09",
+      "gate_id": "G_INNER_2",
+      "walk_time_s": 216.862,
+      "distance_m": 290.595,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z09",
+      "gate_id": "G_NORTH",
+      "walk_time_s": 60.137,
+      "distance_m": 80.583,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z09",
+      "gate_id": "G_SOUTH",
+      "walk_time_s": 273.449,
+      "distance_m": 366.422,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z10",
+      "gate_id": "G_INNER_1",
+      "walk_time_s": 47.834,
+      "distance_m": 64.098,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z10",
+      "gate_id": "G_INNER_2",
+      "walk_time_s": 166.715,
+      "distance_m": 223.398,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z10",
+      "gate_id": "G_NORTH",
+      "walk_time_s": 221.908,
+      "distance_m": 297.357,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z10",
+      "gate_id": "G_SOUTH",
+      "walk_time_s": 106.201,
+      "distance_m": 142.31,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z11",
+      "gate_id": "G_INNER_1",
+      "walk_time_s": 276.186,
+      "distance_m": 370.089,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z11",
+      "gate_id": "G_INNER_2",
+      "walk_time_s": 157.164,
+      "distance_m": 210.6,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z11",
+      "gate_id": "G_NORTH",
+      "walk_time_s": 91.561,
+      "distance_m": 122.692,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z11",
+      "gate_id": "G_SOUTH",
+      "walk_time_s": 217.024,
+      "distance_m": 290.812,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z12",
+      "gate_id": "G_INNER_1",
+      "walk_time_s": 231.042,
+      "distance_m": 309.596,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z12",
+      "gate_id": "G_INNER_2",
+      "walk_time_s": 111.701,
+      "distance_m": 149.68,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z12",
+      "gate_id": "G_NORTH",
+      "walk_time_s": 158.601,
+      "distance_m": 212.526,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z12",
+      "gate_id": "G_SOUTH",
+      "walk_time_s": 171.561,
+      "distance_m": 229.892,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z13",
+      "gate_id": "G_INNER_1",
+      "walk_time_s": 185.154,
+      "distance_m": 248.107,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z13",
+      "gate_id": "G_INNER_2",
+      "walk_time_s": 171.958,
+      "distance_m": 230.424,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z13",
+      "gate_id": "G_NORTH",
+      "walk_time_s": 218.858,
+      "distance_m": 293.27,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z13",
+      "gate_id": "G_SOUTH",
+      "walk_time_s": 125.674,
+      "distance_m": 168.403,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z14",
+      "gate_id": "G_INNER_1",
+      "walk_time_s": 111.038,
+      "distance_m": 148.791,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z14",
+      "gate_id": "G_INNER_2",
+      "walk_time_s": 229.919,
+      "distance_m": 308.091,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z14",
+      "gate_id": "G_NORTH",
+      "walk_time_s": 157.819,
+      "distance_m": 211.477,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z14",
+      "gate_id": "G_SOUTH",
+      "walk_time_s": 169.405,
+      "distance_m": 227.003,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z15",
+      "gate_id": "G_INNER_1",
+      "walk_time_s": 169.603,
+      "distance_m": 227.268,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z15",
+      "gate_id": "G_INNER_2",
+      "walk_time_s": 288.484,
+      "distance_m": 386.568,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z15",
+      "gate_id": "G_NORTH",
+      "walk_time_s": 104.901,
+      "distance_m": 140.568,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z15",
+      "gate_id": "G_SOUTH",
+      "walk_time_s": 227.97,
+      "distance_m": 305.48,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z16",
+      "gate_id": "G_INNER_1",
+      "walk_time_s": 293.173,
+      "distance_m": 392.852,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z16",
+      "gate_id": "G_INNER_2",
+      "walk_time_s": 174.151,
+      "distance_m": 233.363,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z16",
+      "gate_id": "G_NORTH",
+      "walk_time_s": 108.549,
+      "distance_m": 145.455,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    },
+    {
+      "zone_id": "Z16",
+      "gate_id": "G_SOUTH",
+      "walk_time_s": 234.011,
+      "distance_m": 313.575,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED",
+      "evidence_ref": "PROJECT-G1;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C1-USER-MAP-20261213;A-WIDTH;D026;OSM-OUTDOOR-20261213;way/692771164;CITIC-2F;CITIC-4F;docs/evidence/C2/C2_王红军论文图版核查_20261214.md;C2-DXH-20260504;C2-CONCERT-20261120",
+      "source_file": "data/processed/gate_walktimes.csv"
+    }
+  ],
+  "gate_sink_walktimes": [
+    {
+      "gate_id": "G_INNER_1",
+      "sink_id": "PENDING_BUS",
+      "walk_time_s": 221.50692985074622,
+      "distance_m": 296.819286,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED_F5_G2",
+      "route_edge_ids": [
+        "IND_GATE_G_INNER_1_F",
+        "IND_PLAZA_G_INNER_1_F",
+        "OSM_W936347796_2_R",
+        "OSM_W936347796_1_R",
+        "OSM_W936347797_1_R",
+        "ACCESS_PENDING_BUS_F"
+      ],
+      "evidence_ref": "graph.json:1d23e85cd3c8;M3_G2_F5_DERIVED;M1_F5_FORMAL_PENDING",
+      "source_file": "M3 G2 derived from data/processed/graph.json"
+    },
+    {
+      "gate_id": "G_INNER_1",
+      "sink_id": "PENDING_LODGING",
+      "walk_time_s": 625.322028358209,
+      "distance_m": 837.931518,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED_F5_G2",
+      "route_edge_ids": [
+        "IND_GATE_G_INNER_1_F",
+        "IND_PLAZA_G_INNER_1_F",
+        "OSM_W936347796_2_R",
+        "OSM_W1316908360_1_F",
+        "OSM_W1316908362_1_R",
+        "OSM_W936347797_3_F",
+        "OSM_W936347797_4_F",
+        "OSM_W300389370_1_R",
+        "OSM_W1574060932_1_R",
+        "OSM_W881017364_2_R",
+        "ACCESS_PENDING_LODGING_F"
+      ],
+      "evidence_ref": "graph.json:1d23e85cd3c8;M3_G2_F5_DERIVED;M1_F5_FORMAL_PENDING",
+      "source_file": "M3 G2 derived from data/processed/graph.json"
+    },
+    {
+      "gate_id": "G_INNER_1",
+      "sink_id": "PENDING_METRO",
+      "walk_time_s": 221.50692985074622,
+      "distance_m": 296.819286,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED_F5_G2",
+      "route_edge_ids": [
+        "IND_GATE_G_INNER_1_F",
+        "IND_PLAZA_G_INNER_1_F",
+        "OSM_W936347796_2_R",
+        "OSM_W936347796_1_R",
+        "OSM_W936347797_1_R",
+        "ACCESS_PENDING_METRO_F"
+      ],
+      "evidence_ref": "graph.json:1d23e85cd3c8;M3_G2_F5_DERIVED;M1_F5_FORMAL_PENDING",
+      "source_file": "M3 G2 derived from data/processed/graph.json"
+    },
+    {
+      "gate_id": "G_INNER_1",
+      "sink_id": "PENDING_TAXI",
+      "walk_time_s": 689.8000305970149,
+      "distance_m": 924.3320410000001,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED_F5_G2",
+      "route_edge_ids": [
+        "IND_GATE_G_INNER_1_F",
+        "IND_PLAZA_G_INNER_1_F",
+        "OSM_W936347796_3_F",
+        "OSM_W936347799_2_F",
+        "OSM_W936347799_3_F",
+        "OSM_W1317045653_1_F",
+        "OSM_W1317045652_1_F",
+        "OSM_W300389370_3_R",
+        "OSM_W1509766474_2_F",
+        "OSM_W1509766475_1_F",
+        "ACCESS_PENDING_TAXI_F"
+      ],
+      "evidence_ref": "graph.json:1d23e85cd3c8;M3_G2_F5_DERIVED;M1_F5_FORMAL_PENDING",
+      "source_file": "M3 G2 derived from data/processed/graph.json"
+    },
+    {
+      "gate_id": "G_INNER_1",
+      "sink_id": "PENDING_WALK_HOME",
+      "walk_time_s": 764.4388649253731,
+      "distance_m": 1024.3480789999999,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED_F5_G2",
+      "route_edge_ids": [
+        "IND_GATE_G_INNER_1_F",
+        "IND_PLAZA_G_INNER_1_F",
+        "OSM_W936347796_3_F",
+        "OSM_W936347796_4_F",
+        "OSM_W936347796_5_F",
+        "OSM_W635245718_5_R",
+        "OSM_W300389370_6_P1_F",
+        "ACCESS_PENDING_WALK_HOME_F"
+      ],
+      "evidence_ref": "graph.json:1d23e85cd3c8;M3_G2_F5_DERIVED;M1_F5_FORMAL_PENDING",
+      "source_file": "M3 G2 derived from data/processed/graph.json"
+    },
+    {
+      "gate_id": "G_INNER_2",
+      "sink_id": "PENDING_BUS",
+      "walk_time_s": 143.86054552238804,
+      "distance_m": 192.773131,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED_F5_G2",
+      "route_edge_ids": [
+        "IND_GATE_G_INNER_2_F",
+        "IND_PLAZA_G_INNER_2_F",
+        "OSM_W936347796_1_R",
+        "OSM_W936347797_1_R",
+        "ACCESS_PENDING_BUS_F"
+      ],
+      "evidence_ref": "graph.json:1d23e85cd3c8;M3_G2_F5_DERIVED;M1_F5_FORMAL_PENDING",
+      "source_file": "M3 G2 derived from data/processed/graph.json"
+    },
+    {
+      "gate_id": "G_INNER_2",
+      "sink_id": "PENDING_LODGING",
+      "walk_time_s": 547.6756440298508,
+      "distance_m": 733.885363,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED_F5_G2",
+      "route_edge_ids": [
+        "IND_GATE_G_INNER_2_F",
+        "IND_PLAZA_G_INNER_2_F",
+        "OSM_W1316908360_1_F",
+        "OSM_W1316908362_1_R",
+        "OSM_W936347797_3_F",
+        "OSM_W936347797_4_F",
+        "OSM_W300389370_1_R",
+        "OSM_W1574060932_1_R",
+        "OSM_W881017364_2_R",
+        "ACCESS_PENDING_LODGING_F"
+      ],
+      "evidence_ref": "graph.json:1d23e85cd3c8;M3_G2_F5_DERIVED;M1_F5_FORMAL_PENDING",
+      "source_file": "M3 G2 derived from data/processed/graph.json"
+    },
+    {
+      "gate_id": "G_INNER_2",
+      "sink_id": "PENDING_METRO",
+      "walk_time_s": 143.86054552238804,
+      "distance_m": 192.773131,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED_F5_G2",
+      "route_edge_ids": [
+        "IND_GATE_G_INNER_2_F",
+        "IND_PLAZA_G_INNER_2_F",
+        "OSM_W936347796_1_R",
+        "OSM_W936347797_1_R",
+        "ACCESS_PENDING_METRO_F"
+      ],
+      "evidence_ref": "graph.json:1d23e85cd3c8;M3_G2_F5_DERIVED;M1_F5_FORMAL_PENDING",
+      "source_file": "M3 G2 derived from data/processed/graph.json"
+    },
+    {
+      "gate_id": "G_INNER_2",
+      "sink_id": "PENDING_TAXI",
+      "walk_time_s": 694.5354932835821,
+      "distance_m": 930.677561,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED_F5_G2",
+      "route_edge_ids": [
+        "IND_GATE_G_INNER_2_F",
+        "IND_PLAZA_G_INNER_2_F",
+        "OSM_W1316908360_1_F",
+        "OSM_W1316908362_1_R",
+        "OSM_W936347797_3_F",
+        "OSM_W936347797_4_F",
+        "OSM_W300389370_2_F",
+        "OSM_W1509766474_2_F",
+        "OSM_W1509766475_1_F",
+        "ACCESS_PENDING_TAXI_F"
+      ],
+      "evidence_ref": "graph.json:1d23e85cd3c8;M3_G2_F5_DERIVED;M1_F5_FORMAL_PENDING",
+      "source_file": "M3 G2 derived from data/processed/graph.json"
+    },
+    {
+      "gate_id": "G_INNER_2",
+      "sink_id": "PENDING_WALK_HOME",
+      "walk_time_s": 789.1822641791043,
+      "distance_m": 1057.504234,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED_F5_G2",
+      "route_edge_ids": [
+        "IND_GATE_G_INNER_2_F",
+        "IND_PLAZA_G_INNER_2_F",
+        "OSM_W936347796_2_F",
+        "OSM_W936347796_3_F",
+        "OSM_W936347796_4_F",
+        "OSM_W936347796_5_F",
+        "OSM_W635245718_5_R",
+        "OSM_W300389370_6_P1_F",
+        "ACCESS_PENDING_WALK_HOME_F"
+      ],
+      "evidence_ref": "graph.json:1d23e85cd3c8;M3_G2_F5_DERIVED;M1_F5_FORMAL_PENDING",
+      "source_file": "M3 G2 derived from data/processed/graph.json"
+    },
+    {
+      "gate_id": "G_NORTH",
+      "sink_id": "PENDING_BUS",
+      "walk_time_s": 608.6600970149253,
+      "distance_m": 815.60453,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED_F5_G2",
+      "route_edge_ids": [
+        "IND_GATE_G_NORTH_F",
+        "IND_PLAZA_G_NORTH_F",
+        "OSM_W1509766474_1_F",
+        "OSM_W300389370_2_R",
+        "OSM_W936347797_4_R",
+        "OSM_W936347797_3_R",
+        "OSM_W936347797_2_R",
+        "OSM_W936347797_1_R",
+        "ACCESS_PENDING_BUS_F"
+      ],
+      "evidence_ref": "graph.json:1d23e85cd3c8;M3_G2_F5_DERIVED;M1_F5_FORMAL_PENDING",
+      "source_file": "M3 G2 derived from data/processed/graph.json"
+    },
+    {
+      "gate_id": "G_NORTH",
+      "sink_id": "PENDING_LODGING",
+      "walk_time_s": 423.23168432835814,
+      "distance_m": 567.130457,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED_F5_G2",
+      "route_edge_ids": [
+        "IND_GATE_G_NORTH_F",
+        "IND_PLAZA_G_NORTH_F",
+        "OSM_W1509766474_1_F",
+        "OSM_W300389370_2_R",
+        "OSM_W300389370_1_R",
+        "OSM_W1574060932_1_R",
+        "OSM_W881017364_2_R",
+        "ACCESS_PENDING_LODGING_F"
+      ],
+      "evidence_ref": "graph.json:1d23e85cd3c8;M3_G2_F5_DERIVED;M1_F5_FORMAL_PENDING",
+      "source_file": "M3 G2 derived from data/processed/graph.json"
+    },
+    {
+      "gate_id": "G_NORTH",
+      "sink_id": "PENDING_METRO",
+      "walk_time_s": 608.6600970149253,
+      "distance_m": 815.60453,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED_F5_G2",
+      "route_edge_ids": [
+        "IND_GATE_G_NORTH_F",
+        "IND_PLAZA_G_NORTH_F",
+        "OSM_W1509766474_1_F",
+        "OSM_W300389370_2_R",
+        "OSM_W936347797_4_R",
+        "OSM_W936347797_3_R",
+        "OSM_W936347797_2_R",
+        "OSM_W936347797_1_R",
+        "ACCESS_PENDING_METRO_F"
+      ],
+      "evidence_ref": "graph.json:1d23e85cd3c8;M3_G2_F5_DERIVED;M1_F5_FORMAL_PENDING",
+      "source_file": "M3 G2 derived from data/processed/graph.json"
+    },
+    {
+      "gate_id": "G_NORTH",
+      "sink_id": "PENDING_TAXI",
+      "walk_time_s": 171.8045052238806,
+      "distance_m": 230.21803699999998,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED_F5_G2",
+      "route_edge_ids": [
+        "IND_GATE_G_NORTH_F",
+        "IND_PLAZA_G_NORTH_F",
+        "OSM_W1509766474_1_F",
+        "OSM_W1509766474_2_F",
+        "OSM_W1509766475_1_F",
+        "ACCESS_PENDING_TAXI_F"
+      ],
+      "evidence_ref": "graph.json:1d23e85cd3c8;M3_G2_F5_DERIVED;M1_F5_FORMAL_PENDING",
+      "source_file": "M3 G2 derived from data/processed/graph.json"
+    },
+    {
+      "gate_id": "G_NORTH",
+      "sink_id": "PENDING_WALK_HOME",
+      "walk_time_s": 459.8208947761194,
+      "distance_m": 616.1599990000001,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED_F5_G2",
+      "route_edge_ids": [
+        "IND_GATE_G_NORTH_F",
+        "IND_PLAZA_G_NORTH_F",
+        "OSM_W1509766474_1_F",
+        "OSM_W300389370_3_F",
+        "OSM_W300389370_4_F",
+        "OSM_W300389370_5_F",
+        "OSM_W300389370_6_P1_F",
+        "ACCESS_PENDING_WALK_HOME_F"
+      ],
+      "evidence_ref": "graph.json:1d23e85cd3c8;M3_G2_F5_DERIVED;M1_F5_FORMAL_PENDING",
+      "source_file": "M3 G2 derived from data/processed/graph.json"
+    },
+    {
+      "gate_id": "G_SOUTH",
+      "sink_id": "PENDING_BUS",
+      "walk_time_s": 157.5554373134328,
+      "distance_m": 211.124286,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED_F5_G2",
+      "route_edge_ids": [
+        "IND_GATE_G_SOUTH_F",
+        "IND_PLAZA_G_SOUTH_F",
+        "OSM_W936347796_2_R",
+        "OSM_W936347796_1_R",
+        "OSM_W936347797_1_R",
+        "ACCESS_PENDING_BUS_F"
+      ],
+      "evidence_ref": "graph.json:1d23e85cd3c8;M3_G2_F5_DERIVED;M1_F5_FORMAL_PENDING",
+      "source_file": "M3 G2 derived from data/processed/graph.json"
+    },
+    {
+      "gate_id": "G_SOUTH",
+      "sink_id": "PENDING_LODGING",
+      "walk_time_s": 561.3705358208955,
+      "distance_m": 752.236518,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED_F5_G2",
+      "route_edge_ids": [
+        "IND_GATE_G_SOUTH_F",
+        "IND_PLAZA_G_SOUTH_F",
+        "OSM_W936347796_2_R",
+        "OSM_W1316908360_1_F",
+        "OSM_W1316908362_1_R",
+        "OSM_W936347797_3_F",
+        "OSM_W936347797_4_F",
+        "OSM_W300389370_1_R",
+        "OSM_W1574060932_1_R",
+        "OSM_W881017364_2_R",
+        "ACCESS_PENDING_LODGING_F"
+      ],
+      "evidence_ref": "graph.json:1d23e85cd3c8;M3_G2_F5_DERIVED;M1_F5_FORMAL_PENDING",
+      "source_file": "M3 G2 derived from data/processed/graph.json"
+    },
+    {
+      "gate_id": "G_SOUTH",
+      "sink_id": "PENDING_METRO",
+      "walk_time_s": 157.5554373134328,
+      "distance_m": 211.124286,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED_F5_G2",
+      "route_edge_ids": [
+        "IND_GATE_G_SOUTH_F",
+        "IND_PLAZA_G_SOUTH_F",
+        "OSM_W936347796_2_R",
+        "OSM_W936347796_1_R",
+        "OSM_W936347797_1_R",
+        "ACCESS_PENDING_METRO_F"
+      ],
+      "evidence_ref": "graph.json:1d23e85cd3c8;M3_G2_F5_DERIVED;M1_F5_FORMAL_PENDING",
+      "source_file": "M3 G2 derived from data/processed/graph.json"
+    },
+    {
+      "gate_id": "G_SOUTH",
+      "sink_id": "PENDING_TAXI",
+      "walk_time_s": 625.8485380597015,
+      "distance_m": 838.637041,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED_F5_G2",
+      "route_edge_ids": [
+        "IND_GATE_G_SOUTH_F",
+        "IND_PLAZA_G_SOUTH_F",
+        "OSM_W936347796_3_F",
+        "OSM_W936347799_2_F",
+        "OSM_W936347799_3_F",
+        "OSM_W1317045653_1_F",
+        "OSM_W1317045652_1_F",
+        "OSM_W300389370_3_R",
+        "OSM_W1509766474_2_F",
+        "OSM_W1509766475_1_F",
+        "ACCESS_PENDING_TAXI_F"
+      ],
+      "evidence_ref": "graph.json:1d23e85cd3c8;M3_G2_F5_DERIVED;M1_F5_FORMAL_PENDING",
+      "source_file": "M3 G2 derived from data/processed/graph.json"
+    },
+    {
+      "gate_id": "G_SOUTH",
+      "sink_id": "PENDING_WALK_HOME",
+      "walk_time_s": 700.4873723880596,
+      "distance_m": 938.6530789999999,
+      "reachable": true,
+      "status": "UNVERIFIED",
+      "calculation_status": "DERIVED_F5_G2",
+      "route_edge_ids": [
+        "IND_GATE_G_SOUTH_F",
+        "IND_PLAZA_G_SOUTH_F",
+        "OSM_W936347796_3_F",
+        "OSM_W936347796_4_F",
+        "OSM_W936347796_5_F",
+        "OSM_W635245718_5_R",
+        "OSM_W300389370_6_P1_F",
+        "ACCESS_PENDING_WALK_HOME_F"
+      ],
+      "evidence_ref": "graph.json:1d23e85cd3c8;M3_G2_F5_DERIVED;M1_F5_FORMAL_PENDING",
+      "source_file": "M3 G2 derived from data/processed/graph.json"
+    }
+  ],
+  "default_paths": [
+    {
+      "zone_id": "Z01",
+      "default_gate": "G_SOUTH",
+      "default_sink_id": "PENDING_METRO",
+      "default_mode": "metro",
+      "default_walk_time_s": 389.11843731343276,
+      "route_id": "R:Z01:G_SOUTH:metro",
+      "status": "UNVERIFIED",
+      "default_sink_source": "G2-M3-01",
+      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，R6 正式缺省"
+    },
+    {
+      "zone_id": "Z02",
+      "default_gate": "G_SOUTH",
+      "default_sink_id": "PENDING_METRO",
+      "default_mode": "metro",
+      "default_walk_time_s": 208.1614373134328,
+      "route_id": "R:Z02:G_SOUTH:metro",
+      "status": "UNVERIFIED",
+      "default_sink_source": "G2-M3-01",
+      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，R6 正式缺省"
+    },
+    {
+      "zone_id": "Z03",
+      "default_gate": "G_INNER_1",
+      "default_sink_id": "PENDING_METRO",
+      "default_mode": "metro",
+      "default_walk_time_s": 254.36992985074622,
+      "route_id": "R:Z03:G_INNER_1:metro",
+      "status": "UNVERIFIED",
+      "default_sink_source": "G2-M3-01",
+      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，R6 正式缺省"
+    },
+    {
+      "zone_id": "Z04",
+      "default_gate": "G_INNER_2",
+      "default_sink_id": "PENDING_METRO",
+      "default_mode": "metro",
+      "default_walk_time_s": 176.83554552238803,
+      "route_id": "R:Z04:G_INNER_2:metro",
+      "status": "UNVERIFIED",
+      "default_sink_source": "G2-M3-01",
+      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，R6 正式缺省"
+    },
+    {
+      "zone_id": "Z05",
+      "default_gate": "G_NORTH",
+      "default_sink_id": "PENDING_WALK_HOME",
+      "default_mode": "home",
+      "default_walk_time_s": 504.26689477611944,
+      "route_id": "R:Z05:G_NORTH:home",
+      "status": "UNVERIFIED",
+      "default_sink_source": "G2-M3-01",
+      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，R6 正式缺省"
+    },
+    {
+      "zone_id": "Z06",
+      "default_gate": "G_NORTH",
+      "default_sink_id": "PENDING_WALK_HOME",
+      "default_mode": "home",
+      "default_walk_time_s": 613.6518947761194,
+      "route_id": "R:Z06:G_NORTH:home",
+      "status": "UNVERIFIED",
+      "default_sink_source": "G2-M3-01",
+      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，R6 正式缺省"
+    },
+    {
+      "zone_id": "Z07",
+      "default_gate": "G_SOUTH",
+      "default_sink_id": "PENDING_METRO",
+      "default_mode": "metro",
+      "default_walk_time_s": 191.83743731343282,
+      "route_id": "R:Z07:G_SOUTH:metro",
+      "status": "UNVERIFIED",
+      "default_sink_source": "G2-M3-01",
+      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，R6 正式缺省"
+    },
+    {
+      "zone_id": "Z08",
+      "default_gate": "G_SOUTH",
+      "default_sink_id": "PENDING_METRO",
+      "default_mode": "metro",
+      "default_walk_time_s": 299.4654373134328,
+      "route_id": "R:Z08:G_SOUTH:metro",
+      "status": "UNVERIFIED",
+      "default_sink_source": "G2-M3-01",
+      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，R6 正式缺省"
+    },
+    {
+      "zone_id": "Z09",
+      "default_gate": "G_NORTH",
+      "default_sink_id": "PENDING_WALK_HOME",
+      "default_mode": "home",
+      "default_walk_time_s": 519.9578947761195,
+      "route_id": "R:Z09:G_NORTH:home",
+      "status": "UNVERIFIED",
+      "default_sink_source": "G2-M3-01",
+      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，R6 正式缺省"
+    },
+    {
+      "zone_id": "Z10",
+      "default_gate": "G_INNER_1",
+      "default_sink_id": "PENDING_METRO",
+      "default_mode": "metro",
+      "default_walk_time_s": 269.3409298507462,
+      "route_id": "R:Z10:G_INNER_1:metro",
+      "status": "UNVERIFIED",
+      "default_sink_source": "G2-M3-01",
+      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，R6 正式缺省"
+    },
+    {
+      "zone_id": "Z11",
+      "default_gate": "G_NORTH",
+      "default_sink_id": "PENDING_WALK_HOME",
+      "default_mode": "home",
+      "default_walk_time_s": 551.3818947761195,
+      "route_id": "R:Z11:G_NORTH:home",
+      "status": "UNVERIFIED",
+      "default_sink_source": "G2-M3-01",
+      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，R6 正式缺省"
+    },
+    {
+      "zone_id": "Z12",
+      "default_gate": "G_NORTH",
+      "default_sink_id": "PENDING_WALK_HOME",
+      "default_mode": "home",
+      "default_walk_time_s": 618.4218947761194,
+      "route_id": "R:Z12:G_NORTH:home",
+      "status": "UNVERIFIED",
+      "default_sink_source": "G2-M3-01",
+      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，R6 正式缺省"
+    },
+    {
+      "zone_id": "Z13",
+      "default_gate": "G_SOUTH",
+      "default_sink_id": "PENDING_METRO",
+      "default_mode": "metro",
+      "default_walk_time_s": 283.2294373134328,
+      "route_id": "R:Z13:G_SOUTH:metro",
+      "status": "UNVERIFIED",
+      "default_sink_source": "G2-M3-01",
+      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，R6 正式缺省"
+    },
+    {
+      "zone_id": "Z14",
+      "default_gate": "G_SOUTH",
+      "default_sink_id": "PENDING_METRO",
+      "default_mode": "metro",
+      "default_walk_time_s": 326.9604373134328,
+      "route_id": "R:Z14:G_SOUTH:metro",
+      "status": "UNVERIFIED",
+      "default_sink_source": "G2-M3-01",
+      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，R6 正式缺省"
+    },
+    {
+      "zone_id": "Z15",
+      "default_gate": "G_NORTH",
+      "default_sink_id": "PENDING_WALK_HOME",
+      "default_mode": "home",
+      "default_walk_time_s": 564.7218947761194,
+      "route_id": "R:Z15:G_NORTH:home",
+      "status": "UNVERIFIED",
+      "default_sink_source": "G2-M3-01",
+      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，R6 正式缺省"
+    },
+    {
+      "zone_id": "Z16",
+      "default_gate": "G_INNER_1",
+      "default_sink_id": "PENDING_METRO",
+      "default_mode": "metro",
+      "default_walk_time_s": 514.6799298507462,
+      "route_id": "R:Z16:G_INNER_1:metro",
+      "status": "UNVERIFIED",
+      "default_sink_source": "G2-M3-01",
+      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，R6 正式缺省"
+    }
+  ],
+  "coverage": [
+    {
+      "zone_id": "Z01",
+      "covered_pop": 0,
+      "cov_z": 0.0,
+      "c_z": 0.3,
+      "c0": 0.3,
+      "guide_point_id": null,
+      "status": "UNVERIFIED",
+      "source": "M3 coverage.py on data/processed/guide_points.csv"
+    },
+    {
+      "zone_id": "Z02",
+      "covered_pop": 0,
+      "cov_z": 0.0,
+      "c_z": 0.3,
+      "c0": 0.3,
+      "guide_point_id": null,
+      "status": "UNVERIFIED",
+      "source": "M3 coverage.py on data/processed/guide_points.csv"
+    },
+    {
+      "zone_id": "Z03",
+      "covered_pop": 0,
+      "cov_z": 0.0,
+      "c_z": 0.3,
+      "c0": 0.3,
+      "guide_point_id": null,
+      "status": "UNVERIFIED",
+      "source": "M3 coverage.py on data/processed/guide_points.csv"
+    },
+    {
+      "zone_id": "Z04",
+      "covered_pop": 0,
+      "cov_z": 0.0,
+      "c_z": 0.3,
+      "c0": 0.3,
+      "guide_point_id": null,
+      "status": "UNVERIFIED",
+      "source": "M3 coverage.py on data/processed/guide_points.csv"
+    },
+    {
+      "zone_id": "Z05",
+      "covered_pop": 0,
+      "cov_z": 0.0,
+      "c_z": 0.3,
+      "c0": 0.3,
+      "guide_point_id": null,
+      "status": "UNVERIFIED",
+      "source": "M3 coverage.py on data/processed/guide_points.csv"
+    },
+    {
+      "zone_id": "Z06",
+      "covered_pop": 0,
+      "cov_z": 0.0,
+      "c_z": 0.3,
+      "c0": 0.3,
+      "guide_point_id": null,
+      "status": "UNVERIFIED",
+      "source": "M3 coverage.py on data/processed/guide_points.csv"
+    },
+    {
+      "zone_id": "Z07",
+      "covered_pop": 0,
+      "cov_z": 0.0,
+      "c_z": 0.3,
+      "c0": 0.3,
+      "guide_point_id": null,
+      "status": "UNVERIFIED",
+      "source": "M3 coverage.py on data/processed/guide_points.csv"
+    },
+    {
+      "zone_id": "Z08",
+      "covered_pop": 0,
+      "cov_z": 0.0,
+      "c_z": 0.3,
+      "c0": 0.3,
+      "guide_point_id": null,
+      "status": "UNVERIFIED",
+      "source": "M3 coverage.py on data/processed/guide_points.csv"
+    },
+    {
+      "zone_id": "Z09",
+      "covered_pop": 0,
+      "cov_z": 0.0,
+      "c_z": 0.3,
+      "c0": 0.3,
+      "guide_point_id": null,
+      "status": "UNVERIFIED",
+      "source": "M3 coverage.py on data/processed/guide_points.csv"
+    },
+    {
+      "zone_id": "Z10",
+      "covered_pop": 0,
+      "cov_z": 0.0,
+      "c_z": 0.3,
+      "c0": 0.3,
+      "guide_point_id": null,
+      "status": "UNVERIFIED",
+      "source": "M3 coverage.py on data/processed/guide_points.csv"
+    },
+    {
+      "zone_id": "Z11",
+      "covered_pop": 0,
+      "cov_z": 0.0,
+      "c_z": 0.3,
+      "c0": 0.3,
+      "guide_point_id": null,
+      "status": "UNVERIFIED",
+      "source": "M3 coverage.py on data/processed/guide_points.csv"
+    },
+    {
+      "zone_id": "Z12",
+      "covered_pop": 0,
+      "cov_z": 0.0,
+      "c_z": 0.3,
+      "c0": 0.3,
+      "guide_point_id": null,
+      "status": "UNVERIFIED",
+      "source": "M3 coverage.py on data/processed/guide_points.csv"
+    },
+    {
+      "zone_id": "Z13",
+      "covered_pop": 0,
+      "cov_z": 0.0,
+      "c_z": 0.3,
+      "c0": 0.3,
+      "guide_point_id": null,
+      "status": "UNVERIFIED",
+      "source": "M3 coverage.py on data/processed/guide_points.csv"
+    },
+    {
+      "zone_id": "Z14",
+      "covered_pop": 0,
+      "cov_z": 0.0,
+      "c_z": 0.3,
+      "c0": 0.3,
+      "guide_point_id": null,
+      "status": "UNVERIFIED",
+      "source": "M3 coverage.py on data/processed/guide_points.csv"
+    },
+    {
+      "zone_id": "Z15",
+      "covered_pop": 0,
+      "cov_z": 0.0,
+      "c_z": 0.3,
+      "c0": 0.3,
+      "guide_point_id": null,
+      "status": "UNVERIFIED",
+      "source": "M3 coverage.py on data/processed/guide_points.csv"
+    },
+    {
+      "zone_id": "Z16",
+      "covered_pop": 0,
+      "cov_z": 0.0,
+      "c_z": 0.3,
+      "c0": 0.3,
+      "guide_point_id": null,
+      "status": "UNVERIFIED",
+      "source": "M3 coverage.py on data/processed/guide_points.csv"
+    }
+  ],
+  "sources": {
+    "graph.json": {
+      "sha256": "1d23e85cd3c87ff4524fabe82ed31dbaaa778ac7d846ea652e0b73c94102a372",
+      "nodes": 154,
+      "edges": 335
+    },
+    "zones.csv": {
+      "sha256": "845e74da2a58d01976be637f649d5608b75a17b4e9c4e06cb5d3c6b3b835411d",
+      "rows": 16
+    },
+    "sinks.csv": {
+      "sha256": "2138323ee6735b9381bc305b5915d224efe329c536a69f3e875729bbd3ac4121",
+      "rows": 5
+    },
+    "gate_walktimes.csv": {
+      "sha256": "85469d7d9c581754036bb54aa4252c751a8c9ddf4895a402b46200b0fa010007",
+      "rows": 64
+    },
+    "guide_points.csv": {
+      "sha256": "c3bf79c971c3128f58623e4a197534a672adf21652d178d0fa39e8d845ebc5b7",
+      "rows": 20
+    },
+    "config/config.yaml": {
+      "sha256": "c6eeff3752d6e9b429faf88a00277880223b8bb50a881fdcc83cf8e4901601b3"
+    },
+    "gate_sink_walktimes": {
+      "status": "M3_DERIVED_G2",
+      "rows": 20,
+      "reason": "M1 正式 F5 表未供；按 G2 联调从冻结图派生"
+    },
+    "default_paths": {
+      "status": "M3_G2_ASSUMPTION",
+      "rule": "G2-M3-01",
+      "reason": "M1 R6 默认汇点/完整 F5 待核"
+    }
+  },
+  "assumptions": [
+    {
+      "code": "G2-M3-01",
+      "field": "default_paths.default_sink_id",
+      "status": "UNVERIFIED",
+      "value": "最近且 service_rate*T≥1000 的汇点",
+      "impact": "默认路径分母；严格按契约最近汇点会落入低能力出租车/住宿并导致 LP 不可行"
+    },
+    {
+      "code": "G2-M3-02",
+      "field": "gate_sink_walktimes",
+      "status": "UNVERIFIED",
+      "value": "冻结图最短路 length/1.34",
+      "impact": "M1 正式 F5 待补；本表仅 G2 联调"
+    },
+    {
+      "code": "G2-M3-03",
+      "field": "clearance_time_s",
+      "status": "UNVERIFIED",
+      "value": 1800.0,
+      "impact": "G2 联调采用 1800 s；若按 900 s，Σ汇点能力不足，LP 不可行"
+    },
+    {
+      "code": "G2-M3-04",
+      "field": "coverage",
+      "status": "UNVERIFIED",
+      "value": "20 个候选点 30 m 覆盖",
+      "impact": "当前真实数据下 16 区质心均未被 30 m 覆盖，cov_z=0、c_z=0.3"
+    }
+  ],
+  "warnings": [
+    "F5 正式表缺失；gate_sink_walktimes 为 M3 G2 联调派生，status=UNVERIFIED",
+    "R6 默认汇点未供；default_sink 使用 G2-M3-01 假设",
+    "所有 M1 数据行保持 UNVERIFIED；不将派生值升级为 VERIFIED",
+    "clearance_time_s=1800 s 为 G2 联调假设；非 L0 冻结参数"
+  ]
+}
