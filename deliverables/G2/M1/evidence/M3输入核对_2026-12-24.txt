@@ -1,0 +1,29 @@
+M3 联调输入核对（2026-12-24）
+================================
+
+核对对象
+- PR #15 head: 2083cc1cb73e5301ca1c8b22a1e7efb92d21f834
+- 文件: deliverables/G2/M3/inputs/assign_inputs_S0.json
+- 文件 SHA-256: ec5b65df580c78d6db16c35b47af928da28e630a661605d911211ffad3a87c03
+- 顶层标识: format_version=g2-assign-input-1.0；input_id=G2-M3-S0-1d23e85c；scenario_id=S0；synthetic=false；data_status=unverified
+
+核对方法
+从 origin/pr-15 用 git show 读取该 JSON，与本地工作树 config/config.yaml 及 data/processed/ 五个源文件分别计算 SHA-256，并逐行比较 F4 的 64 个 (zone_id, gate_id) 键。
+
+源文件 SHA-256 对照（输入声明 = 本地默认数据）
+- config.yaml: c6eeff3752d6e9b429faf88a00277880223b8bb50a881fdcc83cf8e4901601b3 = 同
+- graph.json: 1d23e85cd3c87ff4524fabe82ed31dbaaa778ac7d846ea652e0b73c94102a372 = 同
+- zones.csv: 845e74da2a58d01976be637f649d5608b75a17b4e9c4e06cb5d3c6b3b835411d = 同
+- sinks.csv: 2138323ee6735b9381bc305b5915d224efe329c536a69f3e875729bbd3ac4121 = 同
+- gate_walktimes.csv: 85469d7d9c581754036bb54aa4252c751a8c9ddf4895a402b46200b0fa010007 = 同
+- guide_points.csv: c3bf79c971c3128f58623e4a197534a672adf21652d178d0fa39e8d845ebc5b7 = 同
+
+结构与数值
+- zones=16，gates=4，sinks=5
+- F4 gate_walktimes: 64 个键全部存在；walk_time_s、distance_m、reachable 与 data/processed/gate_walktimes.csv 逐行零差异
+- F5 gate_sink_walktimes: 20 行；reachable 全为 true；calculation_status=DERIVED_F5_G2；status=UNVERIFIED
+- default_paths: 16 行；status=UNVERIFIED；default_sink_source=G2-M3-01
+- clearance_time_s=1800（G2 联调假设，非 L0 冻结参数）
+
+M1 结论
+该文件可作为 M3 显式联调输入，不替代默认 data/processed/，不写入 data/derived/。M1 只确认其引用来源、结构及 UNVERIFIED 标注，不将 F5 派生值或 G2-M3-01 默认路径提升为已核数据；F5 正式表（R5）与 R6 默认路径不在 IC-GRAPH-01 v1.0 范围内。
