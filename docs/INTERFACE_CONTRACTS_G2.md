@@ -2,8 +2,8 @@
 
 | 项 | 内容 |
 |---|---|
-| 版本 | **G2-REG-v0.5（2026-12-24 更新）** |
-| 最近更新 | 2026-12-24：M1 PR #14 合并入 main（合并提交 `74c1077`）；IC-GRAPH-01 v1.0 送审稿与数据字典 v1.1 已入 main，M2 已确认，仍待 M3 确认与 L0 冻结 |
+| 版本 | **G2-REG-v0.6（2026-12-24 更新）** |
+| 最近更新 | 2026-12-24：PR #14 合并入 main（`74c1077`）；PR #16 合并入 main（`859773a`）；IC-GRAPH-01 v1.0、数据字典 v1.1 与 M2 消费方确认均已入 main；仍待 M3 确认与 L0 冻结 |
 | 维护人 | L0 组长（唯一可写人） |
 | 与 G1 的关系 | G1 冻结快照为 `docs/INTERFACE_CONTRACTS.md`（SHA-256 `f33182353bda7aacef6b7aa1dc3cee12629d5739a4e1374b39525f8a58c4f41c`，在 `frozen/G1/SHA256SUMS.txt` 内）；**该文件的冻结字面不得再改**。本文件是 G2 续册，承载 G2 的契约状态、冻结审计与变更登记，不改变 G1 快照。 |
 | 适用 | G2 内核打通期至结项；G2 结束时 IC-GRAPH-01、IC-RESULTS-01 必须冻结为 v1.0（IC-ASSIGN-01 已冻结）。 |
@@ -101,5 +101,6 @@
 - 2026-12-23 M2 消费方确认：PR #16 / `d5ba878` 的 `deliverables/G2/M2/IC-GRAPH-01_M2.md` 明确“可按此开工”，绑定 `edebf04` 的同一对摘要；L0 核对有效。M3 仍未确认，IC-GRAPH-01 不冻结。
 - 2026-12-23 M2 评审附注：G1 `docs/kernel_api.md` §6 未写 `hazard_radius` 80 m 上限，M2 代码按冻结配置 `incident.max_radius_m=80` 实现并已测试；要求在 IC-RESULTS-01 v1.0 正文对齐。该事项不阻塞 IC-GRAPH-01 的 M2 确认。
 - 2026-12-24：L0 合并 M1 PR #14（合并提交 `74c1077`），M1 的 G2 阶段数据复核包及 IC-GRAPH-01 v1.0 送审稿、数据字典 v1.1 已入 main。合并后 `g2_m1.py` exit 0，工作树/归档 151/151，exceptions 均为 `[]`。**合并不使契约冻结**；仍待 M3 确认后由 L0 批准登记。
+- 2026-12-24：PR #16 已合并（merge commit `859773ad047621b8dc1d5b36fbee3614b5119dfd`），`deliverables/G2/M2/IC-GRAPH-01_M2.md` 消费方确认已入 main；M2 的 W1–W3 代码/测试亦入 main。合并后 L0 现场 36/36、全量 159 passed、`review_graph.py` exit 0、`g2_m1.py` exit 0。**IC-GRAPH-01 仍不冻结，待 M3 确认。**
 
 *本续册由 L0 维护；成员可在 PR 中追加本人确认行，不得改写 L0 既有行。*
