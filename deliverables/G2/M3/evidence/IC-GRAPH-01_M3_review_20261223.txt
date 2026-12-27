@@ -28,8 +28,17 @@ IC-GRAPH-01 v1.0 消费方 M3 评审事实核对（2026-12-23）
 
 5) 范围核对：
    M3 读取的 F4/guide_points/区/门/汇点键在本稿有定义；
-   本稿字典未定义 gate_sink_walktimes（F5）与 default_paths（R6）；
-   M3 的 G2 联调派生 F5 与 G2-M3-01 默认汇点仅作为 UNVERIFIED 联调输入。
+   本稿字典未定义 gate_sink_walktimes（F5/R5）与 default_paths（F6/R6）；
+   M3 的 G2 联调派生 F5 与 G2-M3-01 默认汇点仅作为 UNVERIFIED/DEGRADED 联调输入。
 
-结论：M3 可按 IC-GRAPH-01 v1.0 已定义范围开工；F5/R6 未包含在本稿冻结范围。
+结论：M3 可按 IC-GRAPH-01 v1.0 已定义范围开工；F5/R5、F6/R6 未包含在本稿冻结范围。
 签字：邓佩  2026-12-23
+
+2026-12-27 L0 边界确认：
+  IC-GRAPH-01 v1.0(edebf04) 只定义图/节点/边/zones/zones_mapping/sinks/F4/guide_points；
+  F5/R5 gate_sink_walktimes.csv 与 F6/R6 default_paths.csv 属于 IC-ASSIGN-01 v1.0；
+  字段定义已冻结，R5/R6 数据供给/取证未关闭；
+  L0 不将 M3 G2 派生 F5/默认汇点纳入 IC-GRAPH 冻结；保留 UNVERIFIED/DEGRADED 并单独登记；
+  若未来纳入 IC-GRAPH，需补字段表/改正文/重新送审，edebf04 摘要对失效。
+  登记：deliverables/G2/M3/G2_联调派生输入登记_20261227.md
+  补记：邓佩 2026-12-27

@@ -4,7 +4,7 @@
   "scenario_id": "S0",
   "synthetic": false,
   "data_status": "unverified",
-  "created_at": "2026-12-22T23:25:00+08:00",
+  "created_at": "2026-12-27T22:21:32+08:00",
   "config_hash": "c6eeff3752d6e9b429faf88a00277880223b8bb50a881fdcc83cf8e4901601b3",
   "graph_hash": "1d23e85cd3c87ff4524fabe82ed31dbaaa778ac7d846ea652e0b73c94102a372",
   "clearance_time_s": 1800.0,
@@ -945,6 +945,9 @@
       "reachable": true,
       "status": "UNVERIFIED",
       "calculation_status": "DERIVED_F5_G2",
+      "degraded": true,
+      "degradation_code": "DEGRADED_F5_G2",
+      "degradation": "IC-ASSIGN-01 F5/R5 gate_sink_walktimes.csv formal missing; M3 G2 derived only; not IC-GRAPH freeze",
       "route_edge_ids": [
         "IND_GATE_G_INNER_1_F",
         "IND_PLAZA_G_INNER_1_F",
@@ -964,6 +967,9 @@
       "reachable": true,
       "status": "UNVERIFIED",
       "calculation_status": "DERIVED_F5_G2",
+      "degraded": true,
+      "degradation_code": "DEGRADED_F5_G2",
+      "degradation": "IC-ASSIGN-01 F5/R5 gate_sink_walktimes.csv formal missing; M3 G2 derived only; not IC-GRAPH freeze",
       "route_edge_ids": [
         "IND_GATE_G_INNER_1_F",
         "IND_PLAZA_G_INNER_1_F",
@@ -988,6 +994,9 @@
       "reachable": true,
       "status": "UNVERIFIED",
       "calculation_status": "DERIVED_F5_G2",
+      "degraded": true,
+      "degradation_code": "DEGRADED_F5_G2",
+      "degradation": "IC-ASSIGN-01 F5/R5 gate_sink_walktimes.csv formal missing; M3 G2 derived only; not IC-GRAPH freeze",
       "route_edge_ids": [
         "IND_GATE_G_INNER_1_F",
         "IND_PLAZA_G_INNER_1_F",
@@ -1007,6 +1016,9 @@
       "reachable": true,
       "status": "UNVERIFIED",
       "calculation_status": "DERIVED_F5_G2",
+      "degraded": true,
+      "degradation_code": "DEGRADED_F5_G2",
+      "degradation": "IC-ASSIGN-01 F5/R5 gate_sink_walktimes.csv formal missing; M3 G2 derived only; not IC-GRAPH freeze",
       "route_edge_ids": [
         "IND_GATE_G_INNER_1_F",
         "IND_PLAZA_G_INNER_1_F",
@@ -1031,6 +1043,9 @@
       "reachable": true,
       "status": "UNVERIFIED",
       "calculation_status": "DERIVED_F5_G2",
+      "degraded": true,
+      "degradation_code": "DEGRADED_F5_G2",
+      "degradation": "IC-ASSIGN-01 F5/R5 gate_sink_walktimes.csv formal missing; M3 G2 derived only; not IC-GRAPH freeze",
       "route_edge_ids": [
         "IND_GATE_G_INNER_1_F",
         "IND_PLAZA_G_INNER_1_F",
@@ -1052,6 +1067,9 @@
       "reachable": true,
       "status": "UNVERIFIED",
       "calculation_status": "DERIVED_F5_G2",
+      "degraded": true,
+      "degradation_code": "DEGRADED_F5_G2",
+      "degradation": "IC-ASSIGN-01 F5/R5 gate_sink_walktimes.csv formal missing; M3 G2 derived only; not IC-GRAPH freeze",
       "route_edge_ids": [
         "IND_GATE_G_INNER_2_F",
         "IND_PLAZA_G_INNER_2_F",
@@ -1070,6 +1088,9 @@
       "reachable": true,
       "status": "UNVERIFIED",
       "calculation_status": "DERIVED_F5_G2",
+      "degraded": true,
+      "degradation_code": "DEGRADED_F5_G2",
+      "degradation": "IC-ASSIGN-01 F5/R5 gate_sink_walktimes.csv formal missing; M3 G2 derived only; not IC-GRAPH freeze",
       "route_edge_ids": [
         "IND_GATE_G_INNER_2_F",
         "IND_PLAZA_G_INNER_2_F",
@@ -1093,6 +1114,9 @@
       "reachable": true,
       "status": "UNVERIFIED",
       "calculation_status": "DERIVED_F5_G2",
+      "degraded": true,
+      "degradation_code": "DEGRADED_F5_G2",
+      "degradation": "IC-ASSIGN-01 F5/R5 gate_sink_walktimes.csv formal missing; M3 G2 derived only; not IC-GRAPH freeze",
       "route_edge_ids": [
         "IND_GATE_G_INNER_2_F",
         "IND_PLAZA_G_INNER_2_F",
@@ -1111,6 +1135,9 @@
       "reachable": true,
       "status": "UNVERIFIED",
       "calculation_status": "DERIVED_F5_G2",
+      "degraded": true,
+      "degradation_code": "DEGRADED_F5_G2",
+      "degradation": "IC-ASSIGN-01 F5/R5 gate_sink_walktimes.csv formal missing; M3 G2 derived only; not IC-GRAPH freeze",
       "route_edge_ids": [
         "IND_GATE_G_INNER_2_F",
         "IND_PLAZA_G_INNER_2_F",
@@ -1134,6 +1161,9 @@
       "reachable": true,
       "status": "UNVERIFIED",
       "calculation_status": "DERIVED_F5_G2",
+      "degraded": true,
+      "degradation_code": "DEGRADED_F5_G2",
+      "degradation": "IC-ASSIGN-01 F5/R5 gate_sink_walktimes.csv formal missing; M3 G2 derived only; not IC-GRAPH freeze",
       "route_edge_ids": [
         "IND_GATE_G_INNER_2_F",
         "IND_PLAZA_G_INNER_2_F",
@@ -1156,6 +1186,9 @@
       "reachable": true,
       "status": "UNVERIFIED",
       "calculation_status": "DERIVED_F5_G2",
+      "degraded": true,
+      "degradation_code": "DEGRADED_F5_G2",
+      "degradation": "IC-ASSIGN-01 F5/R5 gate_sink_walktimes.csv formal missing; M3 G2 derived only; not IC-GRAPH freeze",
       "route_edge_ids": [
         "IND_GATE_G_NORTH_F",
         "IND_PLAZA_G_NORTH_F",
@@ -1178,6 +1211,9 @@
       "reachable": true,
       "status": "UNVERIFIED",
       "calculation_status": "DERIVED_F5_G2",
+      "degraded": true,
+      "degradation_code": "DEGRADED_F5_G2",
+      "degradation": "IC-ASSIGN-01 F5/R5 gate_sink_walktimes.csv formal missing; M3 G2 derived only; not IC-GRAPH freeze",
       "route_edge_ids": [
         "IND_GATE_G_NORTH_F",
         "IND_PLAZA_G_NORTH_F",
@@ -1199,6 +1235,9 @@
       "reachable": true,
       "status": "UNVERIFIED",
       "calculation_status": "DERIVED_F5_G2",
+      "degraded": true,
+      "degradation_code": "DEGRADED_F5_G2",
+      "degradation": "IC-ASSIGN-01 F5/R5 gate_sink_walktimes.csv formal missing; M3 G2 derived only; not IC-GRAPH freeze",
       "route_edge_ids": [
         "IND_GATE_G_NORTH_F",
         "IND_PLAZA_G_NORTH_F",
@@ -1221,6 +1260,9 @@
       "reachable": true,
       "status": "UNVERIFIED",
       "calculation_status": "DERIVED_F5_G2",
+      "degraded": true,
+      "degradation_code": "DEGRADED_F5_G2",
+      "degradation": "IC-ASSIGN-01 F5/R5 gate_sink_walktimes.csv formal missing; M3 G2 derived only; not IC-GRAPH freeze",
       "route_edge_ids": [
         "IND_GATE_G_NORTH_F",
         "IND_PLAZA_G_NORTH_F",
@@ -1240,6 +1282,9 @@
       "reachable": true,
       "status": "UNVERIFIED",
       "calculation_status": "DERIVED_F5_G2",
+      "degraded": true,
+      "degradation_code": "DEGRADED_F5_G2",
+      "degradation": "IC-ASSIGN-01 F5/R5 gate_sink_walktimes.csv formal missing; M3 G2 derived only; not IC-GRAPH freeze",
       "route_edge_ids": [
         "IND_GATE_G_NORTH_F",
         "IND_PLAZA_G_NORTH_F",
@@ -1261,6 +1306,9 @@
       "reachable": true,
       "status": "UNVERIFIED",
       "calculation_status": "DERIVED_F5_G2",
+      "degraded": true,
+      "degradation_code": "DEGRADED_F5_G2",
+      "degradation": "IC-ASSIGN-01 F5/R5 gate_sink_walktimes.csv formal missing; M3 G2 derived only; not IC-GRAPH freeze",
       "route_edge_ids": [
         "IND_GATE_G_SOUTH_F",
         "IND_PLAZA_G_SOUTH_F",
@@ -1280,6 +1328,9 @@
       "reachable": true,
       "status": "UNVERIFIED",
       "calculation_status": "DERIVED_F5_G2",
+      "degraded": true,
+      "degradation_code": "DEGRADED_F5_G2",
+      "degradation": "IC-ASSIGN-01 F5/R5 gate_sink_walktimes.csv formal missing; M3 G2 derived only; not IC-GRAPH freeze",
       "route_edge_ids": [
         "IND_GATE_G_SOUTH_F",
         "IND_PLAZA_G_SOUTH_F",
@@ -1304,6 +1355,9 @@
       "reachable": true,
       "status": "UNVERIFIED",
       "calculation_status": "DERIVED_F5_G2",
+      "degraded": true,
+      "degradation_code": "DEGRADED_F5_G2",
+      "degradation": "IC-ASSIGN-01 F5/R5 gate_sink_walktimes.csv formal missing; M3 G2 derived only; not IC-GRAPH freeze",
       "route_edge_ids": [
         "IND_GATE_G_SOUTH_F",
         "IND_PLAZA_G_SOUTH_F",
@@ -1323,6 +1377,9 @@
       "reachable": true,
       "status": "UNVERIFIED",
       "calculation_status": "DERIVED_F5_G2",
+      "degraded": true,
+      "degradation_code": "DEGRADED_F5_G2",
+      "degradation": "IC-ASSIGN-01 F5/R5 gate_sink_walktimes.csv formal missing; M3 G2 derived only; not IC-GRAPH freeze",
       "route_edge_ids": [
         "IND_GATE_G_SOUTH_F",
         "IND_PLAZA_G_SOUTH_F",
@@ -1347,6 +1404,9 @@
       "reachable": true,
       "status": "UNVERIFIED",
       "calculation_status": "DERIVED_F5_G2",
+      "degraded": true,
+      "degradation_code": "DEGRADED_F5_G2",
+      "degradation": "IC-ASSIGN-01 F5/R5 gate_sink_walktimes.csv formal missing; M3 G2 derived only; not IC-GRAPH freeze",
       "route_edge_ids": [
         "IND_GATE_G_SOUTH_F",
         "IND_PLAZA_G_SOUTH_F",
@@ -1371,7 +1431,10 @@
       "route_id": "R:Z01:G_SOUTH:metro",
       "status": "UNVERIFIED",
       "default_sink_source": "G2-M3-01",
-      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，R6 正式缺省"
+      "degraded": true,
+      "degradation_code": "DEGRADED_F6_G2_M3_01",
+      "degradation": "IC-ASSIGN-01 F6/R6 default_paths.csv missing; G2-M3-01 default sink assumption only; not IC-GRAPH freeze",
+      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，F6/R6 正式缺省"
     },
     {
       "zone_id": "Z02",
@@ -1382,7 +1445,10 @@
       "route_id": "R:Z02:G_SOUTH:metro",
       "status": "UNVERIFIED",
       "default_sink_source": "G2-M3-01",
-      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，R6 正式缺省"
+      "degraded": true,
+      "degradation_code": "DEGRADED_F6_G2_M3_01",
+      "degradation": "IC-ASSIGN-01 F6/R6 default_paths.csv missing; G2-M3-01 default sink assumption only; not IC-GRAPH freeze",
+      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，F6/R6 正式缺省"
     },
     {
       "zone_id": "Z03",
@@ -1393,7 +1459,10 @@
       "route_id": "R:Z03:G_INNER_1:metro",
       "status": "UNVERIFIED",
       "default_sink_source": "G2-M3-01",
-      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，R6 正式缺省"
+      "degraded": true,
+      "degradation_code": "DEGRADED_F6_G2_M3_01",
+      "degradation": "IC-ASSIGN-01 F6/R6 default_paths.csv missing; G2-M3-01 default sink assumption only; not IC-GRAPH freeze",
+      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，F6/R6 正式缺省"
     },
     {
       "zone_id": "Z04",
@@ -1404,7 +1473,10 @@
       "route_id": "R:Z04:G_INNER_2:metro",
       "status": "UNVERIFIED",
       "default_sink_source": "G2-M3-01",
-      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，R6 正式缺省"
+      "degraded": true,
+      "degradation_code": "DEGRADED_F6_G2_M3_01",
+      "degradation": "IC-ASSIGN-01 F6/R6 default_paths.csv missing; G2-M3-01 default sink assumption only; not IC-GRAPH freeze",
+      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，F6/R6 正式缺省"
     },
     {
       "zone_id": "Z05",
@@ -1415,7 +1487,10 @@
       "route_id": "R:Z05:G_NORTH:home",
       "status": "UNVERIFIED",
       "default_sink_source": "G2-M3-01",
-      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，R6 正式缺省"
+      "degraded": true,
+      "degradation_code": "DEGRADED_F6_G2_M3_01",
+      "degradation": "IC-ASSIGN-01 F6/R6 default_paths.csv missing; G2-M3-01 default sink assumption only; not IC-GRAPH freeze",
+      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，F6/R6 正式缺省"
     },
     {
       "zone_id": "Z06",
@@ -1426,7 +1501,10 @@
       "route_id": "R:Z06:G_NORTH:home",
       "status": "UNVERIFIED",
       "default_sink_source": "G2-M3-01",
-      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，R6 正式缺省"
+      "degraded": true,
+      "degradation_code": "DEGRADED_F6_G2_M3_01",
+      "degradation": "IC-ASSIGN-01 F6/R6 default_paths.csv missing; G2-M3-01 default sink assumption only; not IC-GRAPH freeze",
+      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，F6/R6 正式缺省"
     },
     {
       "zone_id": "Z07",
@@ -1437,7 +1515,10 @@
       "route_id": "R:Z07:G_SOUTH:metro",
       "status": "UNVERIFIED",
       "default_sink_source": "G2-M3-01",
-      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，R6 正式缺省"
+      "degraded": true,
+      "degradation_code": "DEGRADED_F6_G2_M3_01",
+      "degradation": "IC-ASSIGN-01 F6/R6 default_paths.csv missing; G2-M3-01 default sink assumption only; not IC-GRAPH freeze",
+      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，F6/R6 正式缺省"
     },
     {
       "zone_id": "Z08",
@@ -1448,7 +1529,10 @@
       "route_id": "R:Z08:G_SOUTH:metro",
       "status": "UNVERIFIED",
       "default_sink_source": "G2-M3-01",
-      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，R6 正式缺省"
+      "degraded": true,
+      "degradation_code": "DEGRADED_F6_G2_M3_01",
+      "degradation": "IC-ASSIGN-01 F6/R6 default_paths.csv missing; G2-M3-01 default sink assumption only; not IC-GRAPH freeze",
+      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，F6/R6 正式缺省"
     },
     {
       "zone_id": "Z09",
@@ -1459,7 +1543,10 @@
       "route_id": "R:Z09:G_NORTH:home",
       "status": "UNVERIFIED",
       "default_sink_source": "G2-M3-01",
-      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，R6 正式缺省"
+      "degraded": true,
+      "degradation_code": "DEGRADED_F6_G2_M3_01",
+      "degradation": "IC-ASSIGN-01 F6/R6 default_paths.csv missing; G2-M3-01 default sink assumption only; not IC-GRAPH freeze",
+      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，F6/R6 正式缺省"
     },
     {
       "zone_id": "Z10",
@@ -1470,7 +1557,10 @@
       "route_id": "R:Z10:G_INNER_1:metro",
       "status": "UNVERIFIED",
       "default_sink_source": "G2-M3-01",
-      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，R6 正式缺省"
+      "degraded": true,
+      "degradation_code": "DEGRADED_F6_G2_M3_01",
+      "degradation": "IC-ASSIGN-01 F6/R6 default_paths.csv missing; G2-M3-01 default sink assumption only; not IC-GRAPH freeze",
+      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，F6/R6 正式缺省"
     },
     {
       "zone_id": "Z11",
@@ -1481,7 +1571,10 @@
       "route_id": "R:Z11:G_NORTH:home",
       "status": "UNVERIFIED",
       "default_sink_source": "G2-M3-01",
-      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，R6 正式缺省"
+      "degraded": true,
+      "degradation_code": "DEGRADED_F6_G2_M3_01",
+      "degradation": "IC-ASSIGN-01 F6/R6 default_paths.csv missing; G2-M3-01 default sink assumption only; not IC-GRAPH freeze",
+      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，F6/R6 正式缺省"
     },
     {
       "zone_id": "Z12",
@@ -1492,7 +1585,10 @@
       "route_id": "R:Z12:G_NORTH:home",
       "status": "UNVERIFIED",
       "default_sink_source": "G2-M3-01",
-      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，R6 正式缺省"
+      "degraded": true,
+      "degradation_code": "DEGRADED_F6_G2_M3_01",
+      "degradation": "IC-ASSIGN-01 F6/R6 default_paths.csv missing; G2-M3-01 default sink assumption only; not IC-GRAPH freeze",
+      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，F6/R6 正式缺省"
     },
     {
       "zone_id": "Z13",
@@ -1503,7 +1599,10 @@
       "route_id": "R:Z13:G_SOUTH:metro",
       "status": "UNVERIFIED",
       "default_sink_source": "G2-M3-01",
-      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，R6 正式缺省"
+      "degraded": true,
+      "degradation_code": "DEGRADED_F6_G2_M3_01",
+      "degradation": "IC-ASSIGN-01 F6/R6 default_paths.csv missing; G2-M3-01 default sink assumption only; not IC-GRAPH freeze",
+      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，F6/R6 正式缺省"
     },
     {
       "zone_id": "Z14",
@@ -1514,7 +1613,10 @@
       "route_id": "R:Z14:G_SOUTH:metro",
       "status": "UNVERIFIED",
       "default_sink_source": "G2-M3-01",
-      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，R6 正式缺省"
+      "degraded": true,
+      "degradation_code": "DEGRADED_F6_G2_M3_01",
+      "degradation": "IC-ASSIGN-01 F6/R6 default_paths.csv missing; G2-M3-01 default sink assumption only; not IC-GRAPH freeze",
+      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，F6/R6 正式缺省"
     },
     {
       "zone_id": "Z15",
@@ -1525,7 +1627,10 @@
       "route_id": "R:Z15:G_NORTH:home",
       "status": "UNVERIFIED",
       "default_sink_source": "G2-M3-01",
-      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，R6 正式缺省"
+      "degraded": true,
+      "degradation_code": "DEGRADED_F6_G2_M3_01",
+      "degradation": "IC-ASSIGN-01 F6/R6 default_paths.csv missing; G2-M3-01 default sink assumption only; not IC-GRAPH freeze",
+      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，F6/R6 正式缺省"
     },
     {
       "zone_id": "Z16",
@@ -1536,7 +1641,10 @@
       "route_id": "R:Z16:G_INNER_1:metro",
       "status": "UNVERIFIED",
       "default_sink_source": "G2-M3-01",
-      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，R6 正式缺省"
+      "degraded": true,
+      "degradation_code": "DEGRADED_F6_G2_M3_01",
+      "degradation": "IC-ASSIGN-01 F6/R6 default_paths.csv missing; G2-M3-01 default sink assumption only; not IC-GRAPH freeze",
+      "default_sink_rule": "从默认门出发，取 F5 最近且 service_rate*T≥1000 的汇点；仅 G2 联调假设，F6/R6 正式缺省"
     }
   ],
   "coverage": [
@@ -1727,20 +1835,23 @@
       "sha256": "c6eeff3752d6e9b429faf88a00277880223b8bb50a881fdcc83cf8e4901601b3"
     },
     "gate_sink_walktimes": {
-      "status": "M3_DERIVED_G2",
+      "status": "M3_DERIVED_G2_UNVERIFIED_DEGRADED",
       "rows": 20,
-      "reason": "M1 正式 F5 表未供；按 G2 联调从冻结图派生"
+      "contract": "IC-ASSIGN-01 F5/R5",
+      "reason": "M1 正式 F5/R5 gate_sink_walktimes.csv 未供；按 G2 联调从冻结图派生"
     },
     "default_paths": {
-      "status": "M3_G2_ASSUMPTION",
+      "status": "M3_G2_ASSUMPTION_UNVERIFIED_DEGRADED",
       "rule": "G2-M3-01",
-      "reason": "M1 R6 默认汇点/完整 F5 待核"
+      "contract": "IC-ASSIGN-01 F6/R6",
+      "reason": "M1 F6/R6 default_paths.csv 未供；G2-M3-01 默认汇点待核"
     }
   },
   "assumptions": [
     {
       "code": "G2-M3-01",
       "field": "default_paths.default_sink_id",
+      "contract": "IC-ASSIGN-01 F6/R6 default_paths.csv",
       "status": "UNVERIFIED",
       "value": "最近且 service_rate*T≥1000 的汇点",
       "impact": "默认路径分母；严格按契约最近汇点会落入低能力出租车/住宿并导致 LP 不可行"
@@ -1748,6 +1859,7 @@
     {
       "code": "G2-M3-02",
       "field": "gate_sink_walktimes",
+      "contract": "IC-ASSIGN-01 F5/R5 gate_sink_walktimes.csv",
       "status": "UNVERIFIED",
       "value": "冻结图最短路 length/1.34",
       "impact": "M1 正式 F5 待补；本表仅 G2 联调"
@@ -1767,9 +1879,37 @@
       "impact": "当前真实数据下 16 区质心均未被 30 m 覆盖，cov_z=0、c_z=0.3"
     }
   ],
+  "contract_scope": {
+    "IC-GRAPH-01": "v1.0 (PR #14 / edebf04) 只定义图/节点/边/zones/zones_mapping/sinks/F4 gate_walktimes/guide_points；不含 gate_sink_walktimes 与 default_paths",
+    "F5_R5": "IC-ASSIGN-01 v1.0 的字段定义已冻结；R5 gate_sink_walktimes.csv 数据供给/取证未关闭",
+    "F6_R6": "IC-ASSIGN-01 v1.0 的字段定义已冻结；R6 default_paths.csv 数据供给/取证未关闭",
+    "L0_boundary": "2026-12-27 L0 确认：G2 派生 F5/默认汇点不纳入 IC-GRAPH-01 冻结范围；保留 UNVERIFIED/DEGRADED，单独登记"
+  },
+  "degradations": [
+    {
+      "code": "DEGRADED_F5_G2",
+      "field": "gate_sink_walktimes",
+      "contract": "IC-ASSIGN-01 F5/R5",
+      "rows": 20,
+      "status": "UNVERIFIED_DEGRADED",
+      "source": "M3 derived from frozen graph.json (shortest path length/1.34)",
+      "scope": "G2 联调 only; not IC-GRAPH-01 freeze",
+      "replacement": "M1 formal gate_sink_walktimes.csv (F5/R5)"
+    },
+    {
+      "code": "DEGRADED_F6_G2_M3_01",
+      "field": "default_paths",
+      "contract": "IC-ASSIGN-01 F6/R6",
+      "rows": 16,
+      "status": "UNVERIFIED_DEGRADED",
+      "source": "M3 G2-M3-01 default sink assumption",
+      "scope": "G2 联调 only; not IC-GRAPH-01 freeze",
+      "replacement": "M1 formal default_paths.csv (F6/R6)"
+    }
+  ],
   "warnings": [
-    "F5 正式表缺失；gate_sink_walktimes 为 M3 G2 联调派生，status=UNVERIFIED",
-    "R6 默认汇点未供；default_sink 使用 G2-M3-01 假设",
+    "F5/R5 正式表 gate_sink_walktimes.csv 缺失；M3 G2 派生值标 UNVERIFIED/DEGRADED",
+    "F6/R6 默认路径 default_paths.csv 未供；default_sink 使用 G2-M3-01 假设并标 UNVERIFIED/DEGRADED",
     "所有 M1 数据行保持 UNVERIFIED；不将派生值升级为 VERIFIED",
     "clearance_time_s=1800 s 为 G2 联调假设；非 L0 冻结参数"
   ]

@@ -51,10 +51,10 @@ M3 反对冻结的理由，但请 L0 在冻结登记时保留，避免把未定�
 1. **F5 门→汇点矩阵不在 IC-GRAPH v1.0 正文中**：字典 v1.1 只定义
    `gate_walktimes`（F4），没有 `gate_sink_walktimes` 表/字段；IC-ASSIGN-01 §3.5
    才是 F5 契约，R5 目前仍未供正式表。M3 的 G2 联调从冻结图派生了 20 格 F5，标
-   `DERIVED_F5_G2` + `UNVERIFIED`，只作为联调输入，不冒充 M1 正式供数。
+   `DERIVED_F5_G2` + `UNVERIFIED/DEGRADED`，只作为联调输入，不冒充 M1 正式供数。
    **如果 L0 的 IC-GRAPH 冻结范围要包含门→汇点矩阵，需先补 F5 字段表并重新送审；
    当前这版确认不包含该范围。**
-2. **R6 默认路径不在 IC-GRAPH v1.0 正文中**：M1 未供完整 `default_paths.csv`；
+2. **F6/R6 默认路径不在 IC-GRAPH v1.0 正文中**：M1 未供完整 `default_paths.csv`；
    M3 的 G2 输入用 `G2-M3-01` 联调假设（最近且 `service_rate*T≥1000` 的汇点）。
    严格按契约“默认门最近汇点”会落到低能力出租车并导致 LP 不可行；这是
    G3/G4 的风险，不属于本图契约的冻结条件。
@@ -69,3 +69,23 @@ M3 反对冻结的理由，但请 L0 在冻结登记时保留，避免把未定�
 
 - `IC-GRAPH-01_v1.0.md`：`6de28d1515faa24dae6362c8efc6447498de539d3aaa9db3117e1a9d212ef778`
 - `DATA_DICTIONARY_v1.1.md`：`8962eec5df55295b6f63aab0ca08a1077b2a86b373d0879f4f2a43a56120a1fb`
+
+## L0 边界确认补记（2026-12-27）
+
+L0 已核对并确认上述范围判断成立，并将编号精确如下：
+
+- **IC-GRAPH-01 v1.0（PR #14 / `edebf04`）只定义**：图、节点/边、zones、zones_mapping、
+  sinks、F4 `gate_walktimes`、`guide_points`；**不含** `gate_sink_walktimes` 与
+  `default_paths`。
+- **不属于 IC-GRAPH-01 的两项**：IC-ASSIGN-01 的 F5/R5 `gate_sink_walktimes.csv` 与
+  F6/R6 `default_paths.csv`。IC-ASSIGN-01 v1.0 的**字段定义已冻结**；未关闭的是
+  R5/R6 的**数据供给/取证**（F5 20 格未正式供数，F6 无文件）。
+- **L0 的处理**：不把 M3 在 G2 中派生的 F5 与默认汇点纳入本次 IC-GRAPH-01 冻结范围；
+  这些值只作 IC-ASSIGN-01 联调输入，保留 **UNVERIFIED/DEGRADED** 标记并单独登记于
+  `deliverables/G2/M3/G2_联调派生输入登记_20261227.md`。
+- **将来若纳入 IC-GRAPH-01**：需补充字段表、修改正文并重新送审，由 M1/M2/M3 重新确认；
+  当前 `edebf04` 的摘要对（`6de28d15…` / `8962eec5…`）随之失效。
+
+M3 按此边界继续 G2 W1 联调输入；不修改 IC-ASSIGN-01 字段定义。
+
+补记签字：**邓佩**　日期：**2026-12-27**

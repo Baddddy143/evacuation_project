@@ -21,7 +21,7 @@ G2 新增只读真实冻结图的脚本，结果写入 `deliverables/G2/M3/`，�
 
 | 文件 | 作用 |
 |---|---|
-| `g2_build_inputs.py` | 从冻结区/门/汇点/图构造输入；F5 正式表缺失时标明派生/UNVERIFIED |
+| `g2_build_inputs.py` | 从冻结区/门/汇点/图构造输入；F5/R5 正式表缺失时标明派生/UNVERIFIED/DEGRADED |
 | `g2_input_check.py` | 输入与 M1 冻结文件 5 条抽样核对 |
 | `g2_assign.py` | 真实图静态 LP，输出 `assign_S0.json` |
 | `check_assign.py` | assign 的 V1–V15 + C1–C4 独立检查 |
@@ -37,6 +37,7 @@ python -B proto/check_assign.py
 python -B proto/g2_feasibility.py
 ```
 
-G2 输入仍标注 `UNVERIFIED`；F5 正式表（R5）、默认汇点（R6）和 `T=1800` 是联调假设，
+G2 输入仍标注 `UNVERIFIED`；F5/R5 `gate_sink_walktimes.csv`、F6/R6 `default_paths.csv`
+和 `T=1800` 是联调输入/假设（派生项另标 DEGRADED），
 详见 `deliverables/G2/M3/G2分配器真实图联调报告.md`。W3 需要 M2 的真实内核/`--assign`
 消费和阻抗快照，当前主干 `sim` 仍是 G1 stub，未伪造闭环。

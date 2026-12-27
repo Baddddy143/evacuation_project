@@ -115,5 +115,6 @@
 - 2026-12-29 23:49 L0：PR #18 本地合并入 main（合并提交 `216c74e`），M2 W4–W7/IC-RESULTS-01 正文及附件进入 main；合并后 `g2_m1.py` exit 0、工作树/归档 151/151、全量 `pytest` 244 passed、`review_graph.py` exit 0。**IC-RESULTS-01 v1.0 经 M2 签、M3 确认、L0 批准，于 2026-12-29 23:49 冻结**。冻结摘要：契约正文 `b76a24fa…`；schema `ff1283d4…`；metrics `267d3f8d…`；kernel `41b07a3c…`；M3 确认件 `689bfc73…`。L0 未改写契约正文签署表，以保持 M2 已签字节；IC-GRAPH-01/NCR-G2-01、PR #17、G2 门禁与 Q 失败仍开放。
 - 2026-12-22 M3 邓佩：已确认 IC-GRAPH-01 v1.0 送审稿的键、方向、不可达、绕行和批次口径可按此开工；F5/R5 与 F6/R6 仍标 UNVERIFIED，详见 `deliverables/G2/M3/IC-GRAPH-01_M3确认_20261222.md`。IC-ASSIGN-01 页首元数据保留 G1 原字面，G2 续册登记，字段未改。
 - 2026-12-23 M3 邓佩：按 PR #14 / `edebf04` 的同一对摘要正式回签 IC-GRAPH-01 v1.0，结论“可按此开工”；确认范围为已定义的图/区/门/汇点键、F4、方向、不可达、绕行与批次口径，F5/R5 与 F6/R6 未在本稿定义、仍按 IC-ASSIGN-01/后续数据变更管理。正式回复见 `deliverables/G2/M3/IC-GRAPH-01_v1.0_M3评审回复_20261223.md`。
+- 2026-12-27 M3 邓佩：按 L0 边界确认，IC-GRAPH-01 v1.0（`edebf04`）只定义图/节点/边/zones/zones_mapping/sinks/F4/guide_points；F5/R5 `gate_sink_walktimes.csv` 与 F6/R6 `default_paths.csv` 属于 IC-ASSIGN-01 v1.0，字段定义已冻结，R5/R6 数据供给/取证未关闭。M3 的 G2 派生 F5/默认汇点不纳入 IC-GRAPH 冻结，保留 UNVERIFIED/DEGRADED 并单独登记于 `deliverables/G2/M3/G2_联调派生输入登记_20261227.md`；未来纳入需重新送审，`edebf04` 摘要对失效。
 
 *本续册由 L0 维护；成员可在 PR 中追加本人确认行，不得改写 L0 既有行。*

@@ -5,7 +5,7 @@
 输出：deliverables/G2/M3/inputs/assign_inputs_S0.json
 原则：
   - 区人口/默认门/汇点/门能力/区→门时间来自 M1 冻结文件；
-  - 正式 F5 未供，按 G2 联调降级：M3 从冻结图最短路派生，reachable=true + UNVERIFIED，
+  - 正式 F5/R5 未供，按 G2 联调降级：M3 从冻结图最短路派生，reachable=true + UNVERIFIED/DEGRADED，
     不是正式数据，M1 的 R5 仍待补；
   - 默认汇点按 G2-M3-01 假设（最近且 service_rate*T≥1000 的汇点），因为严格按
     契约最近汇点会落到出租车/住宿等低能力汇点并导致 LP 不可行；
@@ -164,7 +164,7 @@ def build(clearance_time_s: float, default_cap_threshold: float) -> dict:
     if len(f4) != 64:
         raise ValueError(f"F4 reachable 行数 {len(f4)}，期望 64")
 
-    # F5：M1 正式表缺失；仅作 G2 联调派生，明标 UNVERIFIED。
+    # F5/R5：M1 正式表缺失；仅作 G2 联调派生，明标 UNVERIFIED/DEGRADED。
     f5: Dict[Tuple[str, str], dict] = {}
     for gate in gates_n:
         dist, paths = dijkstra(graph, gate, v0)
@@ -178,6 +178,9 @@ def build(clearance_time_s: float, default_cap_threshold: float) -> dict:
                     "reachable": False,
                     "status": "UNREACHABLE",
                     "calculation_status": "DERIVED_F5_G2",
+                    "degraded": True,
+                    "degradation_code": "DEGRADED_F5_G2",
+                    "degradation": "IC-ASSIGN-01 F5/R5 gate_sink_walktimes.csv formal missing; M3 G2 derived only; not IC-GRAPH freeze",
                     "route_edge_ids": [],
                     "evidence_ref": f"graph.json:{sha256_file(SRC / 'graph.json')[:12]};G2_M3_F5_DERIVED",
                     "source_file": "M3 G2 derived from data/processed/graph.json",
@@ -197,6 +200,9 @@ def build(clearance_time_s: float, default_cap_threshold: float) -> dict:
                 "reachable": True,
                 "status": "UNVERIFIED",
                 "calculation_status": "DERIVED_F5_G2",
+                "degraded": True,
+                "degradation_code": "DEGRADED_F5_G2",
+                "degradation": "IC-ASSIGN-01 F5/R5 gate_sink_walktimes.csv formal missing; M3 G2 derived only; not IC-GRAPH freeze",
                 "route_edge_ids": paths[sink],
                 "evidence_ref": (
                     f"graph.json:{sha256_file(SRC / 'graph.json')[:12]};"
@@ -271,9 +277,12 @@ def build(clearance_time_s: float, default_cap_threshold: float) -> dict:
             "route_id": f"R:{z['zone_id']}:{dg}:{mode}",
             "status": "UNVERIFIED",
             "default_sink_source": "G2-M3-01",
+            "degraded": True,
+            "degradation_code": "DEGRADED_F6_G2_M3_01",
+            "degradation": "IC-ASSIGN-01 F6/R6 default_paths.csv missing; G2-M3-01 default sink assumption only; not IC-GRAPH freeze",
             "default_sink_rule": (
                 f"从默认门出发，取 F5 最近且 service_rate*T≥{default_cap_threshold:g} 的汇点；"
-                "仅 G2 联调假设，R6 正式缺省"
+                "仅 G2 联调假设，F6/R6 正式缺省"
             ),
         }
 
@@ -330,16 +339,20 @@ def build(clearance_time_s: float, default_cap_threshold: float) -> dict:
             "guide_points.csv": {"sha256": sha256_file(SRC / "guide_points.csv"),
                                  "rows": len(guide_csv)},
             "config/config.yaml": {"sha256": cfg_info["hash"]},
-            "gate_sink_walktimes": {"status": "M3_DERIVED_G2", "rows": len(f5),
-                                     "reason": "M1 正式 F5 表未供；按 G2 联调从冻结图派生"},
-            "default_paths": {"status": "M3_G2_ASSUMPTION", "rule": "G2-M3-01",
-                              "reason": "M1 R6 默认汇点/完整 F5 待核"},
+            "gate_sink_walktimes": {"status": "M3_DERIVED_G2_UNVERIFIED_DEGRADED", "rows": len(f5),
+                                     "contract": "IC-ASSIGN-01 F5/R5",
+                                     "reason": "M1 正式 F5/R5 gate_sink_walktimes.csv 未供；按 G2 联调从冻结图派生"},
+            "default_paths": {"status": "M3_G2_ASSUMPTION_UNVERIFIED_DEGRADED", "rule": "G2-M3-01",
+                              "contract": "IC-ASSIGN-01 F6/R6",
+                              "reason": "M1 F6/R6 default_paths.csv 未供；G2-M3-01 默认汇点待核"},
         },
         "assumptions": [
             {"code": "G2-M3-01", "field": "default_paths.default_sink_id",
+             "contract": "IC-ASSIGN-01 F6/R6 default_paths.csv",
              "status": "UNVERIFIED", "value": f"最近且 service_rate*T≥{default_cap_threshold:g} 的汇点",
              "impact": "默认路径分母；严格按契约最近汇点会落入低能力出租车/住宿并导致 LP 不可行"},
             {"code": "G2-M3-02", "field": "gate_sink_walktimes",
+             "contract": "IC-ASSIGN-01 F5/R5 gate_sink_walktimes.csv",
              "status": "UNVERIFIED", "value": "冻结图最短路 length/1.34",
              "impact": "M1 正式 F5 待补；本表仅 G2 联调"},
             {"code": "G2-M3-03", "field": "clearance_time_s",
@@ -349,9 +362,27 @@ def build(clearance_time_s: float, default_cap_threshold: float) -> dict:
              "status": "UNVERIFIED", "value": "20 个候选点 30 m 覆盖",
              "impact": "当前真实数据下 16 区质心均未被 30 m 覆盖，cov_z=0、c_z=0.3"},
         ],
+        "contract_scope": {
+            "IC-GRAPH-01": "v1.0 (PR #14 / edebf04) 只定义图/节点/边/zones/zones_mapping/sinks/F4 gate_walktimes/guide_points；不含 gate_sink_walktimes 与 default_paths",
+            "F5_R5": "IC-ASSIGN-01 v1.0 的字段定义已冻结；R5 gate_sink_walktimes.csv 数据供给/取证未关闭",
+            "F6_R6": "IC-ASSIGN-01 v1.0 的字段定义已冻结；R6 default_paths.csv 数据供给/取证未关闭",
+            "L0_boundary": "2026-12-27 L0 确认：G2 派生 F5/默认汇点不纳入 IC-GRAPH-01 冻结范围；保留 UNVERIFIED/DEGRADED，单独登记",
+        },
+        "degradations": [
+            {"code": "DEGRADED_F5_G2", "field": "gate_sink_walktimes",
+             "contract": "IC-ASSIGN-01 F5/R5", "rows": 20, "status": "UNVERIFIED_DEGRADED",
+             "source": "M3 derived from frozen graph.json (shortest path length/1.34)",
+             "scope": "G2 联调 only; not IC-GRAPH-01 freeze",
+             "replacement": "M1 formal gate_sink_walktimes.csv (F5/R5)"},
+            {"code": "DEGRADED_F6_G2_M3_01", "field": "default_paths",
+             "contract": "IC-ASSIGN-01 F6/R6", "rows": 16, "status": "UNVERIFIED_DEGRADED",
+             "source": "M3 G2-M3-01 default sink assumption",
+             "scope": "G2 联调 only; not IC-GRAPH-01 freeze",
+             "replacement": "M1 formal default_paths.csv (F6/R6)"},
+        ],
         "warnings": [
-            "F5 正式表缺失；gate_sink_walktimes 为 M3 G2 联调派生，status=UNVERIFIED",
-            "R6 默认汇点未供；default_sink 使用 G2-M3-01 假设",
+            "F5/R5 正式表 gate_sink_walktimes.csv 缺失；M3 G2 派生值标 UNVERIFIED/DEGRADED",
+            "F6/R6 默认路径 default_paths.csv 未供；default_sink 使用 G2-M3-01 假设并标 UNVERIFIED/DEGRADED",
             "所有 M1 数据行保持 UNVERIFIED；不将派生值升级为 VERIFIED",
             "clearance_time_s=1800 s 为 G2 联调假设；非 L0 冻结参数",
         ],
