@@ -1,0 +1,60 @@
+{
+  "run_id": "synthetic_E1_s1_t600_7bf2706a3e9f",
+  "data_status": "synthetic",
+  "synthetic": true,
+  "source": "simulation",
+  "input": "record",
+  "group": "E1",
+  "seed": 1,
+  "duration_s": 600,
+  "population": 100,
+  "schema_errors": [],
+  "checks": {
+    "Q1": {
+      "status": "pass",
+      "detail": "121 个时刻均为 100 人"
+    },
+    "Q2": {
+      "status": "pass",
+      "detail": "T95=280 s，T100=285 s，截止 600 s"
+    },
+    "Q3": {
+      "status": "pass",
+      "detail": "峰值 4.4444 人/m²，截断 0 次"
+    },
+    "Q4": {
+      "status": "pass",
+      "detail": "2 个汇点的队列全程非负"
+    },
+    "Q5": {
+      "status": "pass",
+      "detail": "结束时未吸收 0 人，在网和排队均为 0"
+    },
+    "Q6": {
+      "status": "pass",
+      "detail": "7 个有效窗口，最高换路比例 0.00%"
+    },
+    "Q7": {
+      "status": "pass",
+      "detail": "1.5 m 的 T95 为 280 s，5.1 m 的 T95 为 150 s"
+    }
+  },
+  "width_comparison": {
+    "E1": {
+      "width_m": 1.5,
+      "T95_s": 280,
+      "run_id": "synthetic_E1_s1_t600_7bf2706a3e9f"
+    },
+    "E2": {
+      "width_m": 5.1,
+      "T95_s": 150,
+      "run_id": "synthetic_E2_s1_t600_9d9e566e39fc"
+    }
+  },
+  "replay_mismatches": [],
+  "summary": {
+    "pass": 7,
+    "fail": 0,
+    "not_implemented": 0
+  }
+}

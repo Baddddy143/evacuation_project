@@ -70,4 +70,4 @@ def test_qa_emits_utf8_json_with_gbk_stdout(tmp_path):
     assert result.returncode == 0, result.stderr
     report = json.loads(result.stdout.decode("utf-8"))
     assert "人/m²" in report["checks"]["Q3"]["detail"]
-    assert report["summary"] == {"pass": 5, "fail": 0, "not_implemented": 2}
+    assert report["summary"] == {"pass": 7, "fail": 0, "not_implemented": 0}

@@ -1,0 +1,53 @@
+PR #15 3759647bfd9b127c1d8d167a81dc068d75f0e4e2
+assign_S0.json SHA256 c1eb1b4c1fa6dca37f47d908e0228fbfc347aab7c150d9b9a10826ca53b8e28f only assign_id and created_at differ from 2083cc1, records identical
+> python proto/check_assign.py
+exit 0 wall_s 0.7041
+[check] input=G2-M3-S0-1d23e85c assign=<PR15>\deliverables\G2\M3\assign_S0.json
+[V1] PASS format=1.0 contract=IC-ASSIGN-01 v=1.0
+[V2] PASS sum_records=10000 total_flow=10000 sum_pop=10000
+[V3] PASS zone_sums=[('Z01', 400), ('Z02', 400), ('Z03', 700), ('Z04', 700), ('Z05', 750), ('Z06', 750), ('Z07', 700), ('Z08', 750), ('Z09', 700), ('Z10', 550), ('Z11', 600), ('Z12', 600), ('Z13', 600), ('Z14', 600), ('Z15', 600), ('Z16', 600)]
+[V4] PASS route_id == R:{zone}:{gate}:{mode}
+[V5] PASS modes=['bus', 'home', 'lodging', 'metro', 'taxi']
+[V6] PASS records=21 unique=21
+[V7] PASS flow integer > 0
+[V8] PASS guide_count <= flow; null guide_point => 0
+[V9] PASS per-zone compliance identical in [0,1]
+[V10/C4] PASS max_ratio=1.104317 violations=0
+[V11/C2] PASS max_util=0.718364
+[V12/C3] PASS max_util=1.000000
+[V3/C1] PASS max_abs_error=0.000000000
+[V13] PASS distinct_guide_points=0
+[V14] PASS records contain no NaN/Infinity/numeric strings
+[V15] PASS got=1459217837e10d822b27d27053b7c83c2fa93eb27722a10f580aa7bed8037cb6 expected=1459217837e10d822b27d27053b7c83c2fa93eb27722a10f580aa7bed8037cb6
+[check] C1-C4 all_pass=True variables_total=320 allowed=110 total_flow=10000.0
+[check] PASS
+> python scripts/run_sim.py --graph data/processed/graph.json --seed 1 --duration 7200 --assign <PR15>\deliverables\G2\M3\assign_S0.json --group B2 --dry
+exit 2 wall_s 0.7607
+usage: run_sim.py [-h] [--graph GRAPH] [--config CONFIG]
+                  [--group {E1,E2,E3,E4,E5,E6,E7,E8,E9,E10,E11,E12,B1,B2,B3,B4}]
+                  [--seed SEED] [--duration DURATION]
+                  [--strategy {default,route,route+mode}] [--assign ASSIGN]
+                  [--dry]
+run_sim.py: error: B2 不得更改方式，冲突 ('Z01', 'G_NORTH', 'taxi')，跨方式方案须按 B3 验证
+
+> python scripts/run_sim.py --graph data/processed/graph.json --seed 1 --duration 7200 --assign <PR15>\deliverables\G2\M3\assign_S0.json --group B3
+exit 0 wall_s 3.4411
+.\results\S0_B3_s1_t7200_e311677153bc-dry\run_record.draft.json
+> python deliverables/G2/M2/verify_exchange.py --record results\S0_B3_s1_t7200_e311677153bc-dry\run_record.draft.json --m3-root <PR15>
+exit 0 wall_s 1.9569
+run S0_B3_s1_t7200_e311677153bc-dry assign_hash 1459217837e10d822b27d27053b7c83c2fa93eb27722a10f580aa7bed8037cb6
+edge file SHA-256 5e79ea921947d762b637eb1c5a3fc198dda77016042cfceb4ca1fe5bac6c48c1
+windows 240 edges/window 335 null rows 78102 completed traversals 125109
+whole-round free-flow fallbacks 198
+zone_gate_walk 64 keys readable, range_s 337.36 939.975
+gate_sink_walk 20 keys readable, range_s 866.656 1715.374
+M2 readback PASS / UNVERIFIED / no official MSA
+> python scripts/qa_group.py --record results\S0_B3_s1_t7200_e311677153bc-dry\run_record.draft.json --assign <PR15>\deliverables\G2\M3\assign_S0.json
+exit 0 wall_s 7.7368
+{'pass': 7, 'fail': 0, 'not_implemented': 0}
+same as ZIP results/S0_B3_s1_t7200_e311677153bc-dry/run_record.draft.json c9fc65cb38834b8c0466375ef4a6ee89a381fa9b53431cc28e1c01ac121f5527
+same as ZIP results/S0_B3_s1_t7200_e311677153bc-dry/iter_1/realized_edge_times.json 5e79ea921947d762b637eb1c5a3fc198dda77016042cfceb4ca1fe5bac6c48c1
+same as ZIP results/S0_B3_s1_t7200_e311677153bc-dry/run.log 1fded3224b96ec98c292d6ec465c86115aa776783cb035182d8bca09202c4dc5
+same as ZIP results/S0_B3_s1_t7200_e311677153bc-dry/trace.jsonl 9f454fca0352d9d560d58763d8137a6148eabef299502893bed956dbc77558e0
+same as ZIP deliverables/G2/M2/evidence/r2/qa_B3.json 89f8569043d84de7da46f24bd4f070591a1203012e2f077c1a76c1839af67bb0
+Rechecked B3 with updated PR #15 PASS / UNVERIFIED / DEGRADED / no official MSA

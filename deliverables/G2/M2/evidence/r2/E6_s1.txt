@@ -1,0 +1,46 @@
+S2_E6_s1_t7200_4bcbee19915b-dry
+config_hash=c6eeff3752d6e9b429faf88a00277880223b8bb50a881fdcc83cf8e4901601b3
+受控有向边 32 净宽 5.1 m
+UNVERIFIED / G2-M3-01 默认汇点假设，按 1800 s 能力筛选，仅限联调。
+graph SHA-256 1d23e85cd3c87ff4524fabe82ed31dbaaa778ac7d846ea652e0b73c94102a372
+scenario SHA-256 bd5ad7bfb31f676fdd218bb0bda09151aa03c6da047be7859b2a72e8eac3d1e2
+zones.csv SHA-256 845e74da2a58d01976be637f649d5608b75a17b4e9c4e06cb5d3c6b3b835411d
+sinks.csv SHA-256 2138323ee6735b9381bc305b5915d224efe329c536a69f3e875729bbd3ac4121
+guide_points.csv SHA-256 c3bf79c971c3128f58623e4a197534a672adf21652d178d0fa39e8d845ebc5b7
+静态删边 []
+Z01 人口 400 覆盖 0 服从分组 128
+Z02 人口 400 覆盖 0 服从分组 108
+Z03 人口 700 覆盖 0 服从分组 211
+Z04 人口 700 覆盖 0 服从分组 229
+Z05 人口 750 覆盖 0 服从分组 220
+Z06 人口 750 覆盖 0 服从分组 221
+Z07 人口 700 覆盖 0 服从分组 213
+Z08 人口 750 覆盖 0 服从分组 227
+Z09 人口 700 覆盖 0 服从分组 212
+Z10 人口 550 覆盖 0 服从分组 163
+Z11 人口 600 覆盖 0 服从分组 197
+Z12 人口 600 覆盖 0 服从分组 186
+Z13 人口 600 覆盖 0 服从分组 179
+Z14 人口 600 覆盖 0 服从分组 181
+Z15 人口 600 覆盖 0 服从分组 190
+Z16 人口 600 覆盖 0 服从分组 160
+60 s 半径 10.0 m 新封 8 条 中止 0 退回重定向 0 提前改道 4000 ['IND_GATE_APPROACH_G_NORTH_F', 'IND_GATE_G_NORTH_F', 'IND_INTER_2F_3F_4_HIGH_F', 'IND_INTER_2F_3F_4_HIGH_R', 'IND_RING_3F_3_F', 'IND_RING_3F_3_R', 'IND_RING_3F_4_F', 'IND_RING_3F_4_R']
+65 s 半径 17.5 m 新封 11 条 中止 0 退回重定向 0 提前改道 0 ['IND_INTER_1F_2F_4_HIGH_F', 'IND_INTER_1F_2F_4_HIGH_R', 'IND_INTER_2F_3F_4_LAND_F', 'IND_INTER_2F_3F_4_LAND_R', 'IND_INTER_2F_3F_4_LOW_F', 'IND_INTER_2F_3F_4_LOW_R', 'IND_PLAZA_G_NORTH_F', 'IND_RING_2F_3_F', 'IND_RING_2F_3_R', 'IND_RING_2F_4_F', 'IND_RING_2F_4_R']
+70 s 半径 25.0 m 新封 12 条 中止 0 退回重定向 0 提前改道 0 ['IND_INTER_1F_2F_4_LAND_F', 'IND_INTER_1F_2F_4_LAND_R', 'IND_INTER_1F_2F_4_LOW_F', 'IND_INTER_1F_2F_4_LOW_R', 'IND_RING_1F_3_F', 'IND_RING_1F_3_R', 'IND_RING_1F_4_F', 'IND_RING_1F_4_R', 'IND_SEAT_STAIR_Z05_F', 'IND_SEAT_STAIR_Z05_R', 'IND_SEAT_STAIR_Z09_F', 'IND_SEAT_STAIR_Z09_R']
+75 s 半径 32.5 m 新封 4 条 中止 1450 退回重定向 0 提前改道 0 ['IND_STAND_Z05_F', 'IND_STAND_Z05_R', 'IND_STAND_Z09_F', 'IND_STAND_Z09_R']
+85 s 半径 47.5 m 新封 2 条 中止 0 退回重定向 0 提前改道 0 ['OSM_W1316908361_1_F', 'OSM_W1316908361_1_R']
+95 s 半径 62.5 m 新封 2 条 中止 600 退回重定向 0 提前改道 0 ['IND_STAND_Z15_F', 'IND_STAND_Z15_R']
+75 s 半径 32.5 m 区内重定向指令 0 按目标边统计 {}，仅为指令，须有连通路径后执行
+80 s 半径 40.0 m 区内重定向指令 854 按目标边统计 {'OSM_W1316908361_1_F': 854}，仅为指令，须有连通路径后执行
+85 s 半径 47.5 m 区内重定向指令 1394 按目标边统计 {'IND_STAND_Z11_F': 174, 'IND_STAND_Z15_F': 1220}，仅为指令，须有连通路径后执行
+90 s 半径 55.0 m 区内重定向指令 1450 按目标边统计 {'IND_STAND_Z11_F': 230, 'IND_STAND_Z15_F': 1220}，仅为指令，须有连通路径后执行
+95 s 半径 62.5 m 区内重定向指令 1450 按目标边统计 {'IND_STAND_Z11_F': 1450}，仅为指令，须有连通路径后执行
+100 s 半径 70.0 m 区内重定向指令 1450 按目标边统计 {'IND_STAND_Z11_F': 1450}，仅为指令，须有连通路径后执行
+105 s 半径 77.5 m 区内重定向指令 1577 按目标边统计 {'IND_STAND_Z11_F': 1450, 'IND_STAND_Z01_F': 127}，仅为指令，须有连通路径后执行
+110 s 半径 80.0 m 区内重定向指令 1666 按目标边统计 {'IND_STAND_Z11_F': 1450, 'IND_STAND_Z01_F': 216}，仅为指令，须有连通路径后执行
+截止吸收 7950 在网 2050 排队 0
+截止在网 IND_STAND_Z05_F 750 人
+截止在网 IND_STAND_Z09_F 700 人
+截止在网 IND_STAND_Z15_F 600 人
+T95_s=null 截止未吸收 95%
+T100_s=null 截止未全部吸收

@@ -1,12 +1,12 @@
 """运行入口。按执行手册第三节锁定各实验组的分配策略。"""
 
-from copy import deepcopy
 from hashlib import sha256
 import json
 from pathlib import Path
 
-from . import synthetic
 from .config import DEFAULT_CONFIG, GROUP_STRATEGIES, RunConfig, load_config
+from .dynamics import Simulation
+from .inputs import prepare, read_graph
 from .metrics import compute_metrics, step_observations
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
@@ -27,16 +27,7 @@ def resolve_strategy(group: str, strategy: str | None, assign: Path | None) -> s
     return expected
 
 
-def load_graph(graph: Path | None) -> dict:
-    """读取合成图，仿真与独立质检使用相同的输入限制。"""
-    if graph is None:
-        raise ValueError("请用 --graph 指定 synthetic=true 的迷你图")
-    data = json.loads(graph.read_text(encoding="utf-8-sig"))
-    if not isinstance(data, dict) or data.get("synthetic") is not True:
-        raise ValueError("G1 stub 只接收 synthetic=true 的合成图")
-    if data.get("data_status", "synthetic") != "synthetic":
-        raise ValueError("合成图的数据状态冲突")
-    return data
+load_graph = read_graph
 
 
 def record_filename(data_status: str) -> str:
@@ -61,47 +52,84 @@ def evaluate_graph(
     """在内存中运行并校验记录，返回记录和按实际宽度采样的状态。"""
     from jsonschema import Draft202012Validator
 
-    # G1 stub 仅接入人造图。TODO(G2): 正式引擎和 B 段分配校验。
     strategy = resolve_strategy(group, strategy, assign)
-    if group not in {"E1", "E2", "B1"}:
-        raise NotImplementedError("G1 stub 只支持无事故、无分配的 E1、E2 和 B1 合成测试")
     if type(seed) is not int or seed < 0:
         raise ValueError("随机种子须为非负整数")
-
-    data = deepcopy(graph)
+    if type(duration) is not int or not 0 <= duration <= 7200 or duration % config.dt_s:
+        raise ValueError("运行时长无效")
     try:
-        # 手册第三节的改造宽度只作用于本次载入的图，不修改夹具文件。
-        if group in {"E2", "B1"}:
-            for edge in data["edges"]:
-                if edge["edge_id"] == data["entry_edge_id"]:
-                    edge["width"] = 5.1
-        state = synthetic.simulate(data, seed, duration, config)
-    except (KeyError, TypeError) as exc:
-        raise ValueError(f"合成图字段或引用无效 {exc}") from exc
-    # 同一份配置可用于多张图。将有效图纳入运行指纹，避免结果目录互相覆盖。
-    inputs = {"source": "stub", "graph": data, "config_hash": config.config_hash}
-    canonical = json.dumps(inputs, sort_keys=True, separators=(",", ":"), allow_nan=False)
-    fingerprint = sha256(canonical.encode("utf-8")).hexdigest()
-    run_id = f"synthetic_{group}_s{seed}_t{duration}_{fingerprint[:12]}"
-    record = {
-        "run_id": run_id,
-        "data_status": "synthetic",
-        "synthetic": True,
-        "group": group,
-        "strategy": strategy,
-        "assign_hash": None,
-        "assign_file": None,
-        "iterations": 0,
-        "converged": None,
-        **compute_metrics(state),
-        "served_by_gate": state["served_by_gate"],
-        "served_by_mode": state["served_by_mode"],
-        "config_hash": config.config_hash,
-        "run_fingerprint": fingerprint,
-    }
-    schema = json.loads((RESULTS / "run_record.schema.json").read_text(encoding="utf-8"))
+        data = prepare(graph, group, config)
+        state = Simulation(data, config, group, seed, assign).run(duration)
+    except (KeyError, TypeError, IndexError, AttributeError) as exc:
+        raise ValueError(f"图或方案字段、引用无效 {exc}") from exc
+    status = data["status"]
+    assignment = data.get("assignment", dict(assign_hash=None, assign_file=None, iterations=0, converged=None))
+    inputs = [data["hashes"], data["width"], config.config_hash, assignment["assign_hash"],
+              assignment["iterations"], "G2-M3-01" if status != "synthetic" else "mini-g2"]
+    fingerprint = sha256(json.dumps(inputs, sort_keys=True).encode()).hexdigest()
+    prefix = "synthetic" if status == "synthetic" else data["name"]
+    run_id = f"{prefix}_{group}_s{seed}_t{duration}_{fingerprint[:12]}"
+    if status == "unverified":
+        run_id += "-dry"
+    record = dict(run_id=run_id, data_status=status, group=group, strategy=strategy,
+                  **assignment, **compute_metrics(state), served_by_gate=state["served_by_gate"],
+                  served_by_mode=state["served_by_mode"], config_hash=config.config_hash)
+    if status == "synthetic":
+        record.update(synthetic=True, run_fingerprint=fingerprint)
+    schema = json.loads((RESULTS / "run_record.schema.json").read_bytes())
     Draft202012Validator(schema).validate(record)
     return record, state
+
+
+def exchange(record, state):
+    """逐窗校验时刻、字段、全有向边集及零样本语义。"""
+    synthetic = record["data_status"] == "synthetic"
+    duration = state["duration_s"]
+    snapshots = state["snapshots"]
+    if [w["time_s"] for w in snapshots] != list(range(30, duration+1, 30)):
+        raise ValueError("阻抗窗口序列不完整")
+    keys = sorted(state["edges"])
+    for w in snapshots:
+        if [r["edge_id"] for r in w["edges"]] != keys:
+            raise ValueError("阻抗边集合或顺序不符")
+        for r in w["edges"]:
+            n, avg = r["sample_count"], r["mean_travel_time_s"]
+            if (type(n) is not int or n < 0 or (n == 0) != (avg is None)
+                    or (n and not 0 < avg <= duration) or not 0 <= r["density"] <= 5.4):
+                raise ValueError(f"阻抗观测非法 {r}")
+    return dict(format_version="1.0", run_id=record["run_id"], iteration=record["iterations"],
+                config_hash=record["config_hash"], assign_hash=record["assign_hash"],
+                synthetic=synthetic, source="simulation", duration_s=duration, snapshots=snapshots)
+
+
+def diagnostics(record, state):
+    data = state["data"]
+    lines = [record["run_id"], f"config_hash={record['config_hash']}",
+             f"受控有向边 {data['controlled']} 净宽 {data['width']} m"]
+    if record["data_status"] == "unverified":
+        lines.append("UNVERIFIED / G2-M3-01 默认汇点假设，按 1800 s 能力筛选，仅限联调。")
+        lines.extend(f"{k} SHA-256 {v}" for k, v in data["hashes"].items())
+    lines.append(f"静态删边 {sorted(data['closed'])}")
+    for z, zone in sorted(state["zones"].items()):
+        lines.append(f"{z} 人口 {zone['population']} 覆盖 {zone['covered_count']} "
+                     f"服从分组 {zone['compliant_count']}")
+    for t, radius, closed, aborted, moved, changed in state["events"]:
+        lines.append(f"{t} s 半径 {radius} m 新封 {len(closed)} 条 中止 {aborted} "
+                     f"退回重定向 {moved} 提前改道 {changed} {closed}")
+    for t, radius, targets in state["guidance"]:
+        lines.append(f"{t} s 半径 {radius} m 区内重定向指令 {sum(targets.values())} "
+                     f"按目标边统计 {dict(targets)}，仅为指令，须有连通路径后执行")
+    last = state["samples"][-1]
+    lines.append(f"截止吸收 {last['absorbed']} 在网 {last['in_network']} 排队 {last['queued']}")
+    for k, n in sorted(last["edge_occupancy"].items()):
+        if n:
+            lines.append(f"截止在网 {k} {n} 人")
+    reasons = {"T95_s": "截止未吸收 95%", "T100_s": "截止未全部吸收", "gate_gini": "尚无吸收或出口不足",
+               "peak_density": "缺占用观测", "high_risk_duration_s": "无完整观测区间",
+               "bottleneck_top3": "无完整观测区间", "guide_coverage": "人口或去重覆盖缺失",
+               "effective_compliance": "覆盖或自发服从率缺失"}
+    lines += [f"{k}=null {why}" for k, why in reasons.items() if record[k] is None]
+    return chr(10).join(lines)+chr(10)
 
 
 def run_simulation(
@@ -122,14 +150,19 @@ def run_simulation(
         strategy=strategy, assign=assign, config=params,
     )
     payload = json.dumps(record, ensure_ascii=False, indent=2, allow_nan=False)
+    observations = exchange(record, state)
     if dry:
         return None
-
-    directory = SYNTHETIC_DIR / record["run_id"]
-    directory.mkdir(parents=True, exist_ok=True)
+    base = SYNTHETIC_DIR if record["data_status"] == "synthetic" else RESULTS
+    directory = base / record["run_id"]
+    iteration = directory / f"iter_{record['iterations']}"
+    iteration.mkdir(parents=True, exist_ok=True)
     output = directory / record_filename(record["data_status"])
-    with (directory / "trace.jsonl").open("w", encoding="utf-8", newline="\n") as trace:
+    with (directory / "trace.jsonl").open("w", encoding="utf-8", newline="") as trace:
         for sample in step_observations(state):
-            trace.write(json.dumps(sample, allow_nan=False) + "\n")
-    output.write_text(payload + "\n", encoding="utf-8", newline="\n")
+            trace.write(json.dumps(sample, allow_nan=False, separators=(",", ":")) + chr(10))
+    (directory / "run.log").write_bytes(diagnostics(record, state).encode())
+    (iteration / "realized_edge_times.json").write_bytes(json.dumps(
+        observations, separators=(",", ":"), allow_nan=False).encode())
+    output.write_bytes((payload + chr(10)).encode())
     return output

@@ -1,0 +1,45 @@
+{
+  "run_id": "S0_B3_s1_t7200_e311677153bc-dry",
+  "data_status": "unverified",
+  "group": "B3",
+  "strategy": "route+mode",
+  "assign_hash": "1459217837e10d822b27d27053b7c83c2fa93eb27722a10f580aa7bed8037cb6",
+  "assign_file": "assign_S0.json",
+  "iterations": 1,
+  "converged": false,
+  "T95_s": 3300,
+  "T100_s": 3600,
+  "peak_density": 5.4,
+  "high_risk_duration_s": 3355,
+  "bottleneck_top3": [
+    {
+      "edge_id": "OSM_W936347796_1_R",
+      "travel_time_share": 0.1442859568089918
+    },
+    {
+      "edge_id": "OSM_W300389370_6_P1_F",
+      "travel_time_share": 0.06067693650124862
+    },
+    {
+      "edge_id": "IND_PLAZA_G_NORTH_F",
+      "travel_time_share": 0.05324922131807255
+    }
+  ],
+  "gate_gini": 0.1242,
+  "guide_coverage": 0.0,
+  "effective_compliance": 0.3,
+  "served_by_gate": {
+    "G_NORTH": 3379,
+    "G_SOUTH": 2450,
+    "G_INNER_1": 1724,
+    "G_INNER_2": 2447
+  },
+  "served_by_mode": {
+    "metro": 6356,
+    "bus": 63,
+    "taxi": 13,
+    "lodging": 10,
+    "home": 3558
+  },
+  "config_hash": "c6eeff3752d6e9b429faf88a00277880223b8bb50a881fdcc83cf8e4901601b3"
+}

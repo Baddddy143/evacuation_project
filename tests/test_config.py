@@ -78,7 +78,7 @@ def test_config_values_drive_simulation(field, value, demo, tmp_path, capsys):
         assert record["T95_s"] > baseline["T95_s"]
     assert qa_group.main(["--record", str(output), "--config", str(path)]) == 0
     assert json.loads(capsys.readouterr().out)["summary"] == {
-        "pass": 5, "fail": 0, "not_implemented": 2,
+        "pass": 7, "fail": 0, "not_implemented": 0,
     }
 
 

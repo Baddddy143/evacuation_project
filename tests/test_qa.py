@@ -25,10 +25,10 @@ def test_pair_matches_archived_run_without_writing(saved, capsys):
     assert report["input"] == "record"
     assert report["data_status"] == "synthetic"
     assert report["schema_errors"] == []
-    assert report["summary"] == {"pass": 5, "fail": 0, "not_implemented": 2}
+    assert report["summary"] == {"pass": 7, "fail": 0, "not_implemented": 0}
     assert list(report["checks"]) == [f"Q{i}" for i in range(1, 8)]
     for name in ("Q4", "Q6"):
-        assert report["checks"][name]["status"] == "not_implemented"
+        assert report["checks"][name]["status"] == "pass"
     paired = report["width_comparison"]
     assert [paired[g]["width_m"] for g in ("E1", "E2")] == [1.5, 5.1]
     assert paired["E1"]["T95_s"] == json.loads(saved.read_bytes())["T95_s"]
