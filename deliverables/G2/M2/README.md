@@ -1,8 +1,23 @@
 # G2 · M2 仿真内核
 
-## 第二轮 · 未核联调
+## NCR-G2-02 · 入口兼容性整改
 
-从[内核说明与复跑命令](G2内核说明.md)开始。查看[门禁自查表](G2自查表.md)、[原始命令与退出码](evidence/r2/commands.txt)、[测试日志](evidence/r2/pytest.txt)及[结果契约送审稿](IC-RESULTS-01_v1.0.md)。S2、S3 有未吸收人员，两个 G2 入口与 G1 工作树清单有差异。本轮待 L0 复核，不进入正式汇总。
+G2 使用 [run_sim_g2.py](../../../scripts/run_sim_g2.py) 与 [qa_group_g2.py](../../../scripts/qa_group_g2.py)。[复跑清单](G2内核说明.md)和[自动复验脚本](reproduce.py)已切换至新入口。G1 的两条原命令仍只支持合成图，Q4、Q6 保留未实现状态。M1 的 `g2_m1.py` 读取旧版 `sim.runner`，其中的加载器结果只描述 G1。真实图接入请单独用 G2 命令验证。
+
+### G2 独立入口 · R3（2026-12-29）
+
+从仓库根目录运行。下列 SHA-256 按脚本原始字节计算。先用 `python -B -X utf8 scripts/g2_m1.py` 核对冻结清单，再按下表验证 G2 的 E1 未核联调。
+
+| 复跑命令 | 入口脚本 SHA-256 |
+|---|---|
+| `python scripts/run_sim_g2.py --graph data/processed/graph.json --group E1 --seed 1 --duration 7200` | `7f8ebe129c1f178640b2c42fc7fc242a87481259a564c427efca3b5377d6558b` |
+| `python scripts/qa_group_g2.py --graph data/processed/graph.json --group E1 --seed 1 --duration 7200` | `a2a87006cfccb68ab3dff2366b166539df8a21ddd88b1cb8aaaaeed3955336dc` |
+
+E6 的 Q2、Q5、Q6 和 E10 的 Q2、Q5 仍未通过。NCR-G2-02 待 L0 复验，结果契约保持送审状态。
+
+## 第二轮 · 未核联调历史记录
+
+从[内核说明与复跑命令](G2内核说明.md)开始。查看[门禁自查表](G2自查表.md)、[原始命令与退出码](evidence/r2/commands.txt)、[测试日志](evidence/r2/pytest.txt)及[结果契约送审稿](IC-RESULTS-01_v1.0.md)。S2、S3 有未吸收人员，当时的两个入口与 G1 冻结清单有差异。该批结果不进入正式汇总。
 
 ## 预检一 · PR #16 历史记录
 

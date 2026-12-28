@@ -1,4 +1,4 @@
-"""G2 真实图与合成运行的 Q1–Q7 质检。仅向标准输出写 JSON，不修改原记录。"""
+"""G1 合成运行的 Q1–Q7 质检。仅向标准输出写 JSON，不修改原记录。"""
 
 import argparse
 from collections import Counter
@@ -80,7 +80,7 @@ def q3_density(rows, record, edges):
     return f"峰值 {peak:.4f} 人/m²，截断 {clips} 次"
 
 
-def q4_queues(rows, sink_ids, sinks=None):
+def q4_queues(rows, sink_ids):
     """总队列不能代替逐汇点队列。即使部分观测缺失，也先报告已发现的负值。"""
     missing = False
     for row in rows:
@@ -92,11 +92,9 @@ def q4_queues(rows, sink_ids, sinks=None):
             continue
         require(set(queues) == sink_ids, f"{t} s 汇点集合不匹配")
         require(all(count(n) for n in queues.values()), f"{t} s 存在负队列或非整数队列")
-        if sinks is not None:
-            require(all(n <= sinks[k]["capacity"] for k,n in queues.items()), f"{t} s 队列超容")
         require(sum(queues.values()) == row["queued"], f"{t} s 逐汇点人数与排队总数不符")
     if missing:
-        raise NotImplementedError("缺少逐汇点 queue_by_sink，不能只用排队总数判定")
+        raise NotImplementedError("缺少逐汇点 queue_by_sink，当前到达即吸收，不能只用排队总数判定")
     return f"{len(sink_ids)} 个汇点的队列全程非负"
 
 
@@ -153,41 +151,25 @@ def check(function, *args):
         return {"status": "fail", "detail": str(exc)}
 
 
-def evaluate(graph, group, seed, duration, saved=None, *, config=DEFAULT_CONFIG, assign=None):
+def evaluate(graph, group, seed, duration, saved=None, *, config=DEFAULT_CONFIG):
     """两组共享同一张只读输入图。已保存的记录和轨迹仅用于 Q1–Q6。"""
     from jsonschema import Draft202012Validator
 
     params = load_config(config, duration=duration)
-    paired = {}
-    for key in dict.fromkeys(("E1", "E2", group)):
-        rec, observation = runner.evaluate_graph(
-            graph, group=key, seed=seed, duration=duration, config=params,
-            assign=assign if key == group else None)
-        if key == group:
-            record, state = rec, observation
-        if key in ("E1", "E2"):
-            edges = observation["data"]["edges"]
-            if graph.get("synthetic"):
-                widths = {edges[graph["entry_edge_id"]]["width"]}
-            else:
-                controlled = [e for e in edges.values() if e.get("width_controlled")]
-                if len(controlled) != 32:
-                    raise ValueError("Q7 受控边数量错误")
-                widths = {e["width"] for e in controlled}
-            paired[key] = {"width_m": widths.pop() if len(widths) == 1 else None,
-                           "T95_s": rec["T95_s"], "run_id": rec["run_id"]}
-        del observation
-    differences = []
+    runs = {
+        key: runner.evaluate_graph(graph, group=key, seed=seed, duration=duration, config=params)
+        for key in dict.fromkeys(("E1", "E2", group))
+    }
+    record, state = runs[group]
     if saved is None:
         rows = list(step_observations(state))
     else:
         source, rows = saved
         for key in ("config_hash", "run_id", "group", "data_status"):
             if record[key] != source[key]:
-                raise ValueError(f"{key} 与本次输入不符，请核对 --config、原始图和记录")
+                raise ValueError(f"{key} 与本次输入不符，请核对 --config、原始合成图和记录")
         if "run_fingerprint" in source and source["run_fingerprint"] != record["run_fingerprint"]:
-            raise ValueError("run_fingerprint 与本次图和配置不符")
-        differences = [k for k in record if record[k] != source.get(k)]
+            raise ValueError("run_fingerprint 与本次合成图和配置不符")
         record = source
     if [row["time_s"] for row in rows] != list(range(0, duration + 1, params.dt_s)):
         raise ValueError("轨迹缺步、乱序或未覆盖本次完整时段")
@@ -197,31 +179,27 @@ def evaluate(graph, group, seed, duration, saved=None, *, config=DEFAULT_CONFIG,
         f"{error.json_path} {error.message}"
         for error in Draft202012Validator(schema).iter_errors(record)
     ]
-    population = state["population"]
-    sinks = state["data"]["sinks"]
-    widths = {k: item["width_m"] for k, item in paired.items()}
-    times = {k: item["T95_s"] for k, item in paired.items()}
+    population = graph["population"]
+    sink_ids = {sink["sink_id"] for sink in graph["sinks"]}
+    paired = ("E1", "E2")
+    entry = graph["entry_edge_id"]
+    widths = {g: runs[g][1]["edges"][entry]["width"] for g in paired}
+    times = {g: runs[g][0]["T95_s"] for g in paired}
     checks = {
         "Q1": check(q1_conservation, rows, record, population),
         "Q2": check(q2_times, rows, record, population),
         "Q3": check(q3_density, rows, record, state["edges"]),
-        "Q4": check(q4_queues, rows, set(sinks), sinks),
+        "Q4": check(q4_queues, rows, sink_ids),
         "Q5": check(q5_unserved, rows, population),
         "Q6": check(q6_reroutes, rows),
         "Q7": check(q7_width, widths, times),
     }
-    if saved is not None:
-        for name, field in (("Q4", "queue_by_sink"), ("Q6", "reroute")):
-            if any(a.get(field) != b.get(field) for a,b in zip(rows, state["samples"])):
-                checks[name] = {"status": "fail", "detail": f"{field} 与同种子复跑不一致"}
-        if rows != state["samples"]:
-            differences.append("trace.jsonl")
     counts = Counter(item["status"] for item in checks.values())
     return {
         "run_id": record["run_id"],
         "data_status": record["data_status"],
-        "synthetic": record["data_status"] == "synthetic",
-        "source": "simulation",
+        "synthetic": True,
+        "source": "stub",
         "input": "record" if saved is not None else "in_memory",
         "group": group,
         "seed": seed,
@@ -229,26 +207,27 @@ def evaluate(graph, group, seed, duration, saved=None, *, config=DEFAULT_CONFIG,
         "population": population,
         "schema_errors": errors,
         "checks": checks,
-        "width_comparison": paired,
-        "replay_mismatches": differences,
+        "width_comparison": {
+            g: {"width_m": widths[g], "T95_s": times[g], "run_id": runs[g][0]["run_id"]}
+            for g in paired
+        },
         "summary": {key: counts[key] for key in ("pass", "fail", "not_implemented")},
     }
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="执行真实图或合成图 Q1–Q7，输出 JSON。默认在内存中检查迷你图 E1。",
+        description="执行合成图 Q1–Q7，输出 JSON。默认在内存中检查迷你图 E1。",
         allow_abbrev=False,
     )
-    parser.add_argument("--graph", type=Path, help="冻结图或合成图，默认使用迷你图")
+    parser.add_argument("--graph", type=Path, default=MINI_GRAPH, help="合成图，默认使用 mini_graph.json")
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG,
                         help="与仿真相同的配置，默认使用仓库的 config/config.yaml")
     target = parser.add_mutually_exclusive_group()
-    target.add_argument("--group", choices=runner.GROUP_STRATEGIES, help="在内存中复跑的实验组")
-    target.add_argument("--record", type=Path, help="已保存的运行记录，须有同目录 trace.jsonl")
-    parser.add_argument("--assign", type=Path, help="B2/B3 的原始分配文件")
+    target.add_argument("--group", choices=("E1", "E2", "B1"), help="在内存中复跑的实验组")
+    target.add_argument("--record", type=Path, help="已保存的合成记录，须有同目录 trace.jsonl")
     parser.add_argument("--seed", type=int, help="复跑种子，默认 1")
-    parser.add_argument("--duration", type=int, help="复跑时长（秒），真实图默认 7200，迷你图 600")
+    parser.add_argument("--duration", type=int, help="复跑时长（秒），默认 600")
     return parser
 
 
@@ -259,24 +238,20 @@ def main(argv: list[str] | None = None) -> int:
 
     saved = None
     try:
-        graph_path = args.graph or MINI_GRAPH
+        graph = runner.load_graph(args.graph)
         if args.record is not None:
             if args.seed is not None or args.duration is not None:
                 parser.error("--record 使用记录内的种子与时长，不能另传 --seed 或 --duration")
             record = json.loads(args.record.read_text(encoding="utf-8-sig"))
-            if not isinstance(record, dict) or record.get("data_status") not in {"synthetic","unverified","verified"}:
-                raise ValueError("运行记录缺少数据状态")
-            mini = record["data_status"] == "synthetic"
-            if record.get("synthetic", mini) is not mini:
+            if not isinstance(record, dict) or record.get("data_status") != "synthetic":
+                raise ValueError("当前只检查 data_status=synthetic 的新记录，旧记录请用新版夹具复跑")
+            if record.get("synthetic", True) is not True:
                 raise ValueError("synthetic 与 data_status 不一致")
-            if not mini and args.graph is None:
-                graph_path = DEFAULT_CONFIG.parents[1] / "data/processed/graph.json"
             identity = re.fullmatch(
-                r"(?:synthetic|S[0-3])_(E[0-9]+|B[1-4])_s([0-9]+)_t([0-9]+)_[0-9a-f]{12}(?:-dry)?",
-                record["run_id"],
+                r"synthetic_(E1|E2|B1)_s([0-9]+)_t([0-9]+)_[0-9a-f]{12}", record["run_id"]
             )
             if not identity:
-                raise ValueError("无法还原组别、种子和时长")
+                raise ValueError("无法从 G1 合成运行编号还原组别、种子和时长")
             group, seed, duration = identity.groups()
             with args.record.with_name("trace.jsonl").open(encoding="utf-8-sig") as trace:
                 saved = record, [json.loads(line) for line in trace]
@@ -284,18 +259,15 @@ def main(argv: list[str] | None = None) -> int:
         else:
             group = args.group or "E1"
             seed = args.seed if args.seed is not None else 1
-            duration = args.duration
-        graph = runner.load_graph(graph_path)
-        if duration is None:
-            duration = 600 if graph.get("synthetic") else 7200
-        report = evaluate(graph, group, seed, duration, saved, config=args.config, assign=args.assign)
+            duration = args.duration if args.duration is not None else 600
+        report = evaluate(graph, group, seed, duration, saved, config=args.config)
     except ValidationError as exc:
         parser.error(f"运行记录不符合 W3 约束 {exc.json_path} {exc.message}")
     except (OSError, KeyError, TypeError, ValueError) as exc:
         parser.error(str(exc))
 
     print(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False))
-    return 1 if report["schema_errors"] or report["summary"]["fail"] or report["replay_mismatches"] else 0
+    return 1 if report["schema_errors"] or report["summary"]["fail"] else 0
 
 
 if __name__ == "__main__":

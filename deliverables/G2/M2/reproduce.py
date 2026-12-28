@@ -13,7 +13,8 @@ from time import perf_counter
 from jsonschema import Draft202012Validator
 
 ROOT = Path(__file__).resolve().parents[3]
-HERE = Path(__file__).resolve().parent
+RUN = "scripts/run_sim_g2.py"
+QA = "scripts/qa_group_g2.py"
 GRAPH = "data/processed/graph.json"
 MINI = "tests/fixtures/mini_graph.json"
 SCHEMA = Draft202012Validator(json.loads((ROOT / "results/run_record.schema.json").read_bytes()))
@@ -64,7 +65,7 @@ def main():
         tag = "mini" if mini else group + "_s" + str(seed)
         graph, duration = (MINI, 600) if mini else (GRAPH, 7200)
         extra = ["--assign", str(plan)] if group == "B3" else []
-        name, elapsed, _ = execute(["scripts/run_sim.py", "--graph", graph, "--group", group,
+        name, elapsed, _ = execute([RUN, "--graph", graph, "--group", group,
                                      "--seed", str(seed), "--duration", str(duration), *extra])
         path = Path(name)
         record = json.loads(path.read_bytes())
@@ -88,7 +89,7 @@ def main():
 
     def qa(tag, path):
         extra = ["--assign", str(plan)] if tag == "B3" else []
-        body, _, rc = execute(["scripts/qa_group.py", "--record", str(path.relative_to(ROOT)), *extra],
+        body, _, rc = execute([QA, "--record", str(path.relative_to(ROOT)), *extra],
                               accepted=(0, 1))
         result = json.loads(body)
         (out / f"qa_{tag}.json").write_bytes((body+chr(10)).encode())
@@ -123,7 +124,7 @@ def main():
     if m3:
         log("M3 worktree " + subprocess.check_output(["git","rev-parse","HEAD"], cwd=m3, text=True).strip())
         log(execute(["proto/check_assign.py"], cwd=m3)[0])
-        execute(["scripts/run_sim.py", "--graph", GRAPH, "--group", "B2",
+        execute([RUN, "--graph", GRAPH, "--group", "B2",
                  "--assign", str(plan), "--dry"], accepted=(2,))
         paths["B3"] = run("B3")[0]
         log(execute(["deliverables/G2/M2/verify_exchange.py", "--record",

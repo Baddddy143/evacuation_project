@@ -7,8 +7,8 @@ from pathlib import Path
 
 import pytest
 
-from scripts import qa_group as qa
-from sim import runner
+from scripts import qa_group_g2 as qa
+from sim import runner_g2 as runner
 from sim.assignment import default_paths, load_plan
 from sim.config import DEFAULT_CONFIG, load_config
 from sim.inputs import DATA, prepare
@@ -100,8 +100,10 @@ def test_scenario_observations(group):
 
 
 def test_q4_q6_counterexamples():
-    assert qa.check(qa.q4_queues, [{"time_s": 5, "queued": 2, "queue_by_sink": {"X": 2}}],
-                    {"X"}, {"X": {"capacity": 1}})["status"] == "fail"
+    rows = [{"time_s": 5, "queued": 2, "queue_by_sink": {"X": 2}}]
+    assert qa.check(qa.q4_queues, rows, {"X"}, {"X": {"capacity": 2}})["status"] == "pass"
+    overflow = qa.check(qa.q4_queues, rows, {"X"}, {"X": {"capacity": 1}})
+    assert overflow["status"] == "fail" and "超容" in overflow["detail"]
     assert qa.check(qa.q6_reroutes, [{"time_s": 30, "reroute": {"changed": 2, "eligible": 10}}])["status"] == "fail"
     assert qa.check(qa.q6_reroutes, [{"time_s": 30, "reroute": {"changed": 1, "eligible": 10}}])["status"] == "pass"
 
@@ -128,22 +130,36 @@ def test_metrics_thresholds_and_missing_data():
         compute_metrics(state)
 
 
-def test_assignment_hash_mode_and_mass(tmp_path):
+@pytest.fixture
+def s0_network():
     cfg = load_config(DEFAULT_CONFIG, duration=30)
     data = prepare(runner.load_graph(GRAPH), "B2", cfg)
     net = _Network(routing_edges(data["edges"], set(), {})[0], {})
     defaults = default_paths(data, net)
+    return cfg, data, net, defaults
+
+
+@pytest.fixture
+def s0_plan(s0_network):
+    """按默认门和方式构造一份可供 B2、B3 验证的 S0 方案。"""
+    cfg, data, _, defaults = s0_network
     rows = []
     for z, zone in sorted(data["zones"].items()):
         gate = zone["default_gate"]
         mode = data["sinks"][defaults[z][0]]["type"]
         rows.append(dict(zone_id=z, gate_id=gate, route_id=f"R:{z}:{gate}:{mode}", mode=mode,
                          flow=zone["population"], guide_point=None, guide_count=0, compliance=0.3))
-    plan = dict(synthetic=False, data_status="unverified", contract_id="IC-ASSIGN-01",
+    return dict(synthetic=False, data_status="unverified", contract_id="IC-ASSIGN-01",
                 contract_version="1.0", format_version="1.0", scenario_id="S0",
                 created_at="2026-12-27T00:00:00+08:00", assign_id="ASG-S0-20261227T000000-00000000",
                 config_hash=cfg.config_hash, graph_hash=data["hashes"]["graph"], total_flow=10000,
                 c0=0.3, clearance_time_s=1800, detour_limit=1.2, records=rows)
+
+
+def test_assignment_hash_mode_and_mass(tmp_path, s0_network, s0_plan):
+    cfg, data, net, defaults = s0_network
+    plan = s0_plan
+    rows = plan["records"]
     path = tmp_path / "test-only.json"
 
     def check(doc):
@@ -159,3 +175,97 @@ def test_assignment_hash_mode_and_mass(tmp_path):
         check(dict(plan, records=[dict(rows[0], mode="taxi", route_id="R:Z01:G_SOUTH:taxi"), *rows[1:]]))
     with pytest.raises(ValueError, match="哈希"):
         check(dict(plan, graph_hash="b"*64))
+
+
+@pytest.mark.parametrize("audit", [None, {"msa_rounds": 1, "converged": False}])
+def test_b3_single_validation_record(tmp_path, s0_plan, audit):
+    if audit is not None:
+        s0_plan["audit"] = audit
+    path = tmp_path / "test-only.json"
+    path.write_text(json.dumps(s0_plan), encoding="utf-8")
+    record, state = runner.evaluate_graph(
+        runner.load_graph(GRAPH), group="B3", seed=1, duration=30,
+        config=load_config(DEFAULT_CONFIG, duration=30), assign=path)
+    assert record["iterations"] == 1 and record["converged"] is False
+    assert runner.exchange(record, state)["iteration"] == 1
+
+
+@pytest.mark.parametrize("audit", [
+    {"msa_rounds": 2},
+    {"converged": True},
+    {"msa_rounds": 3, "converged": True},
+])
+def test_b3_rejects_conflicting_msa_claims(tmp_path, s0_plan, audit):
+    path = tmp_path / "test-only.json"
+    path.write_text(json.dumps(dict(s0_plan, audit=audit)), encoding="utf-8")
+    with pytest.raises(ValueError, match="B3.*msa_rounds=1.*converged=false"):
+        runner.evaluate_graph(
+            runner.load_graph(GRAPH), group="B3", seed=1, duration=30,
+            config=load_config(DEFAULT_CONFIG, duration=30), assign=path)
+
+
+@pytest.fixture
+def assignment_file(tmp_path, monkeypatch, s0_plan):
+    folder = tmp_path / "plans"
+    folder.mkdir()
+    path = folder / "assign_S0.json"
+    path.write_text(json.dumps(s0_plan), encoding="utf-8")
+    monkeypatch.chdir(tmp_path)
+    return path
+
+
+def assigned_run(path, group="B3"):
+    return runner.evaluate_graph(
+        runner.load_graph(GRAPH), group=group, seed=1, duration=30,
+        config=load_config(DEFAULT_CONFIG, duration=30), assign=path)
+
+
+@pytest.mark.parametrize("group", ["B2", "B3"])
+def test_assignment_path_forms_replay_both_ways(assignment_file, group):
+    relative = assignment_file.relative_to(Path.cwd())
+    absolute_record, state = assigned_run(assignment_file, group)
+    relative_record, _ = assigned_run(relative, group)
+    assert absolute_record["assign_file"] == assignment_file.name
+    assert relative_record == absolute_record
+    for record, replay_path in ((absolute_record, relative), (relative_record, assignment_file)):
+        report = qa.evaluate(runner.load_graph(GRAPH), group, 1, 30,
+                             (record, state["samples"]), assign=replay_path)
+        assert report["schema_errors"] == report["replay_mismatches"] == []
+
+
+def test_legacy_assignment_label_requires_matching_hash_and_name(assignment_file):
+    record, state = assigned_run(assignment_file)
+    legacy = dict(record, assign_file="../original/assign_S0.json")
+
+    def mismatches(saved):
+        report = qa.evaluate(runner.load_graph(GRAPH), "B3", 1, 30,
+                             (saved, state["samples"]), assign=assignment_file)
+        return report["replay_mismatches"]
+
+    assert mismatches(legacy) == []
+    assert legacy["assign_file"] == "../original/assign_S0.json"
+    assert "assign_file" in mismatches(dict(legacy, assign_file="../original/other.json"))
+    assert "assign_hash" in mismatches(dict(legacy, assign_hash="f" * 64))
+
+
+def test_assignment_same_name_different_records_rejected(assignment_file, s0_plan, s0_network):
+    record, state = assigned_run(assignment_file)
+    other = Path("second") / assignment_file.name
+    other.parent.mkdir()
+    cfg, data, _, _ = s0_network
+    row = s0_plan["records"][0]
+    row.update(guide_point=next(iter(data["guides"])), guide_count=1,
+               compliance=round(cfg.c0 + (1 - cfg.c0) / row["flow"], 6))
+    s0_plan["audit"] = {"assign_hash": record["assign_hash"]}
+    other.write_text(json.dumps(s0_plan), encoding="utf-8")
+    with pytest.raises(ValueError, match="V15"):
+        assigned_run(other)
+    # 即使第二份方案有自己的正确摘要，仍不能用它复验第一份方案。
+    canonical = json.dumps(s0_plan["records"], sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    s0_plan["audit"]["assign_hash"] = sha256(canonical.encode()).hexdigest()
+    other.write_text(json.dumps(s0_plan), encoding="utf-8")
+    other_record, _ = assigned_run(other)
+    assert other_record["assign_hash"] != record["assign_hash"]
+    with pytest.raises(ValueError, match="run_id|assign_hash"):
+        qa.evaluate(runner.load_graph(GRAPH), "B3", 1, 30,
+                    (record, state["samples"]), assign=other)

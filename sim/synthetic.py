@@ -1,6 +1,10 @@
-"""隔离的合成夹具校验，推进使用共同引擎。"""
+"""共用合成图校验。仅 G1 使用下方的固定路径、到达即吸收模型。"""
 
-from math import isfinite
+from collections import Counter
+from math import ceil, isfinite
+from random import Random
+
+from .config import RunConfig
 
 GATES = ("G_NORTH", "G_SOUTH", "G_INNER_1", "G_INNER_2")
 MODES = ("metro", "bus", "taxi", "lodging", "home")
@@ -44,6 +48,7 @@ def validate(graph):
     if edges[entry]["type"] != "corridor":
         raise ValueError("合成图入口必须是走廊")
     total = 0
+    routes = []
     for zone in zones.values():
         count, covered = zone["population"], zone["covered_count"]
         if type(count) is not int or type(covered) is not int or not 0 <= covered <= count:
@@ -64,5 +69,67 @@ def validate(graph):
         if len(exits) != 1 or node not in sinks:
             raise ValueError("每条合成路径须经过一扇门并终止于汇点")
         total += count
+        routes.append((count, path, exits[0], sinks[node]["type"]))
     if total != population:
         raise ValueError("分区人口合计与初始总数不符")
+    return edges, zones, gates, routes
+
+
+def simulate(graph: dict, seed: int, duration: int, config: RunConfig) -> dict:
+    """沿用 G1 共同入口放行规则，轨迹不合成逐汇点队列或换路观测。"""
+    edges, zones, gates, routes = validate(graph)
+    dt = config.dt_s
+    entry = graph["entry_edge_id"]
+    travel_steps = {key: ceil(edge["length"] / (config.v0 * dt)) for key, edge in edges.items()}
+    observed = {
+        key: {"length": edge["length"], "width": edge["width"], "occupancy": []}
+        for key, edge in edges.items()
+    }
+    people = [(path, gate, mode) for count, path, gate, mode in routes for _ in range(count)]
+
+    # 仅在共同通道出口限流。第 i 人须等到累计通行名额达到 i。
+    Random(seed).shuffle(people)
+    quota = edges[entry]["width"] * config.corridor_flow * dt
+    active = [
+        (travel_steps[entry] + ceil(i / quota) - 1, path, gate, mode)
+        for i, (path, gate, mode) in enumerate(people, start=1)
+    ]
+    by_gate = dict.fromkeys(GATES, 0)
+    by_mode = dict.fromkeys(MODES, 0)
+    absorbed = []
+    samples = []
+    for step in range(duration // dt + 1):
+        remaining = []
+        counts = Counter()
+        for due, path, gate, mode in active:
+            if step == due:
+                path = path[1:]
+                if not path:
+                    by_gate[gate] += 1
+                    by_mode[mode] += 1
+                    continue
+                due = step + travel_steps[path[0]]
+            remaining.append((due, path, gate, mode))
+            counts[path[0]] += 1
+        active = remaining
+        for key, edge in observed.items():
+            edge["occupancy"].append(counts[key])
+        absorbed.append(sum(by_gate.values()))
+
+        occupancy = {key: counts[key] for key in edges}
+        density = [occupancy[k] / (e["length"] * e["width"]) for k, e in edges.items()]
+        in_network = sum(occupancy.values())
+        if in_network + absorbed[-1] != graph["population"]:
+            raise ValueError("观测人数不守恒")
+        samples.append({
+            "time_s": step * dt, "absorbed": absorbed[-1], "in_network": in_network,
+            "queued": 0, "edge_occupancy": occupancy, "peak_density": min(5.4, max(density)),
+            "density_clip_count": sum(rho > 5.4 for rho in density),
+        })
+
+    return {
+        "population": graph["population"], "dt_s": dt, "duration_s": duration,
+        "zones": zones, "c0": config.c0, "edges": observed, "samples": samples,
+        "absorbed_cumulative": absorbed, "gate_ids": gates,
+        "served_by_gate": by_gate, "served_by_mode": by_mode,
+    }

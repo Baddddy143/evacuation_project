@@ -28,6 +28,8 @@ def invoke(cwd, script, *args):
     [
         ("run_sim.py", ("--graph", "--config", "--seed", "--duration", "--group", "--strategy", "--assign", "--dry")),
         ("qa_group.py", ("--group", "--record", "--config")),
+        ("run_sim_g2.py", ("--graph", "--config", "--seed", "--duration", "--group", "--strategy", "--assign", "--dry")),
+        ("qa_group_g2.py", ("--graph", "--group", "--record", "--config", "--assign")),
         ("aggregate.py", ("--group",)),
         ("check_config.py", ("--config", "--expect-hash")),
     ],
@@ -50,18 +52,19 @@ def test_help(tmp_path, script, flags):
         (["--seed", "-1"], "--seed"),
     ],
 )
-def test_bad_arguments_fail_before_simulation(tmp_path, args, expected):
-    result = invoke(tmp_path, "run_sim.py", *args)
+@pytest.mark.parametrize("script", ["run_sim.py", "run_sim_g2.py"])
+def test_bad_arguments_fail_before_simulation(tmp_path, script, args, expected):
+    result = invoke(tmp_path, script, *args)
     assert result.returncode == 2
     assert expected in result.stderr
     assert not result.stdout
     assert not list(tmp_path.iterdir())
 
 
-def test_qa_emits_utf8_json_with_gbk_stdout(tmp_path):
+def test_qa_emits_utf8_json_with_gbk_stdout(tmp_path, sim_cli):
     # 仅在测试子进程模拟 GBK，确保密度单位中的 ² 能原样输出。
     result = subprocess.run(
-        [sys.executable, "-B", str(SCRIPTS / "qa_group.py"), "--group", "E1"],
+        [sys.executable, "-B", sim_cli.qa.__file__, "--group", "E1"],
         cwd=tmp_path,
         capture_output=True,
         env={**os.environ, "PYTHONIOENCODING": "gbk:strict"},
@@ -70,4 +73,4 @@ def test_qa_emits_utf8_json_with_gbk_stdout(tmp_path):
     assert result.returncode == 0, result.stderr
     report = json.loads(result.stdout.decode("utf-8"))
     assert "人/m²" in report["checks"]["Q3"]["detail"]
-    assert report["summary"] == {"pass": 7, "fail": 0, "not_implemented": 0}
+    assert report["summary"] == sim_cli.expected_summary

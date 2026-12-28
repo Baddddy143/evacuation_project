@@ -14,13 +14,13 @@ from sim.runner import GROUP_STRATEGIES, resolve_strategy, run_simulation
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="G2 仿真，未核输入输出 draft，合成夹具另存。",
+        description="G1 合成迷你图仿真（stub），结果单独存入 results/synthetic/。",
         allow_abbrev=False,
     )
-    parser.add_argument("--graph", type=Path, help="冻结图或 synthetic=true 夹具")
+    parser.add_argument("--graph", type=Path, help="标记 synthetic=true 的图文件（JSON）")
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG,
                         help="JSON 兼容的配置，默认使用仓库的 config/config.yaml")
-    parser.add_argument("--group", choices=GROUP_STRATEGIES, default="E1", help="G2 场景 E1/E2、E3/E4、E5/E6、E9/E10，B1–B3")
+    parser.add_argument("--group", choices=GROUP_STRATEGIES, default="E1", help="合成测试支持 E1（默认，使用图中宽度）、E2 和 B1（入口宽度 5.1 m）")
     parser.add_argument("--seed", type=int, default=1, help="非负随机种子，默认 1")
     parser.add_argument(
         "--duration", type=int, default=7200, help="时长（秒），0 至 7200，须为配置步长的整数倍"
@@ -57,7 +57,7 @@ def main(argv: list[str] | None = None) -> int:
     if output is not None:
         print(output)
     else:
-        print("干跑已通过 Schema 校验，未写入结果。")
+        print("合成干跑已通过 Schema 校验，未写入结果。")
     return 0
 
 

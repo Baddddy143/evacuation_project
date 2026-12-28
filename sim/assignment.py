@@ -61,6 +61,9 @@ def load_plan(path, data, group, config, net, defaults):
     converged = audit.get("converged", False)
     if rounds > 5 or type(converged) is not bool:
         raise ValueError("轮次或收敛标记无效")
+    # G2 的 B3 只验证一次分配，不能根据上游声明认定 MSA 已收敛。
+    if group == "B3" and (rounds != 1 or converged):
+        raise ValueError("G2 B3 单轮验证要求 audit.msa_rounds=1 且 audit.converged=false")
     by_zone = defaultdict(list)
     gates, modes, points = Counter(), Counter(), set()
     mode_map = {s["type"]: k for k,s in data["sinks"].items()}
@@ -111,8 +114,7 @@ def load_plan(path, data, group, config, net, defaults):
         c = config.c0 + (1-config.c0) * zone["covered_count"] / zone["population"]
         if any(number(r["compliance"], "compliance") > 1 or r["compliance"] != round(c, 6) for r in rows):
             raise ValueError(f"V9 服从概率冲突 {z}")
-    label = path.name if path.is_absolute() else path.as_posix()
-    data["assignment"] = dict(assign_hash=digest, assign_file=label,
+    data["assignment"] = dict(assign_hash=digest, assign_file=path.name,
                               iterations=rounds, converged=converged)
     return by_zone
 
