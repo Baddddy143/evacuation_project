@@ -1,0 +1,11 @@
+python : Traceback (most recent call last):
+所在位置 行:1 字符: 600
++ ... rse HEAD)"; python -B -X utf8 scripts/g2_m1.py 1> "$ev\G2-07_M2_PR18_ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "D:\Course_Exercise\evacuation_project\.review-pr18\scripts\g2_m1.py", line 52, in <module>
+    assert not (stats['work_exceptions'] or stats['archive_exceptions']), (
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: G1 清单校验失败：work_exceptions=['scripts/qa_group.py', 'scripts/run_sim.py'], archive_exceptions=[]
