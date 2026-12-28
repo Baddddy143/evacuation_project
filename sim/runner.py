@@ -6,8 +6,8 @@ import json
 from pathlib import Path
 
 from . import synthetic
-from .config import DEFAULT_CONFIG, GROUP_STRATEGIES, RunConfig, load_config
-from .metrics import compute_metrics, step_observations
+from .config import DEFAULT_CONFIG, DT_S, GROUP_STRATEGIES, RunConfig, load_config
+from .metrics import compute_metrics, step_observations, synthetic_metrics
 from .run_contract import record_filename, resolve_strategy
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
@@ -70,7 +70,7 @@ def evaluate_graph(
         "assign_file": None,
         "iterations": 0,
         "converged": None,
-        **compute_metrics(state),
+        **(compute_metrics(state) if config.dt_s == DT_S else synthetic_metrics(state, config)),
         "served_by_gate": state["served_by_gate"],
         "served_by_mode": state["served_by_mode"],
         "config_hash": config.config_hash,

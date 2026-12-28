@@ -1,0 +1,10 @@
+﻿run,run_id,data_status,schema,identity,n_metrics,trace_rows,density_clip_events,Q4,Q6_violations,snapshots,edge_rows,empty_mean_rows,completed_traversals
+mini,synthetic_E1_s1_t600_7bf2706a3e9f,synthetic,PASS,PASS,8,121,0,PASS,[],20,160,139,320
+E1_s1,S0_E1_s1_t7200_25a4361c24d4-dry,unverified,PASS,PASS,8,1441,4972,PASS,[],240,80400,77932,133405
+E1_s2,S0_E1_s2_t7200_25a4361c24d4-dry,unverified,PASS,PASS,8,1441,5094,PASS,[],240,80400,77588,140062
+E2_s1,S0_E2_s1_t7200_c380bbe06a0c-dry,unverified,PASS,PASS,8,1441,4547,PASS,[],240,80400,78174,128720
+E2_s2,S0_E2_s2_t7200_c380bbe06a0c-dry,unverified,PASS,PASS,8,1441,4006,PASS,[],240,80400,77849,134903
+E4_s1,S1_E4_s1_t7200_4ce7a2432848-dry,unverified,PASS,PASS,8,1441,4319,PASS,[],240,80400,78368,129359
+E6_s1,S2_E6_s1_t7200_4bcbee19915b-dry,unverified,PASS,PASS,8,1441,5006,PASS,"[[60, 4000, 10000], [240, 2035, 7950]]",240,80400,78393,109846
+E10_s1,S3_E10_s1_t7200_2a0790c85672-dry,unverified,PASS,PASS,8,1441,7427,PASS,[],240,80400,78879,83450
+B3_s1,S0_B3_s1_t7200_e311677153bc-dry,unverified,PASS,PASS,8,1441,4440,PASS,[],240,80400,78102,125109

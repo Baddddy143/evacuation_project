@@ -99,6 +99,19 @@ def test_scenario_observations(group):
     qa.q1_conservation(state["samples"], record)
 
 
+def test_incident_log_independent_of_target_order():
+    record, state = run("E6", duration=120)
+    assert state["guidance"]
+    t, radius, _ = state["guidance"][0]
+    targets = {"z": 2, "a": 1}
+    state["guidance"] = [(t, radius, targets)]
+    first = runner.diagnostics(record, state)
+    assert list(targets) == ["z", "a"]
+    state["guidance"] = [(t, radius, dict(reversed(targets.items())))]
+    assert first == runner.diagnostics(record, state)
+    assert "区内重定向指令 3 按目标边统计 {'a': 1, 'z': 2}" in first
+
+
 def test_q4_q6_counterexamples():
     rows = [{"time_s": 5, "queued": 2, "queue_by_sink": {"X": 2}}]
     assert qa.check(qa.q4_queues, rows, {"X"}, {"X": {"capacity": 2}})["status"] == "pass"

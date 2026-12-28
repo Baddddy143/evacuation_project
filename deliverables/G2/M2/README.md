@@ -1,5 +1,20 @@
 # G2 · M2 仿真内核
 
+## R4 复验 · 2026-12-29
+
+**PR #18 保持 Draft。** [335 项测试通过](evidence/r4/pytest.txt)，[G1 工作树与归档](evidence/r4/g2_m1.txt)各 151/151。迷你图、E1、E2、E4 和 B3 各通过七项质检。E6 和 E10 仍有滞留，总检退出 1。真实图结果仅作 UNVERIFIED 联调。
+
+先按[内核说明 §1](G2内核说明.md)准备依赖和 PR #15 的独立工作树，再在 M2 仓库根目录运行。即使总检返回 1，也可单独执行最后一条命令复核事故组。
+
+```sh
+python -B -X utf8 scripts/g2_m1.py
+pytest -q
+python deliverables/G2/M2/reproduce.py --m3-root ../m3-readonly
+python deliverables/G2/M2/check_closures.py --out results/g2_checks
+```
+
+[自查表与联合复核清单](G2自查表.md)列出未关闭项。[逐次命令](evidence/r4/commands.txt)含四类输出的 SHA-256、耗时和退出码。[结果契约](IC-RESULTS-01_v1.0.md)已由 M2 签署，待 M3 确认和 L0 批准登记。
+
 ## NCR-G2-02 · 入口兼容性整改
 
 G2 使用 [run_sim_g2.py](../../../scripts/run_sim_g2.py) 与 [qa_group_g2.py](../../../scripts/qa_group_g2.py)。[复跑清单](G2内核说明.md)和[自动复验脚本](reproduce.py)已切换至新入口。G1 的两条原命令仍只支持合成图，Q4、Q6 保留未实现状态。M1 的 `g2_m1.py` 读取旧版 `sim.runner`，其中的加载器结果只描述 G1。真实图接入请单独用 G2 命令验证。
