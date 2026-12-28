@@ -102,6 +102,11 @@ def main(argv=None) -> int:
         print("[result] INTEGER_CHECK_FAIL; 不写 assign")
         return 5
     assign = ap.build_assign(scenario, x_int, checks_int, msa)
+    # G1 的 build_assign 固定 synthetic/data_status 并计算合成图摘要；G2 真实图
+    # 的信封在新增脚本内覆盖，不改冻结的 G1 文件。
+    assign["synthetic"] = False
+    assign["data_status"] = "unverified"
+    assign["graph_hash"] = scenario["graph_hash"]
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(assign, ensure_ascii=False, indent=2), encoding="utf-8")
