@@ -13,39 +13,14 @@ from comparison import write_table
 
 M2 = Path(__file__).resolve().parents[1]
 ROOT = M2.parents[2]
-REL = Path("deliverables/G2/M3")
 GRAPH = "data/processed/graph.json"
 CONFIG = "config/config.yaml"
-BASE_GRAPH = "1d23e85cd3c87ff4524fabe82ed31dbaaa778ac7d846ea652e0b73c94102a372"
+sys.path.insert(0, str(M2))
+from b3_compat import check_inputs as intake, require
 
 
 def digest(path):
     return sha256(path.read_bytes()).hexdigest()
-
-
-def require(ok, message):
-    if not ok:
-        raise ValueError(message)
-
-
-def intake(plan, data, reference):
-    """检查两端共用的身份。字段、能力与绕行另由双方校验器检查。"""
-    for doc in (plan, data):
-        require(doc["scenario_id"] == "S0" and doc["synthetic"] is False
-                and doc["data_status"] == "unverified", "仅接受 S0 未核非合成输入")
-        require(doc["config_hash"] == digest(ROOT / CONFIG) == reference["config_hash"]
-                and doc["graph_hash"] == digest(ROOT / GRAPH) == BASE_GRAPH, "配置或图不匹配")
-        require((doc["clearance_time_s"], doc["detour_limit"], doc["c0"])
-                == (1800, 1.2, 0.3), "能力窗、绕行或服从基准变化，不能直接对比")
-    encoded = json.dumps(plan["records"], ensure_ascii=False, sort_keys=True,
-                         separators=(",", ":"), allow_nan=False).encode("utf-8")
-    expected = sha256(encoded).hexdigest()
-    audit = plan["audit"]
-    require(audit["assign_hash"] == expected, "V15 规范摘要不符")
-    rounds = audit.get("msa_rounds", 1)
-    require(type(rounds) is int and rounds == 1 and audit.get("converged", False) is False,
-            "B3 仅接收一次独立验证，保留原件并复核轮次")
-    return expected
 
 
 def execute(tag, args, cwd, out, allowed=(0,)):
@@ -111,18 +86,9 @@ def review(m3, plan_path, input_path, out):
         # 原始 stdout 已单独留档。按 reproduce.py 的 LF 格式另存交接文件。
         (out / "qa_B3.json").write_bytes(qa.replace(b"\r\n", b"\n"))
 
-        # verify_exchange.py 使用固定文件名。只在临时副本中映射本次输入。
-        view = work / "reader"
-        (view / REL / "inputs").mkdir(parents=True)
-        (view / "proto").mkdir()
-        for script in ("assign_proto.py", "g2_assign.py"):
-            shutil.copyfile(m3 / "proto" / script, view / "proto" / script)
-        for src, name in ((saved, "assign_S0.json"), (costs, "inputs/assign_inputs_S0.json")):
-            dst = view / REL / name
-            shutil.copyfile(src, dst)
-            require(digest(src) == digest(dst), "回读原件不符")
         execute("readback", [M2 / "verify_exchange.py", "--record", result,
-                             "--m3-root", view], ROOT, out)
+                             "--m3-root", m3, "--assign", saved, "--input", costs,
+                             "--manifest", out / "inputs.sha256"], ROOT, out)
     require(digest(saved) == digest(plan_path) and digest(costs) == digest(input_path),
             "运行过程中来源文件发生变化，请锁定输入后重新运行")
     write_table(out / "comparison.csv", reference, record)

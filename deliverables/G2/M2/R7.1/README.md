@@ -12,7 +12,7 @@ M2 以 [PR #21 的 4bf4eb7](https://github.com/Baddddy143/evacuation_project/com
 | M3 接收阻抗 | `proto/g2_assign.py` 通过 `--input` 读取分配输入，按 `zone_gate_walktimes` 和 `gate_sink_walktimes` 建 64、20 个分段成本键。此版本没有直接读取 M2 阻抗的 CLI 参数。 | 单纯设置 `--rounds 2` 无法证明使用过阻抗。M3 负责转换、求解及留证，M2 不代填新方案。 |
 | M3 → M2 | `proto/check_assign.py` 可显式传入 `--input`、`--assign` 和 `--config`。[M2 加载器](../../../../sim/assignment.py)独立依据图、配置与现有默认路径检查方案。 | M3 四约束与 M2 图上准入都要过。V15 在 M3 侧要求声明摘要。M2 单独运行虽然允许缺省，不能据此跳过 M3 检查。 |
 | 运行身份 | [运行器](../../../../sim/runner_g2.py)用图及旁表摘要、宽度、配置、方案摘要、轮次等生成运行标识。仅改文件名、编号或日期，可能得到相同的 `run_id`。 | 先分离输出目录，再核对完整摘要。相同分配也允许有真实的再求解过程，不应伪造差异。 |
-| M2 阻抗回读 | [现有读包脚本](../verify_exchange.py)固定从 M3 工作树相对路径读取 `assign_S0.json` 和 `inputs/assign_inputs_S0.json`。 | 若直接指向旧工作树，核对的是旧方案。每次须给出实际输入，并核对被读取文件的原始字节。 |
+| M2 阻抗回读 | [现有读包脚本](../verify_exchange.py)保留首包默认路径。自 [R7.2](../R7.2/README.md) 起，也可成对指定 `--assign` 和 `--input`。 | 独立验证始终传入本次原件和 `--manifest`。回读时对照 `inputs.sha256` 检查文件名与原始字节。 |
 
 ### 固定比较条件
 
@@ -58,7 +58,7 @@ python -B -X utf8 deliverables/G2/M2/R7.1/run_once.py --m3-root ../m3-readonly -
 python -B -X utf8 deliverables/G2/M2/R7.1/run_once.py --m3-root ../m3-readonly --assign ../M3-next/assign_S0.json --input ../M3-next/assign_inputs_S0.json --out ../B3-candidate-review
 ```
 
-[验证工具](run_once.py)依次调用 M3 的 `proto/check_assign.py`、M2 的 `run_sim_g2.py --dry`、实际仿真、`qa_group_g2.py --record` 与 `verify_exchange.py`。工具执行 M3 工作树中的 Python 代码，须使用已核对的代码副本。仿真使用临时目录中的 M2 文件副本，回读时只将本次方案和输入表在临时副本内按既有读包路径映射，并检查字节摘要。两份仓库内的结果与原件均不覆盖。
+[验证工具](run_once.py)依次调用 M3 的 `proto/check_assign.py`、M2 的 `run_sim_g2.py --dry`、实际仿真、`qa_group_g2.py --record` 与 `verify_exchange.py`。工具执行 M3 工作树中的 Python 代码，须使用已核对的代码副本。仿真使用临时目录中的 M2 文件副本，回读时直接传入本次留档的方案、分配输入及摘要清单。两份仓库内的结果与原件均不覆盖。
 
 每次选择仓库外**尚不存在**的输出目录。命令以 `0` 表示本次检查成功，`1` 表示 QA 仍有未通过项，`2` 表示输入、执行或回读失败。发生错误时先看终端与各检查步骤的日志，改用新目录重试。只要输出目录已建立，失败时也要保留已有材料。检查通过不能代替 M3 的再求解证明。
 
