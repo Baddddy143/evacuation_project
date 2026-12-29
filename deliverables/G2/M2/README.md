@@ -8,7 +8,7 @@
 
 ## 复跑与证据
 
-M2 在 R4 新增边界用例后，[335 项测试通过](evidence/r4/pytest.txt)，[G1 工作树与归档](evidence/r4/g2_m1.txt)各 151/151。迷你图、E1、E2、E4 和 B3 各通过七项质检。E6 和 E10 仍有滞留，总检退出 1。真实图结果仅作 UNVERIFIED 联调。
+[R6 本机复验](evidence/r6/README.md)中，[335 项测试通过](evidence/r6/pytest.txt)，[G1 工作树与归档](evidence/r6/g2_m1.txt)各 151/151。G2 迷你图、E1、E2、E4 和 B3 各通过七项质检。E6 和 E10 仍有滞留，总检退出 1。真实图结果仅作 UNVERIFIED 联调。
 
 先按[内核说明 §1](G2内核说明.md)准备依赖和 PR #15 的独立工作树，再在 M2 仓库根目录运行。即使总检返回 1，也可单独执行最后一条命令复核事故组。
 
@@ -19,7 +19,7 @@ python deliverables/G2/M2/reproduce.py --m3-root ../m3-readonly
 python deliverables/G2/M2/check_closures.py --out results/g2_checks
 ```
 
-[自查表](G2自查表.md)列出各项证据与限制。[R4 命令日志](evidence/r4/commands.txt)含四类输出的 SHA-256、耗时和退出码。复跑所用的 M3 版本见[内核说明 §1](G2内核说明.md)。
+[自查表](G2自查表.md)列出各项证据与限制。[R6 命令日志](evidence/r6/commands.txt)含四类输出的 SHA-256、耗时和退出码。复跑所用的 M3 版本见[内核说明 §1](G2内核说明.md)。
 
 ### E1 与 E2 快速核对
 
@@ -50,7 +50,7 @@ G2 使用 [run_sim_g2.py](../../../scripts/run_sim_g2.py) 与 [qa_group_g2.py](.
 | `python scripts/run_sim_g2.py --graph data/processed/graph.json --group E1 --seed 1 --duration 7200` | `7f8ebe129c1f178640b2c42fc7fc242a87481259a564c427efca3b5377d6558b` |
 | `python scripts/qa_group_g2.py --graph data/processed/graph.json --group E1 --seed 1 --duration 7200` | `a2a87006cfccb68ab3dff2366b166539df8a21ddd88b1cb8aaaaeed3955336dc` |
 
-E6 的 Q2、Q5、Q6 和 E10 的 Q2、Q5 仍未通过。E6 的 60 秒与 240 秒两窗换路率超限，见[窗口明细](evidence/r4/q6_exceptions.csv)。Q6 仍要求每个有效窗口低于 20%，边界强制改道计入。
+E6 的 Q2、Q5、Q6 和 E10 的 Q2、Q5 仍未通过。E6 的 60 秒与 240 秒两窗换路率超限，见[窗口明细](evidence/r4/q6_exceptions.csv)和[九区及跨层限制](G2事故场景已知限制与复核说明.md)。Q6 仍要求每个有效窗口低于 20%，边界强制改道计入。
 
 ## 第二轮 · 未核联调历史记录
 

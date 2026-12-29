@@ -1,0 +1,74 @@
+{
+  "scope": "M2 rerun of M3 reader / UNVERIFIED / single iteration only",
+  "reader_at": "36cb4e7cbe22bcd0f5ca7e50179c81fb4e29975a",
+  "assign_at": "848f5db6162d69e7057dd0788effef76e4be61d6",
+  "source_at": "93162f6e2680348f453c471cdd02f51411fa5501",
+  "pr20_compared_to": "c6aafe61279fa29cb27b13ce0071fdd1fa1c74d8",
+  "zip_label_override": "PR #18 93162f6:deliverables/G2/M2/evidence/r2/B3-UNVERIFIED.zip",
+  "zip_sha256": "5302c00a696b053f06e33eec74be1ffad45833ba76a1dce34e20eb86340cc049",
+  "same_as_r6_simulation": {
+    "results/S0_B3_s1_t7200_e311677153bc-dry/run_record.draft.json": "c9fc65cb38834b8c0466375ef4a6ee89a381fa9b53431cc28e1c01ac121f5527",
+    "results/S0_B3_s1_t7200_e311677153bc-dry/iter_1/realized_edge_times.json": "5e79ea921947d762b637eb1c5a3fc198dda77016042cfceb4ca1fe5bac6c48c1",
+    "results/S0_B3_s1_t7200_e311677153bc-dry/run.log": "1fded3224b96ec98c292d6ec465c86115aa776783cb035182d8bca09202c4dc5",
+    "results/S0_B3_s1_t7200_e311677153bc-dry/trace.jsonl": "9f454fca0352d9d560d58763d8137a6148eabef299502893bed956dbc77558e0",
+    "deliverables/G2/M2/evidence/r2/qa_B3.json": "89f8569043d84de7da46f24bd4f070591a1203012e2f077c1a76c1839af67bb0"
+  },
+  "single_round": {
+    "iter_dirs": [
+      "1"
+    ],
+    "iterations": 1,
+    "converged": false,
+    "note": "只验证一轮；不等同于 MSA 收敛"
+  },
+  "assign": {
+    "assign_file": "assign_S0.json",
+    "record_assign_hash": "1459217837e10d822b27d27053b7c83c2fa93eb27722a10f580aa7bed8037cb6",
+    "m3_assign_hash": "1459217837e10d822b27d27053b7c83c2fa93eb27722a10f580aa7bed8037cb6",
+    "hash_match": true
+  },
+  "record": {
+    "run_id": "S0_B3_s1_t7200_e311677153bc-dry",
+    "data_status": "unverified",
+    "group": "B3",
+    "strategy": "route+mode",
+    "T95_s": 3300,
+    "T100_s": 3600,
+    "peak_density": 5.4,
+    "high_risk_duration_s": 3355,
+    "served_gate_sum": 10000,
+    "served_mode_sum": 10000,
+    "required_19_keys_ok": true,
+    "context_ok": true
+  },
+  "impedance": {
+    "snapshot_count": 240,
+    "first_time_s": 30,
+    "last_time_s": 7200,
+    "step_s": 30,
+    "edge_rows": 80400,
+    "edges_per_snapshot_all_335": true,
+    "null_semantics_ok": true,
+    "finite_ok": true
+  },
+  "trace": {
+    "lines": 1441,
+    "t95_from_trace_s": 3300,
+    "t100_from_trace_s": 3600,
+    "final": {
+      "absorbed": 10000,
+      "in_network": 0,
+      "queued": 0
+    },
+    "trace_ok": true
+  },
+  "m2_qa": {
+    "present": true,
+    "summary": {
+      "pass": 7,
+      "fail": 0,
+      "not_implemented": 0
+    }
+  },
+  "conclusion": "PASS"
+}
