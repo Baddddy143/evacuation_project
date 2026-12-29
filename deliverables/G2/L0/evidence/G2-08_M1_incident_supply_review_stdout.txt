@@ -1,0 +1,44 @@
+L0 base 36b4129bb286d074057f329c33c1521ab629cd7f
+M2 PR #18 6222d5082e313b7d5a171b259e672dbb15d3de08
+M3 PR #15 3759647bfd9b127c1d8d167a81dc068d75f0e4e2
+graph_sha256=1d23e85cd3c87ff4524fabe82ed31dbaaa778ac7d846ea652e0b73c94102a372
+config_sha256=c6eeff3752d6e9b429faf88a00277880223b8bb50a881fdcc83cf8e4901601b3
+
+E6/S2 center=G_NORTH status=UNVERIFIED scenario_sha256=bd5ad7bfb31f676fdd218bb0bda09151aa03c6da047be7859b2a72e8eac3d1e2
+M2_log_sha256=9dadf597ba26e7c5e4d5ce51d9573beed842640b7a84f52e41480725d607314d
+geometry/log closure sets match at all 6 nonempty ticks; 39 ever-closed directed edges
+60s IND_GATE_APPROACH_G_NORTH_F C_2F_4->G_NORTH 2F->2F z_assumed=10.75->10.75 XY_distance_m=0.000 UNVERIFIED
+60s IND_GATE_G_NORTH_F G_NORTH->P_NORTH 2F->outdoor z_assumed=10.75->10.75 XY_distance_m=0.000 UNVERIFIED
+60s IND_INTER_2F_3F_4_HIGH_F S_2F_3F_4_B->C_3F_4 2F/3F->3F z_assumed=12.875->15.0 XY_distance_m=7.644 UNVERIFIED
+60s IND_INTER_2F_3F_4_HIGH_R C_3F_4->S_2F_3F_4_B 3F->2F/3F z_assumed=15.0->12.875 XY_distance_m=7.644 UNVERIFIED
+60s IND_RING_3F_3_F C_3F_3->C_3F_4 3F->3F z_assumed=15.0->15.0 XY_distance_m=7.644 UNVERIFIED
+60s IND_RING_3F_3_R C_3F_4->C_3F_3 3F->3F z_assumed=15.0->15.0 XY_distance_m=7.644 UNVERIFIED
+60s IND_RING_3F_4_F C_3F_4->C_3F_5 3F->3F z_assumed=15.0->15.0 XY_distance_m=7.644 UNVERIFIED
+60s IND_RING_3F_4_R C_3F_5->C_3F_4 3F->3F z_assumed=15.0->15.0 XY_distance_m=7.644 UNVERIFIED
+Z05 1F IND_STAND_Z05_F to=S_Z05 distance_m=25.480 close_s=75 outdegree=1->0 first_no_gate_path_s=70 prior_reachable_gates=none held=750 UNVERIFIED
+Z09 1F IND_STAND_Z09_F to=S_Z09 distance_m=25.480 close_s=75 outdegree=1->0 first_no_gate_path_s=70 prior_reachable_gates=none held=700 UNVERIFIED
+Z15 2F IND_STAND_Z15_F to=S_Z15 distance_m=58.981 close_s=95 outdegree=1->0 first_no_gate_path_s=95 prior_reachable_gates=G_INNER_1,G_INNER_2,G_SOUTH held=600 UNVERIFIED
+held=2050; Q2=fail; Q5=fail; Q6=fail 60 s 换路 4000/10000，达到或超过 20%
+
+E10/S3 center=Z03 status=UNVERIFIED scenario_sha256=055fce98fa4e4cd5b6c0b091d0c892714cd9110e75ead25233f64475864dbe03
+M2_log_sha256=5474c3d13f4e440dbf9258bbbe77e5c0fa5b57a1654055e4b0191c9274f1fe0b
+geometry/log closure sets match at all 11 nonempty ticks; 68 ever-closed directed edges
+60s IND_STAND_Z03_F Z03->S_Z03 1F->1F z_assumed=8.2->7.9 XY_distance_m=0.000 UNVERIFIED
+60s IND_STAND_Z03_R S_Z03->Z03 1F->1F z_assumed=7.9->8.2 XY_distance_m=0.000 UNVERIFIED
+Z02 1F IND_STAND_Z02_F to=S_Z02 distance_m=28.893 close_s=75 outdegree=1->0 first_no_gate_path_s=75 prior_reachable_gates=G_INNER_2,G_NORTH,G_SOUTH held=400 UNVERIFIED
+Z03 1F IND_STAND_Z03_F to=S_Z03 distance_m=0.000 close_s=60 outdegree=1->0 first_no_gate_path_s=60 prior_reachable_gates=G_INNER_1,G_INNER_2,G_NORTH,G_SOUTH held=700 UNVERIFIED
+Z07 1F IND_STAND_Z07_F to=S_Z07 distance_m=58.591 close_s=95 outdegree=1->0 first_no_gate_path_s=95 prior_reachable_gates=G_INNER_2,G_NORTH,G_SOUTH held=700 UNVERIFIED
+Z08 1F IND_STAND_Z08_F to=S_Z08 distance_m=52.548 close_s=90 outdegree=1->0 first_no_gate_path_s=90 prior_reachable_gates=G_INNER_2,G_NORTH,G_SOUTH held=750 UNVERIFIED
+Z10 1F IND_STAND_Z10_F to=S_Z10 distance_m=12.063 close_s=65 outdegree=1->0 first_no_gate_path_s=65 prior_reachable_gates=G_INNER_1,G_INNER_2,G_NORTH,G_SOUTH held=550 UNVERIFIED
+Z14 2F IND_STAND_Z14_F to=S_Z14 distance_m=61.819 close_s=95 outdegree=1->0 first_no_gate_path_s=95 prior_reachable_gates=G_INNER_2,G_NORTH,G_SOUTH held=600 UNVERIFIED
+held=3700; Q2=fail; Q5=fail; Q6=pass 123 个有效窗口，最高换路比例 4.19%
+
+M3 input SHA-256 34196b23db5681f02869948aeb0a0a67e2b39129b0019da6491d8672ffa8bb94
+F2 G_NORTH IND_GATE_G_NORTH_F seg=IND_GATE_G_NORTH to=P_NORTH UNVERIFIED 3.0m x 1.2 = 3.6 persons/s range_m=[2.25,3.75] range_persons_s=[2.70,4.50]
+F2 G_SOUTH IND_GATE_G_SOUTH_F seg=IND_GATE_G_SOUTH to=P_SOUTH UNVERIFIED 3.0m x 1.2 = 3.6 persons/s range_m=[2.25,3.75] range_persons_s=[2.70,4.50]
+F2 G_INNER_1 IND_GATE_G_INNER_1_F seg=IND_GATE_G_INNER_1 to=P_INNER_1 UNVERIFIED 3.0m x 1.2 = 3.6 persons/s range_m=[2.25,3.75] range_persons_s=[2.70,4.50]
+F2 G_INNER_2 IND_GATE_G_INNER_2_F seg=IND_GATE_G_INNER_2 to=P_INNER_2 UNVERIFIED 3.0m x 1.2 = 3.6 persons/s range_m=[2.25,3.75] range_persons_s=[2.70,4.50]
+F5 C4 field precheck 20/20 keys, reachability/time/distance all blank (pending)
+F5 20/20 M3 directed paths replayed and checked as shortest; all UNVERIFIED/DEGRADED_F5_G2
+F6 16/16 sums F4+F5 match; all UNVERIFIED/DEGRADED_F6_G2_M3_01
+F2/F5/F6 formal inputs absent from data/processed

@@ -104,5 +104,6 @@
 - 2026-12-24：PR #16 已合并（merge commit `859773ad047621b8dc1d5b36fbee3614b5119dfd`），`deliverables/G2/M2/IC-GRAPH-01_M2.md` 消费方确认已入 main；M2 的 W1–W3 代码/测试亦入 main。合并后 L0 现场 36/36、全量 159 passed、`review_graph.py` exit 0、`g2_m1.py` exit 0。**IC-GRAPH-01 仍不冻结，待 M3 确认。**
 - 2026-12-28：PR #15（M3）已 rebase 到 `5f3c9e9`（head `3759647`），M3 回签内容有效；但 PR 修改 `docs/assign_contract.md`、`docs/assign_model.md`、`proto/README.md`、`proto/assign_proto.py` 四个 G1 冻结清单文件，现场 `g2_m1.py` exit 1（work 4 exceptions）。开 NCR-G2-01 打回；PR #17 暂缓；IC-GRAPH-01 未冻结。
 - 2026-12-28：M2 PR #18（Draft，head `6222d508`）提交真实图/Q/B3 与 IC-RESULTS-01 v1.0 送审稿。L0 现场 169 passed；`g2_m1.py` exit 1（`scripts/qa_group.py`、`scripts/run_sim.py`，工作树 149/151、归档 151/151）→ NCR-G2-02。独立重跑 E6/E10 复现 E6 Q2/Q5/Q6、E10 Q2/Q5 失败。IC-RESULTS-01 仅登记为送审稿，M2 待签、M3 待确认、L0 未批准；PR #18 不合并。
+- 2026-12-29：M1 分支 `g2/m1-incident-supply` / `fae9160` 经 L0 独立复验后 FF 合入 main；L0 现场 `g2_m1.py` exit 0（151/151）、M1 复算脚本 exit 0；E6/E10 封边集合与 PR #18 日志逐项一致；9 个唯一出边区（E6 3 区/2050 人，E10 6 区/3700 人）；E6 Z05/Z09 在 70 s 已无门路径、75 s 才封唯一出边；E10 60 s 仅封 Z03。跨层封边/备用通道物理判定仍 `UNVERIFIED`，Q2/Q5/Q6 失败保留。F2/R2、F5/R5、F6/R6 接受书面降级，正式表仍未供、R2/R5/R6 未关闭；F5/F6 不在 IC-GRAPH-01 v1.0 冻结范围。G2-01/02/05 现场排期待日期；IC-RESULTS-01 仍为 PR #18 送审稿，未批准、未冻结。
 
 *本续册由 L0 维护；成员可在 PR 中追加本人确认行，不得改写 L0 既有行。*
