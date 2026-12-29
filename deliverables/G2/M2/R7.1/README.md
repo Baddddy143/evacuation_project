@@ -29,3 +29,50 @@ S0，B3，`strategy=route+mode`，种子 1，10,000 人，5 秒步长，7,200 �
 | 首份 30 秒阻抗文件 | `5e79ea921947d762b637eb1c5a3fc198dda77016042cfceb4ca1fe5bac6c48c1` |
 
 首份运行 `S0_B3_s1_t7200_e311677153bc-dry`。文件摘要用于锁定原件，`assign_hash` 仅对已排序的 `records` 数组按契约规范序列化后计算，两者分别登记。
+
+## 2. 接收与差异判定
+
+先按[接收规则](接收规则.md)检查版本、约束、候选原件及 M3 的成本传递证据。再按[对比方法](对比方法.md)对照两份独立结果。[空白对照表](对照模板.csv)已填入首份原值，[M3 交接单](M3交接单.md)用于登记转换与求解证据。表格和本地辅助输出不属于冻结 JSON。
+
+## 3. 一次独立验证的命令
+
+从 M2 根目录运行，使用项目虚拟环境和已复核的 M3 工作树。先阅读 [M2 依赖说明](../G2内核说明.md)。以下命令在 Windows PowerShell 可直接使用。已有 `../m3-readonly` 且版本一致时，跳过前两条。
+
+```powershell
+git fetch --no-tags https://github.com/Baddddy143/evacuation_project.git 848f5db6162d69e7057dd0788effef76e4be61d6
+git worktree add --detach ../m3-readonly 848f5db6162d69e7057dd0788effef76e4be61d6
+git -C ../m3-readonly rev-parse HEAD
+```
+
+### 首份回放
+
+```powershell
+python -B -X utf8 deliverables/G2/M2/R7.1/run_once.py --m3-root ../m3-readonly --assign ../m3-readonly/deliverables/G2/M3/assign_S0.json --input ../m3-readonly/deliverables/G2/M3/inputs/assign_inputs_S0.json --out ../B3-baseline-replay
+```
+
+### M3 实际交付后才使用的候选命令
+
+下例假定候选文件放在 `../M3-next/`。按收到的真实路径和文件名替换，不要将旧方案改名充当新方案。`--input` 应为本次对应且能由 M3 校验器解析的分配输入。若 M3 更新成本的文件另存，还要单列其摘要和求解命令。使用新版检查器前先核对其版本和兼容性。
+
+```powershell
+python -B -X utf8 deliverables/G2/M2/R7.1/run_once.py --m3-root ../m3-readonly --assign ../M3-next/assign_S0.json --input ../M3-next/assign_inputs_S0.json --out ../B3-candidate-review
+```
+
+[验证工具](run_once.py)依次调用 M3 的 `proto/check_assign.py`、M2 的 `run_sim_g2.py --dry`、实际仿真、`qa_group_g2.py --record` 与 `verify_exchange.py`。工具执行 M3 工作树中的 Python 代码，须使用已核对的代码副本。仿真使用临时目录中的 M2 文件副本，回读时只将本次方案和输入表在临时副本内按既有读包路径映射，并检查字节摘要。两份仓库内的结果与原件均不覆盖。
+
+每次选择仓库外**尚不存在**的输出目录。命令以 `0` 表示本次检查成功，`1` 表示 QA 仍有未通过项，`2` 表示输入、执行或回读失败。发生错误时先看终端与各检查步骤的日志，改用新目录重试。只要输出目录已建立，失败时也要保留已有材料。检查通过不能代替 M3 的再求解证明。
+
+| 输出 | 用途 |
+|---|---|
+| `input/`、`costs/`、`inputs.sha256` | 原始方案、输入和文件摘要 |
+| `commands.txt`、各步骤的 `stdout.txt` 与 `stderr.txt` | 按步骤复核退出码。临时路径只对当次执行有效，对外分享前移除本机路径。 |
+| `results/<run_id>/` | 原始运行记录、轨迹、日志和 `iter_1/realized_edge_times.json` |
+| `qa_B3.json`、`comparison.csv` | QA 按原包 LF 格式保存。对照表的本次列只代表实际传入的方案。 |
+
+## 4. 首份回放验证
+
+2026-12-30，在 M2 本地独立分支用首份方案执行上述流程，仅将输出目录指向本轮留档目录。V1–V15 与 C1–C4 通过，干跑、仿真、QA 和阻抗回读退出码均为 0。Q1–Q7 为 7/7。T95 为 3,300 秒，T100 为 3,600 秒，吸收 10,000 人。240 窗 × 335 边中，78,102 行没有完成样本，198 条边整轮无样本。记录、轨迹、日志、阻抗及 QA 均与首包逐字节一致。重复使用输出目录时退出 2，目录内原文件保持不变。
+
+另将同一份输入按原字节复制到不同文件名，在新目录重放。运行记录仅 `assign_file` 改变，运行编号、分配摘要、指标和 QA 相同。该检查使用同一份方案。
+
+本次只重放首份输入。**候选方案和再求解证据尚未收到**，因此没有候选指标、改善幅度或收敛结论。
