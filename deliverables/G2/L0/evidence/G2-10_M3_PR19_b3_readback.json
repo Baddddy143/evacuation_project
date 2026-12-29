@@ -1,0 +1,74 @@
+{
+  "source": {
+    "zip": "D:\\Course_Exercise\\evacuation_project\\.review-pr18c\\deliverables\\G2\\M2\\evidence\\r2\\B3-UNVERIFIED.zip",
+    "zip_label": "PR #18 93162f6:deliverables/G2/M2/evidence/r2/B3-UNVERIFIED.zip",
+    "zip_sha256": "5302c00a696b053f06e33eec74be1ffad45833ba76a1dce34e20eb86340cc049",
+    "m2_branch": "origin/g2/m2-sim-20261227",
+    "m2_commit": "93162f6",
+    "zip_members": [
+      "results/S0_B3_s1_t7200_e311677153bc-dry/run_record.draft.json",
+      "results/S0_B3_s1_t7200_e311677153bc-dry/iter_1/realized_edge_times.json",
+      "results/S0_B3_s1_t7200_e311677153bc-dry/run.log",
+      "results/S0_B3_s1_t7200_e311677153bc-dry/trace.jsonl",
+      "deliverables/G2/M2/evidence/r2/qa_B3.json"
+    ]
+  },
+  "single_round": {
+    "iter_dirs": [
+      "1"
+    ],
+    "iterations": 1,
+    "converged": false,
+    "note": "只验证一轮；不等同于 MSA 收敛"
+  },
+  "assign": {
+    "assign_file": "assign_S0.json",
+    "record_assign_hash": "1459217837e10d822b27d27053b7c83c2fa93eb27722a10f580aa7bed8037cb6",
+    "m3_assign_hash": "1459217837e10d822b27d27053b7c83c2fa93eb27722a10f580aa7bed8037cb6",
+    "hash_match": true
+  },
+  "record": {
+    "run_id": "S0_B3_s1_t7200_e311677153bc-dry",
+    "data_status": "unverified",
+    "group": "B3",
+    "strategy": "route+mode",
+    "T95_s": 3300,
+    "T100_s": 3600,
+    "peak_density": 5.4,
+    "high_risk_duration_s": 3355,
+    "served_gate_sum": 10000,
+    "served_mode_sum": 10000,
+    "required_19_keys_ok": true,
+    "context_ok": true
+  },
+  "impedance": {
+    "snapshot_count": 240,
+    "first_time_s": 30,
+    "last_time_s": 7200,
+    "step_s": 30,
+    "edge_rows": 80400,
+    "edges_per_snapshot_all_335": true,
+    "null_semantics_ok": true,
+    "finite_ok": true
+  },
+  "trace": {
+    "lines": 1441,
+    "t95_from_trace_s": 3300,
+    "t100_from_trace_s": 3600,
+    "final": {
+      "absorbed": 10000,
+      "in_network": 0,
+      "queued": 0
+    },
+    "trace_ok": true
+  },
+  "m2_qa": {
+    "present": true,
+    "summary": {
+      "pass": 7,
+      "fail": 0,
+      "not_implemented": 0
+    }
+  },
+  "conclusion": "PASS"
+}

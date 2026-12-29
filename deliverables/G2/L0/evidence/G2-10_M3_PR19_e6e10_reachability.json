@@ -1,0 +1,2409 @@
+{
+  "source_events": {
+    "commit": "93162f6e2680348f453c471cdd02f51411fa5501",
+    "branch": "origin/g2/m2-sim-20261227",
+    "files": {
+      "E6": {
+        "path": "deliverables/G2/M2/evidence/r2/E6_s1.txt",
+        "sha256": "9dadf597ba26e7c5e4d5ce51d9573beed842640b7a84f52e41480725d607314d",
+        "event_count": 6
+      },
+      "E10": {
+        "path": "deliverables/G2/M2/evidence/r2/E10_s1.txt",
+        "sha256": "5474c3d13f4e440dbf9258bbbe77e5c0fa5b57a1654055e4b0191c9274f1fe0b",
+        "event_count": 11
+      }
+    }
+  },
+  "method": "BFS on frozen UNVERIFIED graph with cumulative closed edges; no simulation",
+  "default_source": "derived G2-M3-01 from frozen graph/sinks (T=1800)",
+  "E6": {
+    "60": {
+      "closed_edges": 8,
+      "zones_no_gate": [],
+      "pop_no_gate": 0,
+      "default_gate_unreachable": [
+        "Z05",
+        "Z06",
+        "Z09",
+        "Z11",
+        "Z12",
+        "Z15"
+      ],
+      "pop_default_gate_unreachable": 4000,
+      "default_path_unreachable": [
+        "Z05",
+        "Z06",
+        "Z09",
+        "Z11",
+        "Z12",
+        "Z15"
+      ],
+      "pop_default_path_unreachable": 4000,
+      "f4_reachable_pairs": 48,
+      "f5_reachable_pairs": 15,
+      "gates_to_sinks": {
+        "G_NORTH": [],
+        "G_SOUTH": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ],
+        "G_INNER_1": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ],
+        "G_INNER_2": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ]
+      },
+      "alternative_gates_to_default_sink": {
+        "Z05": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z06": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z09": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z11": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z12": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z15": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ]
+      },
+      "zone_gates": {
+        "Z01": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z02": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z03": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z04": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z05": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z06": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z07": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z08": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z09": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z10": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z11": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z12": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z13": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z14": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z15": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z16": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ]
+      }
+    },
+    "65": {
+      "closed_edges": 19,
+      "zones_no_gate": [],
+      "pop_no_gate": 0,
+      "default_gate_unreachable": [
+        "Z05",
+        "Z06",
+        "Z09",
+        "Z11",
+        "Z12",
+        "Z15"
+      ],
+      "pop_default_gate_unreachable": 4000,
+      "default_path_unreachable": [
+        "Z05",
+        "Z06",
+        "Z09",
+        "Z11",
+        "Z12",
+        "Z15"
+      ],
+      "pop_default_path_unreachable": 4000,
+      "f4_reachable_pairs": 48,
+      "f5_reachable_pairs": 15,
+      "gates_to_sinks": {
+        "G_NORTH": [],
+        "G_SOUTH": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ],
+        "G_INNER_1": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ],
+        "G_INNER_2": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ]
+      },
+      "alternative_gates_to_default_sink": {
+        "Z05": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z06": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z09": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z11": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z12": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z15": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ]
+      },
+      "zone_gates": {
+        "Z01": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z02": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z03": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z04": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z05": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z06": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z07": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z08": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z09": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z10": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z11": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z12": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z13": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z14": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z15": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z16": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ]
+      }
+    },
+    "70": {
+      "closed_edges": 31,
+      "zones_no_gate": [
+        "Z05",
+        "Z09"
+      ],
+      "pop_no_gate": 1450,
+      "default_gate_unreachable": [
+        "Z05",
+        "Z06",
+        "Z09",
+        "Z11",
+        "Z12",
+        "Z15"
+      ],
+      "pop_default_gate_unreachable": 4000,
+      "default_path_unreachable": [
+        "Z05",
+        "Z06",
+        "Z09",
+        "Z11",
+        "Z12",
+        "Z15"
+      ],
+      "pop_default_path_unreachable": 4000,
+      "f4_reachable_pairs": 42,
+      "f5_reachable_pairs": 15,
+      "gates_to_sinks": {
+        "G_NORTH": [],
+        "G_SOUTH": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ],
+        "G_INNER_1": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ],
+        "G_INNER_2": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ]
+      },
+      "alternative_gates_to_default_sink": {
+        "Z05": [],
+        "Z06": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z09": [],
+        "Z11": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z12": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z15": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ]
+      },
+      "zone_gates": {
+        "Z01": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z02": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z03": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z04": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z05": [],
+        "Z06": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z07": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z08": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z09": [],
+        "Z10": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z11": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z12": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z13": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z14": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z15": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z16": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ]
+      }
+    },
+    "75": {
+      "closed_edges": 35,
+      "zones_no_gate": [
+        "Z05",
+        "Z09"
+      ],
+      "pop_no_gate": 1450,
+      "default_gate_unreachable": [
+        "Z05",
+        "Z06",
+        "Z09",
+        "Z11",
+        "Z12",
+        "Z15"
+      ],
+      "pop_default_gate_unreachable": 4000,
+      "default_path_unreachable": [
+        "Z05",
+        "Z06",
+        "Z09",
+        "Z11",
+        "Z12",
+        "Z15"
+      ],
+      "pop_default_path_unreachable": 4000,
+      "f4_reachable_pairs": 42,
+      "f5_reachable_pairs": 15,
+      "gates_to_sinks": {
+        "G_NORTH": [],
+        "G_SOUTH": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ],
+        "G_INNER_1": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ],
+        "G_INNER_2": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ]
+      },
+      "alternative_gates_to_default_sink": {
+        "Z05": [],
+        "Z06": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z09": [],
+        "Z11": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z12": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z15": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ]
+      },
+      "zone_gates": {
+        "Z01": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z02": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z03": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z04": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z05": [],
+        "Z06": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z07": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z08": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z09": [],
+        "Z10": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z11": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z12": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z13": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z14": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z15": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z16": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ]
+      }
+    },
+    "85": {
+      "closed_edges": 37,
+      "zones_no_gate": [
+        "Z05",
+        "Z09"
+      ],
+      "pop_no_gate": 1450,
+      "default_gate_unreachable": [
+        "Z05",
+        "Z06",
+        "Z09",
+        "Z11",
+        "Z12",
+        "Z15"
+      ],
+      "pop_default_gate_unreachable": 4000,
+      "default_path_unreachable": [
+        "Z05",
+        "Z06",
+        "Z09",
+        "Z11",
+        "Z12",
+        "Z15"
+      ],
+      "pop_default_path_unreachable": 4000,
+      "f4_reachable_pairs": 42,
+      "f5_reachable_pairs": 15,
+      "gates_to_sinks": {
+        "G_NORTH": [],
+        "G_SOUTH": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ],
+        "G_INNER_1": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ],
+        "G_INNER_2": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ]
+      },
+      "alternative_gates_to_default_sink": {
+        "Z05": [],
+        "Z06": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z09": [],
+        "Z11": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z12": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z15": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ]
+      },
+      "zone_gates": {
+        "Z01": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z02": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z03": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z04": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z05": [],
+        "Z06": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z07": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z08": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z09": [],
+        "Z10": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z11": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z12": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z13": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z14": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z15": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z16": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ]
+      }
+    },
+    "95": {
+      "closed_edges": 39,
+      "zones_no_gate": [
+        "Z05",
+        "Z09",
+        "Z15"
+      ],
+      "pop_no_gate": 2050,
+      "default_gate_unreachable": [
+        "Z05",
+        "Z06",
+        "Z09",
+        "Z11",
+        "Z12",
+        "Z15"
+      ],
+      "pop_default_gate_unreachable": 4000,
+      "default_path_unreachable": [
+        "Z05",
+        "Z06",
+        "Z09",
+        "Z11",
+        "Z12",
+        "Z15"
+      ],
+      "pop_default_path_unreachable": 4000,
+      "f4_reachable_pairs": 39,
+      "f5_reachable_pairs": 15,
+      "gates_to_sinks": {
+        "G_NORTH": [],
+        "G_SOUTH": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ],
+        "G_INNER_1": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ],
+        "G_INNER_2": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ]
+      },
+      "alternative_gates_to_default_sink": {
+        "Z05": [],
+        "Z06": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z09": [],
+        "Z11": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z12": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z15": []
+      },
+      "zone_gates": {
+        "Z01": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z02": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z03": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z04": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z05": [],
+        "Z06": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z07": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z08": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z09": [],
+        "Z10": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z11": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z12": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z13": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z14": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ],
+        "Z15": [],
+        "Z16": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_SOUTH"
+        ]
+      }
+    }
+  },
+  "E10": {
+    "60": {
+      "closed_edges": 2,
+      "zones_no_gate": [
+        "Z03"
+      ],
+      "pop_no_gate": 700,
+      "default_gate_unreachable": [
+        "Z03"
+      ],
+      "pop_default_gate_unreachable": 700,
+      "default_path_unreachable": [
+        "Z03"
+      ],
+      "pop_default_path_unreachable": 700,
+      "f4_reachable_pairs": 60,
+      "f5_reachable_pairs": 20,
+      "gates_to_sinks": {
+        "G_NORTH": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ],
+        "G_SOUTH": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ],
+        "G_INNER_1": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ],
+        "G_INNER_2": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ]
+      },
+      "alternative_gates_to_default_sink": {
+        "Z03": []
+      },
+      "zone_gates": {
+        "Z01": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z02": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z03": [],
+        "Z04": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z05": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z06": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z07": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z08": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z09": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z10": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z11": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z12": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z13": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z14": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z15": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z16": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ]
+      }
+    },
+    "65": {
+      "closed_edges": 4,
+      "zones_no_gate": [
+        "Z03",
+        "Z10"
+      ],
+      "pop_no_gate": 1250,
+      "default_gate_unreachable": [
+        "Z03",
+        "Z10"
+      ],
+      "pop_default_gate_unreachable": 1250,
+      "default_path_unreachable": [
+        "Z03",
+        "Z10"
+      ],
+      "pop_default_path_unreachable": 1250,
+      "f4_reachable_pairs": 56,
+      "f5_reachable_pairs": 20,
+      "gates_to_sinks": {
+        "G_NORTH": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ],
+        "G_SOUTH": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ],
+        "G_INNER_1": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ],
+        "G_INNER_2": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ]
+      },
+      "alternative_gates_to_default_sink": {
+        "Z03": [],
+        "Z10": []
+      },
+      "zone_gates": {
+        "Z01": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z02": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z03": [],
+        "Z04": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z05": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z06": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z07": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z08": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z09": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z10": [],
+        "Z11": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z12": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z13": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z14": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z15": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z16": [
+          "G_INNER_1",
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ]
+      }
+    },
+    "70": {
+      "closed_edges": 13,
+      "zones_no_gate": [
+        "Z03",
+        "Z10"
+      ],
+      "pop_no_gate": 1250,
+      "default_gate_unreachable": [
+        "Z03",
+        "Z10",
+        "Z16"
+      ],
+      "pop_default_gate_unreachable": 1850,
+      "default_path_unreachable": [
+        "Z03",
+        "Z10",
+        "Z16"
+      ],
+      "pop_default_path_unreachable": 1850,
+      "f4_reachable_pairs": 42,
+      "f5_reachable_pairs": 20,
+      "gates_to_sinks": {
+        "G_NORTH": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ],
+        "G_SOUTH": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ],
+        "G_INNER_1": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ],
+        "G_INNER_2": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ]
+      },
+      "alternative_gates_to_default_sink": {
+        "Z03": [],
+        "Z10": [],
+        "Z16": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ]
+      },
+      "zone_gates": {
+        "Z01": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z02": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z03": [],
+        "Z04": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z05": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z06": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z07": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z08": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z09": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z10": [],
+        "Z11": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z12": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z13": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z14": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z15": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z16": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ]
+      }
+    },
+    "75": {
+      "closed_edges": 21,
+      "zones_no_gate": [
+        "Z02",
+        "Z03",
+        "Z10"
+      ],
+      "pop_no_gate": 1650,
+      "default_gate_unreachable": [
+        "Z02",
+        "Z03",
+        "Z10",
+        "Z16"
+      ],
+      "pop_default_gate_unreachable": 2250,
+      "default_path_unreachable": [
+        "Z02",
+        "Z03",
+        "Z10",
+        "Z16"
+      ],
+      "pop_default_path_unreachable": 2250,
+      "f4_reachable_pairs": 39,
+      "f5_reachable_pairs": 20,
+      "gates_to_sinks": {
+        "G_NORTH": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ],
+        "G_SOUTH": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ],
+        "G_INNER_1": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ],
+        "G_INNER_2": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ]
+      },
+      "alternative_gates_to_default_sink": {
+        "Z02": [],
+        "Z03": [],
+        "Z10": [],
+        "Z16": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ]
+      },
+      "zone_gates": {
+        "Z01": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z02": [],
+        "Z03": [],
+        "Z04": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z05": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z06": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z07": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z08": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z09": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z10": [],
+        "Z11": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z12": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z13": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z14": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z15": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z16": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ]
+      }
+    },
+    "80": {
+      "closed_edges": 23,
+      "zones_no_gate": [
+        "Z02",
+        "Z03",
+        "Z10"
+      ],
+      "pop_no_gate": 1650,
+      "default_gate_unreachable": [
+        "Z02",
+        "Z03",
+        "Z10",
+        "Z16"
+      ],
+      "pop_default_gate_unreachable": 2250,
+      "default_path_unreachable": [
+        "Z02",
+        "Z03",
+        "Z10",
+        "Z16"
+      ],
+      "pop_default_path_unreachable": 2250,
+      "f4_reachable_pairs": 39,
+      "f5_reachable_pairs": 20,
+      "gates_to_sinks": {
+        "G_NORTH": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ],
+        "G_SOUTH": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ],
+        "G_INNER_1": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ],
+        "G_INNER_2": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ]
+      },
+      "alternative_gates_to_default_sink": {
+        "Z02": [],
+        "Z03": [],
+        "Z10": [],
+        "Z16": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ]
+      },
+      "zone_gates": {
+        "Z01": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z02": [],
+        "Z03": [],
+        "Z04": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z05": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z06": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z07": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z08": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z09": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z10": [],
+        "Z11": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z12": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z13": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z14": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z15": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z16": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ]
+      }
+    },
+    "85": {
+      "closed_edges": 24,
+      "zones_no_gate": [
+        "Z02",
+        "Z03",
+        "Z10"
+      ],
+      "pop_no_gate": 1650,
+      "default_gate_unreachable": [
+        "Z02",
+        "Z03",
+        "Z10",
+        "Z16"
+      ],
+      "pop_default_gate_unreachable": 2250,
+      "default_path_unreachable": [
+        "Z02",
+        "Z03",
+        "Z10",
+        "Z16"
+      ],
+      "pop_default_path_unreachable": 2250,
+      "f4_reachable_pairs": 39,
+      "f5_reachable_pairs": 15,
+      "gates_to_sinks": {
+        "G_NORTH": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ],
+        "G_SOUTH": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ],
+        "G_INNER_1": [],
+        "G_INNER_2": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ]
+      },
+      "alternative_gates_to_default_sink": {
+        "Z02": [],
+        "Z03": [],
+        "Z10": [],
+        "Z16": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ]
+      },
+      "zone_gates": {
+        "Z01": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z02": [],
+        "Z03": [],
+        "Z04": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z05": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z06": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z07": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z08": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z09": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z10": [],
+        "Z11": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z12": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z13": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z14": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z15": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z16": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ]
+      }
+    },
+    "90": {
+      "closed_edges": 26,
+      "zones_no_gate": [
+        "Z02",
+        "Z03",
+        "Z08",
+        "Z10"
+      ],
+      "pop_no_gate": 2400,
+      "default_gate_unreachable": [
+        "Z02",
+        "Z03",
+        "Z08",
+        "Z10",
+        "Z16"
+      ],
+      "pop_default_gate_unreachable": 3000,
+      "default_path_unreachable": [
+        "Z02",
+        "Z03",
+        "Z08",
+        "Z10",
+        "Z16"
+      ],
+      "pop_default_path_unreachable": 3000,
+      "f4_reachable_pairs": 36,
+      "f5_reachable_pairs": 15,
+      "gates_to_sinks": {
+        "G_NORTH": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ],
+        "G_SOUTH": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ],
+        "G_INNER_1": [],
+        "G_INNER_2": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ]
+      },
+      "alternative_gates_to_default_sink": {
+        "Z02": [],
+        "Z03": [],
+        "Z08": [],
+        "Z10": [],
+        "Z16": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ]
+      },
+      "zone_gates": {
+        "Z01": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z02": [],
+        "Z03": [],
+        "Z04": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z05": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z06": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z07": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z08": [],
+        "Z09": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z10": [],
+        "Z11": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z12": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z13": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z14": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z15": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z16": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ]
+      }
+    },
+    "95": {
+      "closed_edges": 49,
+      "zones_no_gate": [
+        "Z02",
+        "Z03",
+        "Z07",
+        "Z08",
+        "Z10",
+        "Z14"
+      ],
+      "pop_no_gate": 3700,
+      "default_gate_unreachable": [
+        "Z02",
+        "Z03",
+        "Z07",
+        "Z08",
+        "Z10",
+        "Z14",
+        "Z16"
+      ],
+      "pop_default_gate_unreachable": 4300,
+      "default_path_unreachable": [
+        "Z02",
+        "Z03",
+        "Z07",
+        "Z08",
+        "Z10",
+        "Z14",
+        "Z16"
+      ],
+      "pop_default_path_unreachable": 4300,
+      "f4_reachable_pairs": 30,
+      "f5_reachable_pairs": 15,
+      "gates_to_sinks": {
+        "G_NORTH": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ],
+        "G_SOUTH": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ],
+        "G_INNER_1": [],
+        "G_INNER_2": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ]
+      },
+      "alternative_gates_to_default_sink": {
+        "Z02": [],
+        "Z03": [],
+        "Z07": [],
+        "Z08": [],
+        "Z10": [],
+        "Z14": [],
+        "Z16": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ]
+      },
+      "zone_gates": {
+        "Z01": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z02": [],
+        "Z03": [],
+        "Z04": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z05": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z06": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z07": [],
+        "Z08": [],
+        "Z09": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z10": [],
+        "Z11": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z12": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z13": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z14": [],
+        "Z15": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z16": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ]
+      }
+    },
+    "100": {
+      "closed_edges": 53,
+      "zones_no_gate": [
+        "Z02",
+        "Z03",
+        "Z07",
+        "Z08",
+        "Z10",
+        "Z14"
+      ],
+      "pop_no_gate": 3700,
+      "default_gate_unreachable": [
+        "Z02",
+        "Z03",
+        "Z07",
+        "Z08",
+        "Z10",
+        "Z14",
+        "Z16"
+      ],
+      "pop_default_gate_unreachable": 4300,
+      "default_path_unreachable": [
+        "Z02",
+        "Z03",
+        "Z07",
+        "Z08",
+        "Z10",
+        "Z14",
+        "Z16"
+      ],
+      "pop_default_path_unreachable": 4300,
+      "f4_reachable_pairs": 30,
+      "f5_reachable_pairs": 15,
+      "gates_to_sinks": {
+        "G_NORTH": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ],
+        "G_SOUTH": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ],
+        "G_INNER_1": [],
+        "G_INNER_2": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ]
+      },
+      "alternative_gates_to_default_sink": {
+        "Z02": [],
+        "Z03": [],
+        "Z07": [],
+        "Z08": [],
+        "Z10": [],
+        "Z14": [],
+        "Z16": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ]
+      },
+      "zone_gates": {
+        "Z01": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z02": [],
+        "Z03": [],
+        "Z04": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z05": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z06": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z07": [],
+        "Z08": [],
+        "Z09": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z10": [],
+        "Z11": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z12": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z13": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z14": [],
+        "Z15": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ],
+        "Z16": [
+          "G_INNER_2",
+          "G_NORTH",
+          "G_SOUTH"
+        ]
+      }
+    },
+    "105": {
+      "closed_edges": 62,
+      "zones_no_gate": [
+        "Z02",
+        "Z03",
+        "Z07",
+        "Z08",
+        "Z10",
+        "Z14"
+      ],
+      "pop_no_gate": 3700,
+      "default_gate_unreachable": [
+        "Z01",
+        "Z02",
+        "Z03",
+        "Z07",
+        "Z08",
+        "Z10",
+        "Z13",
+        "Z14",
+        "Z16"
+      ],
+      "pop_default_gate_unreachable": 5300,
+      "default_path_unreachable": [
+        "Z01",
+        "Z02",
+        "Z03",
+        "Z07",
+        "Z08",
+        "Z10",
+        "Z13",
+        "Z14",
+        "Z16"
+      ],
+      "pop_default_path_unreachable": 5300,
+      "f4_reachable_pairs": 20,
+      "f5_reachable_pairs": 15,
+      "gates_to_sinks": {
+        "G_NORTH": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ],
+        "G_SOUTH": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ],
+        "G_INNER_1": [],
+        "G_INNER_2": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ]
+      },
+      "alternative_gates_to_default_sink": {
+        "Z01": [
+          "G_INNER_2",
+          "G_NORTH"
+        ],
+        "Z02": [],
+        "Z03": [],
+        "Z07": [],
+        "Z08": [],
+        "Z10": [],
+        "Z13": [
+          "G_INNER_2",
+          "G_NORTH"
+        ],
+        "Z14": [],
+        "Z16": [
+          "G_INNER_2",
+          "G_NORTH"
+        ]
+      },
+      "zone_gates": {
+        "Z01": [
+          "G_INNER_2",
+          "G_NORTH"
+        ],
+        "Z02": [],
+        "Z03": [],
+        "Z04": [
+          "G_INNER_2",
+          "G_NORTH"
+        ],
+        "Z05": [
+          "G_INNER_2",
+          "G_NORTH"
+        ],
+        "Z06": [
+          "G_INNER_2",
+          "G_NORTH"
+        ],
+        "Z07": [],
+        "Z08": [],
+        "Z09": [
+          "G_INNER_2",
+          "G_NORTH"
+        ],
+        "Z10": [],
+        "Z11": [
+          "G_INNER_2",
+          "G_NORTH"
+        ],
+        "Z12": [
+          "G_INNER_2",
+          "G_NORTH"
+        ],
+        "Z13": [
+          "G_INNER_2",
+          "G_NORTH"
+        ],
+        "Z14": [],
+        "Z15": [
+          "G_INNER_2",
+          "G_NORTH"
+        ],
+        "Z16": [
+          "G_INNER_2",
+          "G_NORTH"
+        ]
+      }
+    },
+    "110": {
+      "closed_edges": 68,
+      "zones_no_gate": [
+        "Z02",
+        "Z03",
+        "Z07",
+        "Z08",
+        "Z10",
+        "Z14"
+      ],
+      "pop_no_gate": 3700,
+      "default_gate_unreachable": [
+        "Z01",
+        "Z02",
+        "Z03",
+        "Z07",
+        "Z08",
+        "Z10",
+        "Z13",
+        "Z14",
+        "Z16"
+      ],
+      "pop_default_gate_unreachable": 5300,
+      "default_path_unreachable": [
+        "Z01",
+        "Z02",
+        "Z03",
+        "Z07",
+        "Z08",
+        "Z10",
+        "Z13",
+        "Z14",
+        "Z16"
+      ],
+      "pop_default_path_unreachable": 5300,
+      "f4_reachable_pairs": 20,
+      "f5_reachable_pairs": 15,
+      "gates_to_sinks": {
+        "G_NORTH": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ],
+        "G_SOUTH": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ],
+        "G_INNER_1": [],
+        "G_INNER_2": [
+          "PENDING_BUS",
+          "PENDING_LODGING",
+          "PENDING_METRO",
+          "PENDING_TAXI",
+          "PENDING_WALK_HOME"
+        ]
+      },
+      "alternative_gates_to_default_sink": {
+        "Z01": [
+          "G_INNER_2",
+          "G_NORTH"
+        ],
+        "Z02": [],
+        "Z03": [],
+        "Z07": [],
+        "Z08": [],
+        "Z10": [],
+        "Z13": [
+          "G_INNER_2",
+          "G_NORTH"
+        ],
+        "Z14": [],
+        "Z16": [
+          "G_INNER_2",
+          "G_NORTH"
+        ]
+      },
+      "zone_gates": {
+        "Z01": [
+          "G_INNER_2",
+          "G_NORTH"
+        ],
+        "Z02": [],
+        "Z03": [],
+        "Z04": [
+          "G_INNER_2",
+          "G_NORTH"
+        ],
+        "Z05": [
+          "G_INNER_2",
+          "G_NORTH"
+        ],
+        "Z06": [
+          "G_INNER_2",
+          "G_NORTH"
+        ],
+        "Z07": [],
+        "Z08": [],
+        "Z09": [
+          "G_INNER_2",
+          "G_NORTH"
+        ],
+        "Z10": [],
+        "Z11": [
+          "G_INNER_2",
+          "G_NORTH"
+        ],
+        "Z12": [
+          "G_INNER_2",
+          "G_NORTH"
+        ],
+        "Z13": [
+          "G_INNER_2",
+          "G_NORTH"
+        ],
+        "Z14": [],
+        "Z15": [
+          "G_INNER_2",
+          "G_NORTH"
+        ],
+        "Z16": [
+          "G_INNER_2",
+          "G_NORTH"
+        ]
+      }
+    }
+  }
+}

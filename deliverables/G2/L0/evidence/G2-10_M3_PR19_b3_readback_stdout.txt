@@ -1,0 +1,4 @@
+[B3] S0_B3_s1_t7200_e311677153bc-dry iterations=1 converged=False
+[B3] assign_hash_match=True T95=3300 T100=3600 absorbed=10000
+[B3] snapshots=240 edges/snapshot=335 all=True null_ok=True finite_ok=True
+[B3] conclusion=PASS out=D:\Course_Exercise\evacuation_project\deliverables\G2\L0\evidence\G2-10_M3_PR19_b3_readback.json

@@ -1,0 +1,29 @@
+[events] origin/g2/m2-sim-20261227 @ 93162f6e2680348f453c471cdd02f51411fa5501
+[E6]
+  t=60s closed=8 no_gate=0 pop=0 default_gate_un=6 pop=4000 default_path_un=6 pop=4000 F4=48/64 F5=15/20
+    Z05 default path cut; alt gates to default sink: ['G_INNER_1', 'G_INNER_2', 'G_SOUTH']
+    Z06 default path cut; alt gates to default sink: ['G_INNER_1', 'G_INNER_2', 'G_SOUTH']
+    Z09 default path cut; alt gates to default sink: ['G_INNER_1', 'G_INNER_2', 'G_SOUTH']
+    Z11 default path cut; alt gates to default sink: ['G_INNER_1', 'G_INNER_2', 'G_SOUTH']
+    Z12 default path cut; alt gates to default sink: ['G_INNER_1', 'G_INNER_2', 'G_SOUTH']
+    Z15 default path cut; alt gates to default sink: ['G_INNER_1', 'G_INNER_2', 'G_SOUTH']
+  t=65s closed=19 no_gate=0 pop=0 default_gate_un=6 pop=4000 default_path_un=6 pop=4000 F4=48/64 F5=15/20
+  t=70s closed=31 no_gate=2 pop=1450 default_gate_un=6 pop=4000 default_path_un=6 pop=4000 F4=42/64 F5=15/20
+  t=75s closed=35 no_gate=2 pop=1450 default_gate_un=6 pop=4000 default_path_un=6 pop=4000 F4=42/64 F5=15/20
+  t=95s closed=39 no_gate=3 pop=2050 default_gate_un=6 pop=4000 default_path_un=6 pop=4000 F4=39/64 F5=15/20
+[E10]
+  t=60s closed=2 no_gate=1 pop=700 default_gate_un=1 pop=700 default_path_un=1 pop=700 F4=60/64 F5=20/20
+    Z03 default path cut; alt gates to default sink: []
+  t=95s closed=49 no_gate=6 pop=3700 default_gate_un=7 pop=4300 default_path_un=7 pop=4300 F4=30/64 F5=15/20
+  t=105s closed=62 no_gate=6 pop=3700 default_gate_un=9 pop=5300 default_path_un=9 pop=5300 F4=20/64 F5=15/20
+    Z01 default path cut; alt gates to default sink: ['G_INNER_2', 'G_NORTH']
+    Z02 default path cut; alt gates to default sink: []
+    Z03 default path cut; alt gates to default sink: []
+    Z07 default path cut; alt gates to default sink: []
+    Z08 default path cut; alt gates to default sink: []
+    Z10 default path cut; alt gates to default sink: []
+    Z13 default path cut; alt gates to default sink: ['G_INNER_2', 'G_NORTH']
+    Z14 default path cut; alt gates to default sink: []
+    Z16 default path cut; alt gates to default sink: ['G_INNER_2', 'G_NORTH']
+  t=110s closed=68 no_gate=6 pop=3700 default_gate_un=9 pop=5300 default_path_un=9 pop=5300 F4=20/64 F5=15/20
+[out] D:\Course_Exercise\evacuation_project\deliverables\G2\L0\evidence\G2-10_M3_PR19_e6e10_reachability.json
