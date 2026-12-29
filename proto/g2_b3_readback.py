@@ -32,7 +32,7 @@ def main() -> int:
     ap.add_argument("--zip", default=str(ZIP))
     ap.add_argument("--assign", default=str(ASSIGN))
     ap.add_argument("--source-label",
-                    default="PR #18 6222d508:deliverables/G2/M2/evidence/r2/B3-UNVERIFIED.zip")
+                    default="PR #18 93162f6:deliverables/G2/M2/evidence/r2/B3-UNVERIFIED.zip")
     ap.add_argument("--out", default=str(ROOT / "deliverables/G2/M3/evidence/B3_readback.json"))
     args = ap.parse_args()
     zpath = Path(args.zip)
