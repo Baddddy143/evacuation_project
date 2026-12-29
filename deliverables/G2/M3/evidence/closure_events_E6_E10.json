@@ -1,0 +1,163 @@
+{
+  "source_commit": "6222d5082e313b7d5a171b259e672dbb15d3de08",
+  "source_branch": "origin/g2/m2-sim-20261227",
+  "files": {
+    "E6": {
+      "path": "deliverables/G2/M2/evidence/r2/E6_s1.txt",
+      "sha256": "9dadf597ba26e7c5e4d5ce51d9573beed842640b7a84f52e41480725d607314d",
+      "event_count": 6
+    },
+    "E10": {
+      "path": "deliverables/G2/M2/evidence/r2/E10_s1.txt",
+      "sha256": "5474c3d13f4e440dbf9258bbbe77e5c0fa5b57a1654055e4b0191c9274f1fe0b",
+      "event_count": 11
+    }
+  },
+  "events": {
+    "E6": {
+      "60": [
+        "IND_GATE_APPROACH_G_NORTH_F",
+        "IND_GATE_G_NORTH_F",
+        "IND_INTER_2F_3F_4_HIGH_F",
+        "IND_INTER_2F_3F_4_HIGH_R",
+        "IND_RING_3F_3_F",
+        "IND_RING_3F_3_R",
+        "IND_RING_3F_4_F",
+        "IND_RING_3F_4_R"
+      ],
+      "65": [
+        "IND_INTER_1F_2F_4_HIGH_F",
+        "IND_INTER_1F_2F_4_HIGH_R",
+        "IND_INTER_2F_3F_4_LAND_F",
+        "IND_INTER_2F_3F_4_LAND_R",
+        "IND_INTER_2F_3F_4_LOW_F",
+        "IND_INTER_2F_3F_4_LOW_R",
+        "IND_PLAZA_G_NORTH_F",
+        "IND_RING_2F_3_F",
+        "IND_RING_2F_3_R",
+        "IND_RING_2F_4_F",
+        "IND_RING_2F_4_R"
+      ],
+      "70": [
+        "IND_INTER_1F_2F_4_LAND_F",
+        "IND_INTER_1F_2F_4_LAND_R",
+        "IND_INTER_1F_2F_4_LOW_F",
+        "IND_INTER_1F_2F_4_LOW_R",
+        "IND_RING_1F_3_F",
+        "IND_RING_1F_3_R",
+        "IND_RING_1F_4_F",
+        "IND_RING_1F_4_R",
+        "IND_SEAT_STAIR_Z05_F",
+        "IND_SEAT_STAIR_Z05_R",
+        "IND_SEAT_STAIR_Z09_F",
+        "IND_SEAT_STAIR_Z09_R"
+      ],
+      "75": [
+        "IND_STAND_Z05_F",
+        "IND_STAND_Z05_R",
+        "IND_STAND_Z09_F",
+        "IND_STAND_Z09_R"
+      ],
+      "85": [
+        "OSM_W1316908361_1_F",
+        "OSM_W1316908361_1_R"
+      ],
+      "95": [
+        "IND_STAND_Z15_F",
+        "IND_STAND_Z15_R"
+      ]
+    },
+    "E10": {
+      "60": [
+        "IND_STAND_Z03_F",
+        "IND_STAND_Z03_R"
+      ],
+      "65": [
+        "IND_STAND_Z10_F",
+        "IND_STAND_Z10_R"
+      ],
+      "70": [
+        "IND_GATE_APPROACH_G_INNER_1_F",
+        "IND_RING_1F_6_F",
+        "IND_RING_1F_6_R",
+        "IND_RING_1F_7_F",
+        "IND_RING_1F_7_R",
+        "IND_SEAT_STAIR_Z03_F",
+        "IND_SEAT_STAIR_Z03_R",
+        "IND_SEAT_STAIR_Z10_F",
+        "IND_SEAT_STAIR_Z10_R"
+      ],
+      "75": [
+        "IND_RING_2F_6_F",
+        "IND_RING_2F_6_R",
+        "IND_RING_2F_7_F",
+        "IND_RING_2F_7_R",
+        "IND_RING_3F_6_F",
+        "IND_RING_3F_6_R",
+        "IND_STAND_Z02_F",
+        "IND_STAND_Z02_R"
+      ],
+      "80": [
+        "IND_RING_3F_7_F",
+        "IND_RING_3F_7_R"
+      ],
+      "85": [
+        "IND_GATE_G_INNER_1_F"
+      ],
+      "90": [
+        "IND_STAND_Z08_F",
+        "IND_STAND_Z08_R"
+      ],
+      "95": [
+        "IND_INTER_1F_2F_6_HIGH_F",
+        "IND_INTER_1F_2F_6_HIGH_R",
+        "IND_INTER_1F_2F_6_LAND_F",
+        "IND_INTER_1F_2F_6_LAND_R",
+        "IND_INTER_1F_2F_6_LOW_F",
+        "IND_INTER_1F_2F_6_LOW_R",
+        "IND_INTER_2F_3F_6_HIGH_F",
+        "IND_INTER_2F_3F_6_HIGH_R",
+        "IND_INTER_2F_3F_6_LAND_F",
+        "IND_INTER_2F_3F_6_LAND_R",
+        "IND_INTER_2F_3F_6_LOW_F",
+        "IND_INTER_2F_3F_6_LOW_R",
+        "IND_PLAZA_G_INNER_1_F",
+        "IND_RING_1F_5_F",
+        "IND_RING_1F_5_R",
+        "IND_SEAT_STAIR_Z08_F",
+        "IND_SEAT_STAIR_Z08_R",
+        "IND_SEAT_STAIR_Z14_F",
+        "IND_SEAT_STAIR_Z14_R",
+        "IND_STAND_Z07_F",
+        "IND_STAND_Z07_R",
+        "IND_STAND_Z14_F",
+        "IND_STAND_Z14_R"
+      ],
+      "100": [
+        "IND_RING_2F_5_F",
+        "IND_RING_2F_5_R",
+        "IND_RING_3F_5_F",
+        "IND_RING_3F_5_R"
+      ],
+      "105": [
+        "IND_GATE_APPROACH_G_SOUTH_F",
+        "IND_INTER_1F_2F_0_LOW_F",
+        "IND_INTER_1F_2F_0_LOW_R",
+        "IND_RING_1F_0_F",
+        "IND_RING_1F_0_R",
+        "IND_SEAT_STAIR_Z02_F",
+        "IND_SEAT_STAIR_Z02_R",
+        "IND_SEAT_STAIR_Z07_F",
+        "IND_SEAT_STAIR_Z07_R"
+      ],
+      "110": [
+        "IND_INTER_1F_2F_0_HIGH_F",
+        "IND_INTER_1F_2F_0_HIGH_R",
+        "IND_INTER_2F_3F_0_LOW_F",
+        "IND_INTER_2F_3F_0_LOW_R",
+        "IND_RING_2F_0_F",
+        "IND_RING_2F_0_R"
+      ]
+    }
+  }
+}
