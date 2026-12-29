@@ -1,7 +1,4 @@
-"""G1 synthetic stub。仅演示固定路径上的通行和到达即吸收。
-
-TODO(G2): 正式场景改用内核的速度、容量、队列与动态路由接口。
-"""
+"""共用合成图校验。仅 G1 使用下方的固定路径、到达即吸收模型。"""
 
 from collections import Counter
 from math import ceil, isfinite
@@ -22,11 +19,10 @@ def _index(rows, key):
     return result
 
 
-def simulate(graph: dict, seed: int, duration: int, config: RunConfig) -> dict:
-    """按本次配置的步长采样至截止时刻，返回 W2 所需的完整合成观测。"""
+def validate(graph):
+    """检查夹具几何、门与预设路径。"""
     if graph.get("synthetic") is not True or graph.get("data_status", "synthetic") != "synthetic":
-        raise ValueError("G1 stub 只接收 synthetic=true 的合成图")
-    dt = config.dt_s
+        raise ValueError("夹具只接收 synthetic=true 的合成图")
     population = graph["population"]
     if type(population) is not int or not 0 < population <= 10000:
         raise ValueError("合成人口必须为 1 至 10000 的整数")
@@ -41,27 +37,23 @@ def simulate(graph: dict, seed: int, duration: int, config: RunConfig) -> dict:
         if nodes[key]["type"] != "sink" or sink["type"] not in MODES:
             raise ValueError(f"汇点类型错误 {key}")
 
-    # 每条边最少占用一个时间步，步末到达者在下一步起点换边。
-    travel_steps = {}
-    observed = {}
     for key, edge in edges.items():
         length, width = edge["length"], edge["width"]
         if not all(type(x) in (int, float) and isfinite(x) and x > 0 for x in (length, width)):
             raise ValueError(f"边长和净宽必须为正的有限数 {key}")
         if edge["from"] not in nodes or edge["to"] not in nodes:
             raise ValueError(f"边引用未知节点 {key}")
-        travel_steps[key] = ceil(length / (config.v0 * dt))
-        observed[key] = {"length": length, "width": width, "occupancy": []}
 
     entry = graph["entry_edge_id"]
     if edges[entry]["type"] != "corridor":
         raise ValueError("合成图入口必须是走廊")
-    people = []
+    total = 0
+    routes = []
     for zone in zones.values():
         count, covered = zone["population"], zone["covered_count"]
         if type(count) is not int or type(covered) is not int or not 0 <= covered <= count:
             raise ValueError("分区人口或覆盖人数错误")
-        if len(people) + count > population:
+        if total + count > population:
             raise ValueError("分区人口超过初始总数")
         path = tuple(zone["edge_ids"])
         if not path or path[0] != entry:
@@ -76,9 +68,24 @@ def simulate(graph: dict, seed: int, duration: int, config: RunConfig) -> dict:
                 exits.append(node)
         if len(exits) != 1 or node not in sinks:
             raise ValueError("每条合成路径须经过一扇门并终止于汇点")
-        people.extend([(path, exits[0], sinks[node]["type"])] * count)
-    if len(people) != population:
+        total += count
+        routes.append((count, path, exits[0], sinks[node]["type"]))
+    if total != population:
         raise ValueError("分区人口合计与初始总数不符")
+    return edges, zones, gates, routes
+
+
+def simulate(graph: dict, seed: int, duration: int, config: RunConfig) -> dict:
+    """沿用 G1 共同入口放行规则，轨迹不合成逐汇点队列或换路观测。"""
+    edges, zones, gates, routes = validate(graph)
+    dt = config.dt_s
+    entry = graph["entry_edge_id"]
+    travel_steps = {key: ceil(edge["length"] / (config.v0 * dt)) for key, edge in edges.items()}
+    observed = {
+        key: {"length": edge["length"], "width": edge["width"], "occupancy": []}
+        for key, edge in edges.items()
+    }
+    people = [(path, gate, mode) for count, path, gate, mode in routes for _ in range(count)]
 
     # 仅在共同通道出口限流。第 i 人须等到累计通行名额达到 i。
     Random(seed).shuffle(people)
@@ -90,6 +97,7 @@ def simulate(graph: dict, seed: int, duration: int, config: RunConfig) -> dict:
     by_gate = dict.fromkeys(GATES, 0)
     by_mode = dict.fromkeys(MODES, 0)
     absorbed = []
+    samples = []
     for step in range(duration // dt + 1):
         remaining = []
         counts = Counter()
@@ -108,9 +116,20 @@ def simulate(graph: dict, seed: int, duration: int, config: RunConfig) -> dict:
             edge["occupancy"].append(counts[key])
         absorbed.append(sum(by_gate.values()))
 
+        occupancy = {key: counts[key] for key in edges}
+        density = [occupancy[k] / (e["length"] * e["width"]) for k, e in edges.items()]
+        in_network = sum(occupancy.values())
+        if in_network + absorbed[-1] != graph["population"]:
+            raise ValueError("观测人数不守恒")
+        samples.append({
+            "time_s": step * dt, "absorbed": absorbed[-1], "in_network": in_network,
+            "queued": 0, "edge_occupancy": occupancy, "peak_density": min(5.4, max(density)),
+            "density_clip_count": sum(rho > 5.4 for rho in density),
+        })
+
     return {
-        "population": population, "dt_s": dt, "duration_s": duration,
-        "zones": zones, "c0": config.c0, "edges": observed,
+        "population": graph["population"], "dt_s": dt, "duration_s": duration,
+        "zones": zones, "c0": config.c0, "edges": observed, "samples": samples,
         "absorbed_cumulative": absorbed, "gate_ids": gates,
         "served_by_gate": by_gate, "served_by_mode": by_mode,
     }

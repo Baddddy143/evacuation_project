@@ -17,6 +17,7 @@ MAX_DENSITY = _baseline["density_people_per_m2"]["max"]
 INCIDENT = MappingProxyType(_baseline["incident"])
 DT_S = _baseline["dt_s"]
 V0 = _baseline["walking_speed_m_s"]["v0"]
+SIGMA = _baseline["walking_speed_m_s"]["sigma_approx"]
 del _baseline
 GROUP_STRATEGIES = {
     **{f"E{i}": "default" for i in range(1, 13)},

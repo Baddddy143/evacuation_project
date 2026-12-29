@@ -7,14 +7,14 @@ from .engine import observe_density
 from .validation import integer, number
 
 
-def snapshot(end_s, edges, raw_steps, completions):
+def snapshot(end_s, edges, raw_steps, completions, *, dt=DT_S):
     """raw_steps 按步首秒数、边 ID 给出原密度。完成事件为 (边, 进, 出, 人次)。
 
     返回交换快照和独立的 Q3 逐步截断计数。跨窗事件按完成时刻归属。
     """
     integer(end_s, "end_s", positive=True)
     start = end_s - 30
-    if end_s % 30 or set(raw_steps) != set(range(start, end_s, DT_S)):
+    if end_s % 30 or set(raw_steps) != set(range(start, end_s, dt)):
         raise ValueError("需要完整的 30 秒窗口和全部步首观测")
     steps = {}
     for t, raw in raw_steps.items():

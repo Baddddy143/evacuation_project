@@ -7,25 +7,26 @@ from pathlib import Path
 import pytest
 from jsonschema import ValidationError, validate
 
-from scripts.run_sim import main
-from sim import runner
-
 
 GRAPH = Path(__file__).parent / "fixtures" / "mini_graph.json"
 
 
 @pytest.fixture
-def output_dir(monkeypatch, tmp_path):
+def output_dir(monkeypatch, tmp_path, sim_cli):
     directory = tmp_path / "results" / "synthetic"
-    monkeypatch.setattr(runner, "SYNTHETIC_DIR", directory)
+    monkeypatch.setattr(sim_cli.engine, "SYNTHETIC_DIR", directory)
     return directory
 
 
-def run(duration=600, group="E1", graph=GRAPH, dry=False):
-    return runner.run_simulation(
-        graph=graph, group=group, seed=1, duration=duration,
-        strategy="default", assign=None, dry=dry,
-    )
+@pytest.fixture
+def run(sim_cli, output_dir):
+    def simulate(duration=600, group="E1", graph=GRAPH, dry=False):
+        return sim_cli.engine.run_simulation(
+            graph=graph, group=group, seed=1, duration=duration,
+            strategy="default", assign=None, dry=dry,
+        )
+
+    return simulate
 
 
 def read_trace(output):
@@ -33,11 +34,11 @@ def read_trace(output):
     return [json.loads(line) for line in lines]
 
 
-def test_cli_to_validated_record(output_dir, capsys):
-    assert main(["--graph", str(GRAPH), "--seed", "1", "--duration", "600"]) == 0
+def test_cli_to_validated_record(output_dir, capsys, sim_cli):
+    assert sim_cli.run.main(["--graph", str(GRAPH), "--seed", "1", "--duration", "600"]) == 0
     output = Path(capsys.readouterr().out.strip())
     record = json.loads(output.read_text(encoding="utf-8"))
-    schema = json.loads((runner.RESULTS / "run_record.schema.json").read_text(encoding="utf-8"))
+    schema = json.loads((sim_cli.engine.RESULTS / "run_record.schema.json").read_text(encoding="utf-8"))
     validate(record, schema)
     assert output == output_dir / record["run_id"] / "run_record.json"
     assert record["synthetic"] is True
@@ -77,7 +78,7 @@ def test_cli_to_validated_record(output_dir, capsys):
         )
 
 
-def test_cutoffs_and_replay(output_dir):
+def test_cutoffs_and_replay(run):
     output = run()
     snapshot = output.read_bytes()
     trace = read_trace(output)
@@ -95,7 +96,7 @@ def test_cutoffs_and_replay(output_dir):
     assert output.read_bytes() == snapshot
 
 
-def test_control_groups_use_identical_wide_aisle(output_dir):
+def test_control_groups_use_identical_wide_aisle(run):
     original = GRAPH.read_bytes()
     e1, e2, b1 = [json.loads(run(group=g).read_bytes()) for g in ("E1", "E2", "B1")]
     expected = sha256((GRAPH.parents[2] / "config/config.yaml").read_bytes()).hexdigest()
@@ -106,13 +107,13 @@ def test_control_groups_use_identical_wide_aisle(output_dir):
     assert GRAPH.read_bytes() == original
 
 
-def test_dry_run_writes_nothing(output_dir):
+def test_dry_run_writes_nothing(output_dir, run):
     assert run(dry=True) is None
     assert not output_dir.exists()
 
 
 @pytest.mark.parametrize("issue", ["unmarked", "formal", "status", "old_gate", "population", "width", "route"])
-def test_invalid_graph_does_not_publish_record(issue, output_dir, tmp_path):
+def test_invalid_graph_does_not_publish_record(issue, output_dir, tmp_path, run):
     graph = json.loads(GRAPH.read_bytes())
     if issue == "unmarked":
         del graph["synthetic"]
@@ -142,7 +143,8 @@ def test_invalid_graph_does_not_publish_record(issue, output_dir, tmp_path):
     assert not output_dir.exists()
 
 
-def test_schema_failure_prevents_writes(output_dir, monkeypatch):
+def test_schema_failure_prevents_writes(output_dir, monkeypatch, run, sim_cli):
+    runner = sim_cli.engine
     original = runner.compute_metrics
 
     def bad_metrics(state):
@@ -154,7 +156,8 @@ def test_schema_failure_prevents_writes(output_dir, monkeypatch):
     assert not output_dir.exists()
 
 
-def test_draft_filename_and_unknown_status():
+def test_draft_filename_and_unknown_status(sim_cli):
+    runner = sim_cli.engine
     assert runner.record_filename("unverified") == "run_record.draft.json"
     for status in ("synthetic", "verified"):
         assert runner.record_filename(status) == "run_record.json"

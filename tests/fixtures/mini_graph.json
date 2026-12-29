@@ -24,8 +24,8 @@
     {"edge_id": "g1_bus", "from": "G_INNER_1", "to": "bus_stop", "type": "corridor", "length": 65, "width": 4}
   ],
   "sinks": [
-    {"sink_id": "bus_stop", "type": "bus"},
-    {"sink_id": "home_link", "type": "home"}
+    {"sink_id": "bus_stop", "type": "bus", "capacity": 100, "service_rate": 1, "batch_size": 5, "headway": 5},
+    {"sink_id": "home_link", "type": "home", "capacity": 100, "service_rate": 2, "batch_size": null, "headway": null}
   ],
   "zones": [
     {"zone_id": "ZN", "population": 50, "covered_count": 0, "edge_ids": ["aisle", "gate_n", "n_bus"]},

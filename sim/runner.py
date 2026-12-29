@@ -1,4 +1,4 @@
-"""运行入口。按执行手册第三节锁定各实验组的分配策略。"""
+"""G1 原入口的合成图运行器。真实图与阻抗交换由 sim.runner_g2 处理。"""
 
 from copy import deepcopy
 from hashlib import sha256
@@ -8,23 +8,10 @@ from pathlib import Path
 from . import synthetic
 from .config import DEFAULT_CONFIG, GROUP_STRATEGIES, RunConfig, load_config
 from .metrics import compute_metrics, step_observations
+from .run_contract import record_filename, resolve_strategy
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
 SYNTHETIC_DIR = RESULTS / "synthetic"
-
-
-def resolve_strategy(group: str, strategy: str | None, assign: Path | None) -> str:
-    """校验组别、显式策略与分配文件是否匹配，省略策略时沿用组别约定。"""
-    if group not in GROUP_STRATEGIES:
-        raise ValueError(f"未知实验组 {group}")
-    expected = GROUP_STRATEGIES[group]
-    if strategy is not None and strategy != expected:
-        raise ValueError(f"{group} 只允许 --strategy {expected}")
-    if expected == "default" and assign is not None:
-        raise ValueError(f"{group} 禁止使用 --assign")
-    if expected != "default" and assign is None:
-        raise ValueError(f"{group} 需要 --assign 指定分配文件")
-    return expected
 
 
 def load_graph(graph: Path | None) -> dict:
@@ -37,15 +24,6 @@ def load_graph(graph: Path | None) -> dict:
     if data.get("data_status", "synthetic") != "synthetic":
         raise ValueError("合成图的数据状态冲突")
     return data
-
-
-def record_filename(data_status: str) -> str:
-    """D017 未核数据使用带 draft 的文件名，和无落盘的 --dry 区分。"""
-    if data_status == "unverified":
-        return "run_record.draft.json"
-    if data_status in {"verified", "synthetic"}:
-        return "run_record.json"
-    raise ValueError(f"未知数据状态 {data_status}")
 
 
 def evaluate_graph(
@@ -61,7 +39,6 @@ def evaluate_graph(
     """在内存中运行并校验记录，返回记录和按实际宽度采样的状态。"""
     from jsonschema import Draft202012Validator
 
-    # G1 stub 仅接入人造图。TODO(G2): 正式引擎和 B 段分配校验。
     strategy = resolve_strategy(group, strategy, assign)
     if group not in {"E1", "E2", "B1"}:
         raise NotImplementedError("G1 stub 只支持无事故、无分配的 E1、E2 和 B1 合成测试")

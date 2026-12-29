@@ -1,0 +1,45 @@
+{
+  "run_id": "S1_E4_s1_t7200_4ce7a2432848-dry",
+  "data_status": "unverified",
+  "group": "E4",
+  "strategy": "default",
+  "assign_hash": null,
+  "assign_file": null,
+  "iterations": 0,
+  "converged": null,
+  "T95_s": 5100,
+  "T100_s": 5400,
+  "peak_density": 5.4,
+  "high_risk_duration_s": 5100,
+  "bottleneck_top3": [
+    {
+      "edge_id": "OSM_W936347796_3_F",
+      "travel_time_share": 0.14973386028824504
+    },
+    {
+      "edge_id": "OSM_W936347796_1_R",
+      "travel_time_share": 0.1014532260474675
+    },
+    {
+      "edge_id": "OSM_W936347795_3_F",
+      "travel_time_share": 0.08843354801476878
+    }
+  ],
+  "gate_gini": 0.30885,
+  "guide_coverage": 0.0,
+  "effective_compliance": 0.3,
+  "served_by_gate": {
+    "G_NORTH": 0,
+    "G_SOUTH": 2695,
+    "G_INNER_1": 3433,
+    "G_INNER_2": 3872
+  },
+  "served_by_mode": {
+    "metro": 10000,
+    "bus": 0,
+    "taxi": 0,
+    "lodging": 0,
+    "home": 0
+  },
+  "config_hash": "c6eeff3752d6e9b429faf88a00277880223b8bb50a881fdcc83cf8e4901601b3"
+}

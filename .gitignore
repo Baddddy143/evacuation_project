@@ -225,3 +225,5 @@ __marimo__/
 
 # M2 synthetic simulation outputs
 /results/synthetic/
+/results/*-dry/
+/results/g2_checks/
