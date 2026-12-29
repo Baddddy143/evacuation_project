@@ -1,0 +1,59 @@
+{
+  "run_id": "synthetic_E1_s1_t600_3b8c92bb978a",
+  "data_status": "synthetic",
+  "synthetic": true,
+  "source": "stub",
+  "input": "record",
+  "group": "E1",
+  "seed": 1,
+  "duration_s": 600,
+  "population": 100,
+  "schema_errors": [],
+  "checks": {
+    "Q1": {
+      "status": "pass",
+      "detail": "121 个时刻均为 100 人"
+    },
+    "Q2": {
+      "status": "pass",
+      "detail": "T95=115 s，T100=130 s，截止 600 s"
+    },
+    "Q3": {
+      "status": "pass",
+      "detail": "峰值 4.4444 人/m²，截断 0 次"
+    },
+    "Q4": {
+      "status": "not_implemented",
+      "detail": "缺少逐汇点 queue_by_sink，当前到达即吸收，不能只用排队总数判定"
+    },
+    "Q5": {
+      "status": "pass",
+      "detail": "结束时未吸收 0 人，在网和排队均为 0"
+    },
+    "Q6": {
+      "status": "not_implemented",
+      "detail": "缺少 30 s 换路观测，固定路径不能证明动态路由稳定"
+    },
+    "Q7": {
+      "status": "pass",
+      "detail": "1.5 m 的 T95 为 115 s，5.1 m 的 T95 为 90 s"
+    }
+  },
+  "width_comparison": {
+    "E1": {
+      "width_m": 1.5,
+      "T95_s": 115,
+      "run_id": "synthetic_E1_s1_t600_3b8c92bb978a"
+    },
+    "E2": {
+      "width_m": 5.1,
+      "T95_s": 90,
+      "run_id": "synthetic_E2_s1_t600_581e19afade3"
+    }
+  },
+  "summary": {
+    "pass": 5,
+    "fail": 0,
+    "not_implemented": 2
+  }
+}

@@ -2,8 +2,8 @@
 
 | 项 | 内容 |
 |---|---|
-| 版本 | **G2-REG-v0.7（2026-12-28 更新）** |
-| 最近更新 | 2026-12-28：M3 回签内容有效但 PR #15 被 NCR-G2-01 打回；M2 PR #18 Draft 提交 IC-RESULTS-01 v1.0 送审稿，L0 开 NCR-G2-02；两份契约均未冻结 |
+| 版本 | **G2-REG-v0.8（2026-12-29 更新）** |
+| 最近更新 | 2026-12-29：M2 PR #18 入口整改复验通过（NCR-G2-02 关闭）；M2 签署 IC-RESULTS-01 v1.0 送审稿（三摘要），M3 待确认；IC-GRAPH-01 仍待 PR #15 整改；两份契约均未冻结 |
 | 维护人 | L0 组长（唯一可写人） |
 | 与 G1 的关系 | G1 冻结快照为 `docs/INTERFACE_CONTRACTS.md`（SHA-256 `f33182353bda7aacef6b7aa1dc3cee12629d5739a4e1374b39525f8a58c4f41c`，在 `frozen/G1/SHA256SUMS.txt` 内）；**该文件的冻结字面不得再改**。本文件是 G2 续册，承载 G2 的契约状态、冻结审计与变更登记，不改变 G1 快照。 |
 | 适用 | G2 内核打通期至结项；G2 结束时 IC-GRAPH-01、IC-RESULTS-01 必须冻结为 v1.0（IC-ASSIGN-01 已冻结）。 |
@@ -16,7 +16,7 @@
 | 契约ID | 契约名称 | 起草人 | 消费者 | 冻结时点 | 当前版本 | 状态 | 变更审批 | 载体文件 | 关联门禁项 |
 |---|---|---|---|---|---|---|---|---|---|
 | **IC-GRAPH-01** | 图数据契约（graph） | M1 古政然 | M2、M3 | 未冻结（G2 W2 待定） | v0.1 草稿；**v1.0 送审稿已到**（PR #14 / `edebf04`；M1 已签 2026-12-22；M2 已确认 2026-12-23；M3 回签内容有效 2026-12-23，PR #15 / `3759647`） | **未冻结**（M1 已签；M2/M3 回签内容有效；PR #15 被 NCR-G2-01 打回，L0 未登记冻结） | L0 批准；数据字段变更需 M1 会签 + M2/M3 影响评估 | `docs/DATA_DICTIONARY_v1.1.md`（字段正文）、`deliverables/G2/M1/IC-GRAPH-01_v1.0.md`（送审正文）；G1 载体 `data/SCHEMA.md` | 4、5、6、7、12 |
-| **IC-RESULTS-01** | 运行记录契约（results） | M2 刘鑫 | M3、L0 | 未冻结（G2 W2 待定） | **v1.0 送审稿已到**（PR #18 / `6222d508`；G2 附件 `deliverables/G2/M2/contracts/kernel_api.md`、`metrics_spec.md`；G1 原文件未改） | **未冻结**（M2 待签；M3 待确认；L0 未批准；NCR-G2-02 待修） | L0 批准；字段变更需 M2 起草 + M3 会签 | `results/run_record.schema.json`、`deliverables/G2/M2/IC-RESULTS-01_v1.0.md`（G2 送审稿）；G1 载体 `docs/metrics_spec.md`、`docs/kernel_api.md` | 10、12 |
+| **IC-RESULTS-01** | 运行记录契约（results） | M2 刘鑫 | M3、L0 | 未冻结（G2 W2 待定） | **v1.0 送审稿已到**（PR #18 / `93162f6`；G2 附件 `deliverables/G2/M2/contracts/kernel_api.md`、`metrics_spec.md`；G1 原文件未改） | **未冻结**（M2 已签 2026-12-29；M3 待确认；L0 未批准；NCR-G2-02 已关闭） | L0 批准；字段变更需 M2 起草 + M3 会签 | `results/run_record.schema.json`、`deliverables/G2/M2/IC-RESULTS-01_v1.0.md`（G2 送审稿）；G1 载体 `docs/metrics_spec.md`、`docs/kernel_api.md` | 10、12 |
 | **IC-ASSIGN-01** | 分配契约（assign） | M3 邓佩 | M2、L0 | 2026-12-21（实际冻结） | **v1.0** | **冻结**（M3 12-13、M1 12-20、M2 12-21 已签；L0 2026-12-21 批准） | L0 批准；字段变更需 M3 起草 + M1/M2 会签 | `docs/assign_contract.md`、`docs/assign_model.md`、`docs/assign_feasibility.md` | 11、12 |
 
 **状态取值**：草稿 → 评审中 → 冻结（v1.0）→ 变更中（v1.x）。当前 IC-GRAPH-01、IC-RESULTS-01 仍为**草稿/未冻结**；**IC-ASSIGN-01 已冻结 v1.0**。
@@ -31,11 +31,11 @@
 
 | §6 检查项 | IC-GRAPH-01（M1 起草；M2/M3 消费） | IC-RESULTS-01（M2 起草；M3/L0 消费） |
 |---|---|---|
-| 字段名/类型/单位/必填齐全，无“待定” | **送审稿满足**：`docs/DATA_DICTIONARY_v1.1.md` 给出字段、类型、必填/可缺/条件必填、单位与语义；`IC-GRAPH-01_v1.0.md` 给出输入、拒收、容量/批次口径。M1 已于 2026-12-22 签署 v1.0 送审稿（`edebf04`） | **送审稿已到**：PR #18 的 `IC-RESULTS-01_v1.0.md` + `contracts/kernel_api.md`/`metrics_spec.md`；保留 G1 19 键与 80 m 上限；M2 待签、M3 待确认、L0 未批准；NCR-G2-02 待修 |
+| 字段名/类型/单位/必填齐全，无“待定” | **送审稿满足**：`docs/DATA_DICTIONARY_v1.1.md` 给出字段、类型、必填/可缺/条件必填、单位与语义；`IC-GRAPH-01_v1.0.md` 给出输入、拒收、容量/批次口径。M1 已于 2026-12-22 签署 v1.0 送审稿（`edebf04`） | **送审稿已到**：PR #18 / `93162f6` 的 `IC-RESULTS-01_v1.0.md` + `contracts/kernel_api.md`/`metrics_spec.md`；保留 G1 19 键与 80 m 上限；M2 已签 2026-12-29、M3 待确认、L0 未批准；NCR-G2-02 已关闭 |
 | 空值/未知值语义明确（`UNVERIFIED` + 假定值，非留空） | **送审稿满足**：v1.1 定义 CSV 空单元格与 JSON null 同义；未核必带 `assumed_value` / `sensitivity_range` / `verification_plan`；缺测不得转“不通”；0 仅作数值 | **部分**：G1 schema 已有 null/未达标写法，G2 新指标与缺测原因的 null 语义须在 v1.0 明确 |
 | 至少一个真实样例可被 schema/解析器接受 | **满足**：真实冻结图（154/335）及 v2 矩阵；样例 `Z01 → G_NORTH`：`distance_m=146.390`、`walk_time_s=109.246`、`reachable=true`、`calculation_status=DERIVED`、`status=UNVERIFIED`（已对 G1 基线核对） | **PR #18 草稿提供**：E1/E2 真实图记录、E6/E10 失败记录、B3 草稿；未合并、未验收 |
-| 消费方书面确认“可按此开工” | **部分满足**：M2 刘鑫已确认（2026-12-23，PR #16 / `d5ba878`）；M3 回签内容有效（PR #15 / `3759647`），但 PR #15 被 NCR-G2-01 打回，L0 未登记冻结 | **未满足**：M3 消费方确认与 M2 起草方签署均未见；PR #18 为草稿 |
-| 变更控制条款已写入正文 | **送审稿满足**：`IC-GRAPH-01_v1.0.md` 有“变更及签认”条款，已改为引用本续册 §3（`edebf04`） | **送审稿含**：IC-RESULTS-01 §4 已写变更/签认；仍待 M2 自签、M3 确认、L0 批准 |
+| 消费方书面确认“可按此开工” | **部分满足**：M2 刘鑫已确认（2026-12-23，PR #16 / `d5ba878`）；M3 回签内容有效（PR #15 / `3759647`），但 PR #15 被 NCR-G2-01 打回，L0 未登记冻结 | **部分满足**：M2 已签 2026-12-29；**M3 待书面确认**；L0 未批准；PR #18 仍 Draft |
+| 变更控制条款已写入正文 | **送审稿满足**：`IC-GRAPH-01_v1.0.md` 有“变更及签认”条款，已改为引用本续册 §3（`edebf04`） | **送审稿含**：IC-RESULTS-01 §4 已写变更/签认；M2 已签，M3 确认与 L0 批准仍待 |
 | 状态/版本/冻结时点 | **未满足**：v1.0 送审稿尚未生效、未冻结、无冻结时点；PR #15 被 NCR-G2-01 打回 | **未满足**：送审稿未冻结、无冻结时点；PR #18 为草稿 |
 | 冻结版本哈希记录 | **候选摘要已记录**：`IC-GRAPH-01_v1.0.md` = `6de28d1515faa24dae6362c8efc6447498de539d3aaa9db3117e1a9d212ef778`；`DATA_DICTIONARY_v1.1.md` = `8962eec5df55295b6f63aab0ca08a1077b2a86b373d0879f4f2a43a56120a1fb`（`v2/自查.json`，`edebf04`）。最终冻结摘要与冻结时点由 L0 在冻结时登记 | **未满足** |
 
@@ -71,6 +71,7 @@
 | 请求 | 契约 | 送审版本/哈希 | 接收方 | 要求 | 状态 |
 |---|---|---|---|---|---|
 | REV-G2-IC-GRAPH-01-01 | IC-GRAPH-01 | `IC-GRAPH-01_v1.0.md`（SHA-256 `6de28d15…`）+ `DATA_DICTIONARY_v1.1.md`（SHA-256 `8962eec5…`），PR #14 / `edebf04` | M2 刘鑫、M3 邓佩 | 按同一对 SHA-256 审阅；逐项确认字段/单位/必填/null/键/方向/不可达/批次与绕行；书面回复“可按此开工”或列出需修改条款 | **M2 已确认（PR #16 / `d5ba878`）；M3 回签内容有效（PR #15 / `3759647`）；PR #15 被 NCR-G2-01 打回，L0 未登记冻结** |
+| REV-G2-IC-RESULTS-01-01 | IC-RESULTS-01 | PR #18 / `93162f6` 的 `IC-RESULTS-01_v1.0.md` + `contracts/kernel_api.md` + `contracts/metrics_spec.md`；Schema `ff1283…`、指标 `267d3f8d…`、接口 `41b07a3c…`（完整值见送审稿 §1） | M3 邓佩、L0 | M3 核对三份摘要并书面“可按此开工”；独立回读 B3；L0 审阅并批准 | **M2 已签 2026-12-29；M3 待确认；L0 未批准** |
 
 > 详细评审请求与签回区见 `deliverables/G2/L0/G2_IC-GRAPH-01_v1.0_消费方评审请求_2026-12-23.md`。
 
@@ -79,7 +80,7 @@
 | 契约ID | 起草人签署 | 消费者签署 | L0 登记 | 冻结签署（v1.0） |
 |---|---|---|---|---|
 | IC-GRAPH-01 | M1 古政然：**已签 2026-12-22（v1.0 送审稿，edebf04）** | M2 刘鑫：**已确认 2026-12-23（可按此开工，PR #16 / `d5ba878`）**　M3 邓佩：**回签内容有效（2026-12-23，PR #15 / `3759647`）** | 待 PR #15 整改后由 L0 核 §6 | **未冻结（PR #15 NCR-G2-01）** |
-| IC-RESULTS-01 | M2 刘鑫：**待签（送审稿 PR #18 / `6222d508`）** | M3 邓佩：**待确认** | 待 M2/M3；NCR-G2-02 待修 | **未冻结** |
+| IC-RESULTS-01 | M2 刘鑫：**已签 2026-12-29（送审稿 PR #18 / `93162f6`）** | M3 邓佩：**待确认** | 待 M3；L0 未批准 | **未冻结** |
 | IC-ASSIGN-01 | M3 邓佩：已签 2026-12-13 | M1 古政然：已签 2026-12-20　M2 刘鑫：已签 2026-12-21 | L0：已批准 2026-12-21 | **v1.0 冻结（2026-12-21）** |
 
 ## 6. L0 冻结检查清单（逐项打勾后方可冻结）
@@ -105,5 +106,6 @@
 - 2026-12-28：PR #15（M3）已 rebase 到 `5f3c9e9`（head `3759647`），M3 回签内容有效；但 PR 修改 `docs/assign_contract.md`、`docs/assign_model.md`、`proto/README.md`、`proto/assign_proto.py` 四个 G1 冻结清单文件，现场 `g2_m1.py` exit 1（work 4 exceptions）。开 NCR-G2-01 打回；PR #17 暂缓；IC-GRAPH-01 未冻结。
 - 2026-12-28：M2 PR #18（Draft，head `6222d508`）提交真实图/Q/B3 与 IC-RESULTS-01 v1.0 送审稿。L0 现场 169 passed；`g2_m1.py` exit 1（`scripts/qa_group.py`、`scripts/run_sim.py`，工作树 149/151、归档 151/151）→ NCR-G2-02。独立重跑 E6/E10 复现 E6 Q2/Q5/Q6、E10 Q2/Q5 失败。IC-RESULTS-01 仅登记为送审稿，M2 待签、M3 待确认、L0 未批准；PR #18 不合并。
 - 2026-12-29：M1 分支 `g2/m1-incident-supply` / `fae9160` 经 L0 独立复验后 FF 合入 main；L0 现场 `g2_m1.py` exit 0（151/151）、M1 复算脚本 exit 0；E6/E10 封边集合与 PR #18 日志逐项一致；9 个唯一出边区（E6 3 区/2050 人，E10 6 区/3700 人）；E6 Z05/Z09 在 70 s 已无门路径、75 s 才封唯一出边；E10 60 s 仅封 Z03。跨层封边/备用通道物理判定仍 `UNVERIFIED`，Q2/Q5/Q6 失败保留。F2/R2、F5/R5、F6/R6 接受书面降级，正式表仍未供、R2/R5/R6 未关闭；F5/F6 不在 IC-GRAPH-01 v1.0 冻结范围。G2-01/02/05 现场排期待日期；IC-RESULTS-01 仍为 PR #18 送审稿，未批准、未冻结。
+- 2026-12-29：M2 PR #18 新 head `93162f6`；NCR-G2-02 入口整改经 L0 复验通过并关闭（`g2_m1.py` exit 0、151/151、244 passed；G1 原入口迷你图 5/0/2；G2 新入口 E1 7/7）。M2 已签 IC-RESULTS-01 v1.0（Schema/指标/接口三摘要已核对），M3 待确认、L0 未批准；PR #18 仍 Draft，不合并。Q2/Q5/Q6 失败保留，E6 Q6 还见 240 s 2035/7950；NCR-G2-01/PR #15 仍 OPEN，契约未冻结。
 
 *本续册由 L0 维护；成员可在 PR 中追加本人确认行，不得改写 L0 既有行。*

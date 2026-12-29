@@ -1,0 +1,7 @@
+E6 / S2 Q6 逐窗复核（L0，2026-12-29，PR #18 head 93162f6）
+源：results/S2_E6_s1_t7200_4bcbee19915b-dry/trace.jsonl（L0 现场运行 G2 新入口）
+判定：eligible>0 且 5*changed >= eligible（即换路比例 >= 20%）为不通过。
+failing windows:
+  60 s: changed=4000 eligible=10000 ratio=40.00% FAIL
+  240 s: changed=2035 eligible=7950 ratio=25.60% FAIL
+结论：E6 Q6 至少两个窗口超限；不降低阈值，Q6 失败保留。
