@@ -12,10 +12,10 @@
 |---|---|
 | `results/run_record.schema.json` | `ff1283d478279c3a7fadb0a3b3de84f1fed341abb678bbb935f0910fb68f0680` |
 | `deliverables/G2/M2/contracts/metrics_spec.md` | `267d3f8d71559dd15e33a4eaa2032ef3d5a4abea9224a2313b8c8d63fbe9b40a` |
-| `deliverables/G2/M2/contracts/kernel_api.md` | `4fe6a2aad8a5f6d00f07d7f9c7d3fb8bca2ca80c5b979e02cb99415388f96640` |
+| `deliverables/G2/M2/contracts/kernel_api.md` | `41b07a3c499a5ab17419a85db26c35de8e597a4c74be04012bde96777cc7cbd4` |
 
-本组摘要按 PR #18 / `6222d5082e313b7d5a171b259e672dbb15d3de08` 的副本核对
-（M2 已按 L0 记录的签署版本提交；本确认不代替 L0 批准）。
+本组摘要按 M2 2026-12-29 签署送审版本（PR #18 / `93162f6`）核对；
+本确认不代替 L0 批准。
 
 ## 2. M3 消费核对
 

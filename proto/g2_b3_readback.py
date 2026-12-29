@@ -104,7 +104,7 @@ def main() -> int:
             "zip_label": args.source_label,
             "zip_sha256": hashlib.sha256(zpath.read_bytes()).hexdigest(),
             "m2_branch": "origin/g2/m2-sim-20261227",
-            "m2_commit": "6222d5082e313b7d5a171b259e672dbb15d3de08",
+            "m2_commit": "93162f6",
             "zip_members": names,
         },
         "single_round": {
