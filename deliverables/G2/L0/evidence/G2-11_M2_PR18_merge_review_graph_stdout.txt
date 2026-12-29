@@ -1,0 +1,21 @@
+PR #14 edebf044710d818501236cb5fa212b396ab55be1
+G1 SHA-256 . 151 matched
+G1 SHA-256 frozen\G1 151 matched
+deliverables/G2/M1/IC-GRAPH-01_v1.0.md 6de28d1515faa24dae6362c8efc6447498de539d3aaa9db3117e1a9d212ef778
+docs/DATA_DICTIONARY_v1.1.md 8962eec5df55295b6f63aab0ca08a1077b2a86b373d0879f4f2a43a56120a1fb
+config c6eeff3752d6e9b429faf88a00277880223b8bb50a881fdcc83cf8e4901601b3
+graph 1d23e85cd3c87ff4524fabe82ed31dbaaa778ac7d846ea652e0b73c94102a372
+rho=0,5.4,5.5 [1.34, 0.1, 0.1] clips 1
+nodes, directed edges, segments, paired 154 335 176 159
+controlled 32 width_m 1.5 capacity_people_s 1.95
+controlled 32 width_m 5.1 capacity_people_s 6.63
+zones, pop, mapping, guide points 16 10000 156 20
+PENDING_METRO metro capacity, rate, batch, headway 1200 None 1200 300
+PENDING_BUS bus capacity, rate, batch, headway 80 None 40 300
+PENDING_TAXI taxi capacity, rate, batch, headway 3 0.025 None None
+PENDING_LODGING lodging capacity, rate, batch, headway 20 0.01666667 None None
+PENDING_WALK_HOME home capacity, rate, batch, headway 144 2.4 None None
+gate -> sink directed paths (graph only) 20
+Z01 G_NORTH m, s 146.390 109.246 DERIVED UNVERIFIED
+v2 directed paths checked 64 measured 0
+M2 checks PASS / UNVERIFIED
