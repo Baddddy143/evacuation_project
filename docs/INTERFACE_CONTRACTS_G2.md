@@ -2,8 +2,8 @@
 
 | 项 | 内容 |
 |---|---|
-| 版本 | **G2-REG-v0.11（2026-12-29 更新）** |
-| 最近更新 | 2026-12-29：M2 PR #18 本地合并入 main（合并提交 `216c74e`）；IC-RESULTS-01 v1.0 经 M2/M3 签认、L0 批准，于 **2026-12-29 23:49** 冻结；IC-GRAPH-01 仍待 PR #15 整改、未冻结 |
+| 版本 | **G2-REG-v0.12（2026-12-30 更新）** |
+| 最近更新 | 2026-12-30：PR #20 修正 B3 证据标签（合并 `6713c57`）；PR #21 Draft 增量复核通过（不合并）；PR #15 新 head `848f5db` 待 L0 处理；IC-RESULTS-01 v1.0 仍冻结，IC-GRAPH-01 未冻结 |
 | 维护人 | L0 组长（唯一可写人） |
 | 与 G1 的关系 | G1 冻结快照为 `docs/INTERFACE_CONTRACTS.md`（SHA-256 `f33182353bda7aacef6b7aa1dc3cee12629d5739a4e1374b39525f8a58c4f41c`，在 `frozen/G1/SHA256SUMS.txt` 内）；**该文件的冻结字面不得再改**。本文件是 G2 续册，承载 G2 的契约状态、冻结审计与变更登记，不改变 G1 快照。 |
 | 适用 | G2 内核打通期至结项；G2 结束时 IC-GRAPH-01、IC-RESULTS-01 必须冻结为 v1.0（IC-ASSIGN-01 已冻结）。 |
@@ -112,6 +112,7 @@
 - 2026-12-29 22:15：用户确认取消全部现场实测；L0 按范围降级记录。G2-01/02/05、L-01/L-02、L-17 维持 `UNVERIFIED`/未关闭，现有桌面/模拟派生证据不作为现场实测；预检二不触发；Q 失败、NCR-G2-01、PR #17、PR #18 Draft 及两份契约未冻结不变。契约字段/版本状态不变。
 - 2026-12-29 M3 邓佩：IC-RESULTS-01 v1.0 消费方确认“可按此开工”，绑定 M2 已签三摘要（schema `ff1283d4…`、metrics `267d3f8d…`、kernel `41b07a3c…`），详见 `deliverables/G2/M3/IC-RESULTS-01_v1.0_M3确认_20261229.md`。B3 独立回读 PASS 但为单轮验证，E6/E10 可达性复核保留 Q 失败；不代替 L0 批准，不表示 PR #18 放行或契约冻结。
 - 2026-12-29 L0：PR #19（head `2e3952e`）经 L0 独立复验后 FF 合入 main：`g2_m1.py` exit 0（151/151）、`pytest` 159 passed、B3 独立回读 PASS（单轮，240×335，T95/T100/assign_hash 一致）、E6/E10 BFS 结果与 M3 报告一致。M2/M3 对 IC-RESULTS-01 已签/已确认，L0 **未批准、未冻结**；契约正文仍在 PR #18。NCR-G2-01、PR #17、PR #18 Draft、Q 失败与现场取消状态不变。B3 证据的 `zip_label` 仍标 `6222d508`，`m2_commit` 已为 `93162f6`，为标签一致性问题，非结论问题（请 M3 后续修订）。
+- 2026-12-30：M3 PR #20（head `c6aafe6`）仅修正 `B3_readback.json` 的 `zip_label` 与脚本默认 `--source-label` 为 `93162f6`，`zip_sha256`/`m2_commit`/B3 单轮结论不变；L0 已合并（merge `6713c57`）。标签一致性问题关闭。PR #21 Draft 增量复核通过但不合并；PR #15 新 head `848f5db` 仍待 L0 处理；IC-RESULTS-01 冻结、IC-GRAPH-01 未冻结、Q 失败与现场取消不变。
 - 2026-12-29 23:49 L0：PR #18 本地合并入 main（合并提交 `216c74e`），M2 W4–W7/IC-RESULTS-01 正文及附件进入 main；合并后 `g2_m1.py` exit 0、工作树/归档 151/151、全量 `pytest` 244 passed、`review_graph.py` exit 0。**IC-RESULTS-01 v1.0 经 M2 签、M3 确认、L0 批准，于 2026-12-29 23:49 冻结**。冻结摘要：契约正文 `b76a24fa…`；schema `ff1283d4…`；metrics `267d3f8d…`；kernel `41b07a3c…`；M3 确认件 `689bfc73…`。L0 未改写契约正文签署表，以保持 M2 已签字节；IC-GRAPH-01/NCR-G2-01、PR #17、G2 门禁与 Q 失败仍开放。
 
 *本续册由 L0 维护；成员可在 PR 中追加本人确认行，不得改写 L0 既有行。*
