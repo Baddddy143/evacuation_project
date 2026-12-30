@@ -1,0 +1,123 @@
+CPython 3.13.17 Windows AMD64
+config SHA256 c6eeff3752d6e9b429faf88a00277880223b8bb50a881fdcc83cf8e4901601b3
+graph SHA256 1d23e85cd3c87ff4524fabe82ed31dbaaa778ac7d846ea652e0b73c94102a372
+G1 . 151/151 differences=[]
+G1 frozen\G1 151/151 differences=[]
+> python scripts/run_sim_g2.py --graph tests/fixtures/mini_graph.json --group E1 --seed 1 --duration 600
+exit=0 wall_s=0.3533
+mini results/synthetic/synthetic_E1_s1_t600_7bf2706a3e9f/run_record.json schema=PASS T95_s=280 T100_s=285 served=100
+SHA256 record trace impedance log 7c6b8621e8d874a7121f67de5a319d420ae2c8e1957eedc9e93e9918e3d6957b 2b396a29dc911b940b907717a8186e62dd76eebd7d9e40af5f1e4e595f596d53 24efc580a43c51df726f6416f2317169b273118ccf871a2635b0d7f85a9f9e70 ac3a679890ed2ccc3bf7bf3facd6803c1dc5497b124a3df1b97e234a8f722331
+> python scripts/run_sim_g2.py --graph data/processed/graph.json --group E1 --seed 1 --duration 7200
+exit=0 wall_s=1.7362
+E1_s1 results/S0_E1_s1_t7200_25a4361c24d4-dry/run_record.draft.json schema=PASS T95_s=3420 T100_s=3630 served=10000
+SHA256 record trace impedance log 16b636e3e976ea5885378d329094c5326cd4a7d94c93fab561f93ad80268a746 0e107c1acc25ac63c1b5b4746913adf698d8e33591f3634a2255fb9fcbf42a61 8aba8755f25f60ed92fca2fa2a121a9e6935113e1f9799db70ca9fdfeaaf2c14 de2b266fd9f45adc745517799901b65b44ff47a4d85a223ec2f645c8be2b24b7
+> python scripts/run_sim_g2.py --graph data/processed/graph.json --group E1 --seed 1 --duration 7200
+exit=0 wall_s=1.6709
+E1_s1 results/S0_E1_s1_t7200_25a4361c24d4-dry/run_record.draft.json schema=PASS T95_s=3420 T100_s=3630 served=10000
+SHA256 record trace impedance log 16b636e3e976ea5885378d329094c5326cd4a7d94c93fab561f93ad80268a746 0e107c1acc25ac63c1b5b4746913adf698d8e33591f3634a2255fb9fcbf42a61 8aba8755f25f60ed92fca2fa2a121a9e6935113e1f9799db70ca9fdfeaaf2c14 de2b266fd9f45adc745517799901b65b44ff47a4d85a223ec2f645c8be2b24b7
+E1 same-seed record/trace/impedance/log byte replay PASS
+> python scripts/run_sim_g2.py --graph data/processed/graph.json --group E1 --seed 2 --duration 7200
+exit=0 wall_s=1.7313
+E1_s2 results/S0_E1_s2_t7200_25a4361c24d4-dry/run_record.draft.json schema=PASS T95_s=3900 T100_s=4540 served=10000
+SHA256 record trace impedance log 70fb05025ca5314ed8cd363a7d6add9649635bbca91c54ad3d89129f6e1480a2 4d4389f0975a1b85b9ae61ff1c34f8726d8fddaf927a6ba099671901d1d05075 44a9d419e6b963f871c98c2520352d2b85858fc28f898ff47c0a18696247f3c2 f78b9b9a42ee2f5d2fd856196b22fd1adf41f6fb65266f74dcbf7a1db493e10d
+> python scripts/run_sim_g2.py --graph data/processed/graph.json --group E2 --seed 1 --duration 7200
+exit=0 wall_s=1.5992
+E2_s1 results/S0_E2_s1_t7200_c380bbe06a0c-dry/run_record.draft.json schema=PASS T95_s=3600 T100_s=3720 served=10000
+SHA256 record trace impedance log 3d627d48631646928b95caf7a5083a0deb7fb24966e010a0436d99111bdc0f69 f3abd0c037621eddd356c04b84787f16fe4b87be73729da4bd776d11bac966fd 6e973e2952b3804811408af5080c26d45f2e7591cb71b806c87e89d740a03d1d a78931e057d253068959643724975f14e44267e44f7661cfe810ab140b8cb095
+> python scripts/run_sim_g2.py --graph data/processed/graph.json --group E2 --seed 1 --duration 7200
+exit=0 wall_s=1.6259
+E2_s1 results/S0_E2_s1_t7200_c380bbe06a0c-dry/run_record.draft.json schema=PASS T95_s=3600 T100_s=3720 served=10000
+SHA256 record trace impedance log 3d627d48631646928b95caf7a5083a0deb7fb24966e010a0436d99111bdc0f69 f3abd0c037621eddd356c04b84787f16fe4b87be73729da4bd776d11bac966fd 6e973e2952b3804811408af5080c26d45f2e7591cb71b806c87e89d740a03d1d a78931e057d253068959643724975f14e44267e44f7661cfe810ab140b8cb095
+E2 same-seed record/trace/impedance/log byte replay PASS
+> python scripts/run_sim_g2.py --graph data/processed/graph.json --group E2 --seed 2 --duration 7200
+exit=0 wall_s=1.6177
+E2_s2 results/S0_E2_s2_t7200_c380bbe06a0c-dry/run_record.draft.json schema=PASS T95_s=3495 T100_s=3725 served=10000
+SHA256 record trace impedance log d297eba1cd1c92409960411d1dfdddc261c0e3284de92529800b9e67c7d3ccf0 183d51aaf64c5767e726e8999cc68936526324828dd76b9178971c4097a0485c 6b5af991fdd5f40527822e595885a1c2cf632f41a4076aa65c1c06c15c6777a2 6efae4cbb02f4e5127e6c6912d621d63e72641febc765eb00de78a363062a569
+> python scripts/run_sim_g2.py --graph data/processed/graph.json --group E4 --seed 1 --duration 7200
+exit=0 wall_s=1.6788
+E4_s1 results/S1_E4_s1_t7200_4ce7a2432848-dry/run_record.draft.json schema=PASS T95_s=5100 T100_s=5400 served=10000
+SHA256 record trace impedance log 60fa14098b567da6f23c4a5623d8550d5305c0a5a7d568b37a8b7561d5c57f3a 66a57560b1cd865ebf52bfd21cfdea157aeda1dd4a6b48397f86a4dd36465c17 e9fbaca4488a8f5ca60a3c2dfd1cb11151cf493f3b2429ef54c789e847e85311 e84ae8a35b8ca842a007db37765c034dfcd517e498d29680de9f382c1a0d6f89
+> python scripts/run_sim_g2.py --graph data/processed/graph.json --group E6 --seed 1 --duration 7200
+exit=0 wall_s=1.6058
+E6_s1 results/S2_E6_s1_t7200_4bcbee19915b-dry/run_record.draft.json schema=PASS T95_s=None T100_s=None served=7950
+SHA256 record trace impedance log fa75a425f3c0396d7390b5341a8769b24de5fd5f76ea64b4273c57ecc9482a14 d6a930b10eb98a628f0fea112b0ff9590592c0750ca2f8a0ef9163b1107986fd 956a1f2a63faa356f500957e7f2c3e62866331f5dbaeb866d44c689c4c90e02f 9d468a63bef659a0a7590c1a275b4f27e1b9aaa1c492779021d9dc10afb848af
+> python scripts/run_sim_g2.py --graph data/processed/graph.json --group E6 --seed 1 --duration 7200
+exit=0 wall_s=1.6071
+E6_s1 results/S2_E6_s1_t7200_4bcbee19915b-dry/run_record.draft.json schema=PASS T95_s=None T100_s=None served=7950
+SHA256 record trace impedance log fa75a425f3c0396d7390b5341a8769b24de5fd5f76ea64b4273c57ecc9482a14 d6a930b10eb98a628f0fea112b0ff9590592c0750ca2f8a0ef9163b1107986fd 956a1f2a63faa356f500957e7f2c3e62866331f5dbaeb866d44c689c4c90e02f 9d468a63bef659a0a7590c1a275b4f27e1b9aaa1c492779021d9dc10afb848af
+E6 same-seed record/trace/impedance/log byte replay PASS
+> python scripts/run_sim_g2.py --graph data/processed/graph.json --group E10 --seed 1 --duration 7200
+exit=0 wall_s=1.5350
+E10_s1 results/S3_E10_s1_t7200_2a0790c85672-dry/run_record.draft.json schema=PASS T95_s=None T100_s=None served=6300
+SHA256 record trace impedance log c9d412c2af1515c958f90db10f9f67353044bde7636e7773baffc7bec57aece2 49c8b1d9fcfe64734317d7f29f241ede9d1302867e463fddeca2968d36c716eb 0ec0055ced662dbf341e0b36e5277c5e65d3b30f9b562b4ffeb73a43531275ef 98c4413b7c15a9f7b51da4a2963e5a8ff7936fc244b980cea507d44d60353393
+> python scripts/run_sim_g2.py --graph data/processed/graph.json --group E10 --seed 1 --duration 7200
+exit=0 wall_s=1.5746
+E10_s1 results/S3_E10_s1_t7200_2a0790c85672-dry/run_record.draft.json schema=PASS T95_s=None T100_s=None served=6300
+SHA256 record trace impedance log c9d412c2af1515c958f90db10f9f67353044bde7636e7773baffc7bec57aece2 49c8b1d9fcfe64734317d7f29f241ede9d1302867e463fddeca2968d36c716eb 0ec0055ced662dbf341e0b36e5277c5e65d3b30f9b562b4ffeb73a43531275ef 98c4413b7c15a9f7b51da4a2963e5a8ff7936fc244b980cea507d44d60353393
+E10 same-seed record/trace/impedance/log byte replay PASS
+M3 worktree 848f5db6162d69e7057dd0788effef76e4be61d6
+> python proto/check_assign.py
+exit=0 wall_s=0.7770
+[check] input=G2-M3-S0-1d23e85c assign=<PR15>\deliverables\G2\M3\assign_S0.json
+[V1] PASS format=1.0 contract=IC-ASSIGN-01 v=1.0
+[V2] PASS sum_records=10000 total_flow=10000 sum_pop=10000
+[V3] PASS zone_sums=[('Z01', 400), ('Z02', 400), ('Z03', 700), ('Z04', 700), ('Z05', 750), ('Z06', 750), ('Z07', 700), ('Z08', 750), ('Z09', 700), ('Z10', 550), ('Z11', 600), ('Z12', 600), ('Z13', 600), ('Z14', 600), ('Z15', 600), ('Z16', 600)]
+[V4] PASS route_id == R:{zone}:{gate}:{mode}
+[V5] PASS modes=['bus', 'home', 'lodging', 'metro', 'taxi']
+[V6] PASS records=21 unique=21
+[V7] PASS flow integer > 0
+[V8] PASS guide_count <= flow; null guide_point => 0
+[V9] PASS per-zone compliance identical in [0,1]
+[V10/C4] PASS max_ratio=1.104317 violations=0
+[V11/C2] PASS max_util=0.718364
+[V12/C3] PASS max_util=1.000000
+[V3/C1] PASS max_abs_error=0.000000000
+[V13] PASS distinct_guide_points=0
+[V14] PASS records contain no NaN/Infinity/numeric strings
+[V15] PASS got=1459217837e10d822b27d27053b7c83c2fa93eb27722a10f580aa7bed8037cb6 expected=1459217837e10d822b27d27053b7c83c2fa93eb27722a10f580aa7bed8037cb6
+[check] C1-C4 all_pass=True variables_total=320 allowed=110 total_flow=10000.0
+[check] PASS
+> python scripts/run_sim_g2.py --graph data/processed/graph.json --group B2 --assign <PR15>\deliverables\G2\M3\assign_S0.json --dry
+exit=2 wall_s=0.3214
+usage: run_sim_g2.py [-h] [--graph GRAPH] [--config CONFIG]
+                     [--group {E1,E2,E3,E4,E5,E6,E7,E8,E9,E10,E11,E12,B1,B2,B3,B4}]
+                     [--seed SEED] [--duration DURATION]
+                     [--strategy {default,route,route+mode}] [--assign ASSIGN]
+                     [--dry]
+run_sim_g2.py: error: B2 不得更改方式，冲突 ('Z01', 'G_NORTH', 'taxi')，跨方式方案须按 B3 验证
+> python scripts/run_sim_g2.py --graph data/processed/graph.json --group B3 --seed 1 --duration 7200 --assign <PR15>\deliverables\G2\M3\assign_S0.json
+exit=0 wall_s=1.5180
+B3_s1 results/S0_B3_s1_t7200_e311677153bc-dry/run_record.draft.json schema=PASS T95_s=3300 T100_s=3600 served=10000
+SHA256 record trace impedance log c9fc65cb38834b8c0466375ef4a6ee89a381fa9b53431cc28e1c01ac121f5527 9f454fca0352d9d560d58763d8137a6148eabef299502893bed956dbc77558e0 5e79ea921947d762b637eb1c5a3fc198dda77016042cfceb4ca1fe5bac6c48c1 1fded3224b96ec98c292d6ec465c86115aa776783cb035182d8bca09202c4dc5
+> python deliverables/G2/M2/verify_exchange.py --record results\S0_B3_s1_t7200_e311677153bc-dry\run_record.draft.json --m3-root <PR15>
+exit=0 wall_s=1.0766
+run S0_B3_s1_t7200_e311677153bc-dry assign_hash 1459217837e10d822b27d27053b7c83c2fa93eb27722a10f580aa7bed8037cb6
+edge file SHA-256 5e79ea921947d762b637eb1c5a3fc198dda77016042cfceb4ca1fe5bac6c48c1
+windows 240 edges/window 335 null rows 78102 completed traversals 125109
+whole-round free-flow fallbacks 198
+zone_gate_walk 64 keys readable, range_s 337.36 939.975
+gate_sink_walk 20 keys readable, range_s 866.656 1715.374
+M2 readback PASS / UNVERIFIED / no official MSA
+max_real_7200_wall_s=1.7362 count=12
+> python scripts/qa_group_g2.py --record results\synthetic\synthetic_E1_s1_t600_7bf2706a3e9f\run_record.json
+exit=0 wall_s=0.3189
+mini {'pass': 7, 'fail': 0, 'not_implemented': 0} non_pass=[] Q6=7 个有效窗口，最高换路比例 0.00%
+> python scripts/qa_group_g2.py --record results\S0_E1_s1_t7200_25a4361c24d4-dry\run_record.draft.json
+exit=0 wall_s=2.8184
+E1 {'pass': 7, 'fail': 0, 'not_implemented': 0} non_pass=[] Q6=115 个有效窗口，最高换路比例 12.33%
+> python scripts/qa_group_g2.py --record results\S0_E2_s1_t7200_c380bbe06a0c-dry\run_record.draft.json
+exit=0 wall_s=2.8194
+E2 {'pass': 7, 'fail': 0, 'not_implemented': 0} non_pass=[] Q6=119 个有效窗口，最高换路比例 12.19%
+> python scripts/qa_group_g2.py --record results\S1_E4_s1_t7200_4ce7a2432848-dry\run_record.draft.json
+exit=0 wall_s=4.0132
+E4 {'pass': 7, 'fail': 0, 'not_implemented': 0} non_pass=[] Q6=167 个有效窗口，最高换路比例 19.72%
+> python scripts/qa_group_g2.py --record results\S2_E6_s1_t7200_4bcbee19915b-dry\run_record.draft.json
+exit=1 wall_s=3.8891
+E6 {'pass': 4, 'fail': 3, 'not_implemented': 0} non_pass=['Q2', 'Q5', 'Q6'] Q6=60 s 换路 4000/10000，达到或超过 20%
+> python scripts/qa_group_g2.py --record results\S3_E10_s1_t7200_2a0790c85672-dry\run_record.draft.json
+exit=1 wall_s=3.8385
+E10 {'pass': 5, 'fail': 2, 'not_implemented': 0} non_pass=['Q2', 'Q5'] Q6=123 个有效窗口，最高换路比例 4.19%
+> python scripts/qa_group_g2.py --record results\S0_B3_s1_t7200_e311677153bc-dry\run_record.draft.json --assign <PR15>\deliverables\G2\M3\assign_S0.json
+exit=0 wall_s=3.7849
+B3 {'pass': 7, 'fail': 0, 'not_implemented': 0} non_pass=[] Q6=106 个有效窗口，最高换路比例 8.06%
+Open findings: ['E6 Q2,Q5,Q6', 'E10 Q2,Q5']
