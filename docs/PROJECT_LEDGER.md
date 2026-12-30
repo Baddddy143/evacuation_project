@@ -3,10 +3,10 @@
 | 项 | 内容 |
 |---|---|
 | 项目 | 散场 · 大型活动人群疏散沙盘（中国大学生计算机设计大赛·软件应用与开发） |
-| 当前阶段 | **G2 内核打通期**（PR #15、#17 已合并；NCR-G2-01 关闭；IC-GRAPH-01 v1.0 已冻结；三份 G2 契约均 v1.0；PR #21 仍 Draft；Q 失败保留；现场取消） |
+| 当前阶段 | **G2 内核打通期**（PR #15、#17 已合并；NCR-G2-01 关闭；IC-GRAPH-01 v1.0 已冻结；三份 G2 契约均 v1.0；PR #21 R7 Draft 复核通过；Q 失败保留；现场取消） |
 | 阶段窗口 | 按依赖推进，无日历日程（G2 任务包明确“按依赖，无日程”）；W5 前置满足后触发 |
 | 台账维护人 | L0 组长（唯一可写人；成员只读，通过站会/汇报驱动更新） |
-| 版本 | v2.9（2026-12-31 G2：PR #15/#17 合并；NCR-G2-01 关闭；IC-GRAPH-01 v1.0 冻结；Q 失败仍开放） |
+| 版本 | v3.0（2026-12-31 G2：PR #15/#17 合并与 IC-GRAPH 冻结；PR #21 R7 Draft 复核；Q 失败仍开放） |
 | 更新频率 | 每日站会后、每个里程碑/预检/评审后即时更新 |
 
 > **读法**：先看第 0 节门禁摘要，再按需查四张表。表内状态用词固定为：未开始 / 进行中 / 待验收 / 通过 / 打回 / 阻塞。
@@ -37,6 +37,7 @@
 - **2026-12-30 17:45 更新**：M2 PR #21（head `4bf4eb7`，Draft，不申请合并/放行）经 L0 增量复核通过：`g2_m1.py` exit 0（151/151）、全量 335 passed、`review_graph.py` exit 0；未改 G1/config/data/frozen 或 IC-RESULTS-01 冻结正文/附件（摘要一致）。接受为增量阶段材料，PR #21 保持 Draft；其 R6 复跑引用 PR #15 `848f5db`，该提交尚未由 L0 处理/合并；Q 失败、现场取消与 IC-GRAPH/NCR 状态不变。
 - **2026-12-30 19:29 更新**：M3 PR #20（head `c6aafe6`）仅修正 B3 证据 `zip_label` 与脚本默认标签为 `93162f6`，B3 单轮结论/摘要不变；G1 151/151。L0 已合并（merge `6713c57`），B3 标签一致性问题关闭。IC-RESULTS 冻结、PR #21 Draft、PR #15 `848f5db` 待处理、Q 失败与现场取消不变。
 - **2026-12-31 00:48 更新**：PR #15（最终 head `cecaf51`，NCR-G2-01 修复）合并（merge `ac6fb05`）；PR #17（head `7ff6803`，M1 docs-only）合并（merge `85c6d67`）；合并后 `g2_m1.py` exit 0、G1 151/151、244 passed。**NCR-G2-01 关闭**；**IC-GRAPH-01 v1.0 于 2026-12-31 00:48 冻结**（契约 `6de28d15…`、字典 `8962eec5…`）。三份 G2 契约均为 v1.0；PR #17 的 M3 输入核对为 `2083cc1` 历史快照（最终输入 SHA `34196b23…`），M1 待补记（R37，非阻断）。
+- **2026-12-31 01:08 更新**：M2 PR #21 新增 R7.1–R7.4，head `0ece2db`，仍 Draft；L0 复核 `g2_m1.py` exit 0（151/151）、全量 410 passed；R7 增量未改 G1/sim/proto/契约/config/data；IC-GRAPH/IC-RESULTS 冻结摘要未变。接受为阶段材料；未在当前 main 重跑，M3 实际再求解证据与 M2 回放仍缺，门禁 #9 未满足。
 - **W2–W5**：W2 阻塞（IC-GRAPH-01 v1.0 已由 M1 签、M2 确认，待 M3 书面确认 + L0 批准登记；IC-RESULTS-01 未到）；W3 预检一已触发并通过，预检二仍未触发（M1 实测率 0/64）；W4 默认基线无变更；W5 未开展（前置未满足）。`frozen/G2/` 未创建。
 - **G2 门禁规则**：12 项全过 → PASS；≤2 项非阻塞且不影响下游 → CONDITIONAL PASS（48h 补齐）；其余 FAIL；红线一票 FAIL（伪造/静默填数、改人数总量、config 无哈希或与 run 不匹配、A 段 strategy 非 default、改冻结数据不走变更单）。
 - **G2 门禁证据**：`deliverables/G2/G2_门禁验收单.md`；`deliverables/G2/L0/evidence/G2-00_W1启动自检_哈希与基线_2026-12-22.txt`；`deliverables/G2/L0/G2_M1_PR14_edebf04_现场复验_2026-12-23.md`；`deliverables/G2/L0/evidence/G2-02_M1_PR14_edebf04_g2_m1_stdout.txt`；`deliverables/G2/L0/G2_M1_PR14_合并记录_2026-12-24.md`；`deliverables/G2/L0/evidence/G2-04_M1_PR14_merge_postcheck_stdout.txt`；`deliverables/G2/L0/G2_M2_PR16_合并记录_2026-12-24.md`；`deliverables/G2/L0/evidence/G2-05_M2_PR16_*`；`deliverables/G2/L0/G2_M3_PR15_预审与NCR-G2-01_2026-12-28.md`；`deliverables/G2/L0/evidence/G2-06_M3_PR15_precheck_g1manifest_stderr.txt`；`deliverables/G2/L0/G2_M2_PR16_评审确认_2026-12-23.md`；`deliverables/G2/L0/G2_预检一_M2_PR16_通过_2026-12-23.md`；`deliverables/G2/L0/evidence/G2-03_M2_PR16_*`；`docs/INTERFACE_CONTRACTS_G2.md`。
@@ -104,7 +105,7 @@
 | L0-W4 | 数据与配置修订审批 | L0 | 无（全程） | 变更提出后 1 个工作日 | 全体 | 进行中（无变更） | 当前无变更；`deliverables/G2/L0/G2_变更登记表.md` |
 | L0-W5 | 门禁评审与签发 | L0 | W1–W4 + 12 项证据 + 成员交付 | 前置满足后 | 项目组 | 未开始 | 门禁单 v0.1 未评审；`frozen/G2/` 未创建 |
 | M1-W1～W8 | 数据与场景工程 | M1 | 见分派表 | 按依赖触发 | L0 | **PR #14 已合并**（`74c1077`）；**E6/E10 + F2/F5/F6 复核分支 `fae9160` 已合并**；**现场实测已取消（范围降级）** | E6/E10 数据/日志复核完成；F2/F5/F6 正式供数仍缺；G2-01/02/05 等现场实测取消、维持 UNVERIFIED；PR #17 仍暂缓 |
-| M2-W1～W7 | 仿真内核与实验 | M2 | 见分派表 | 按依赖触发 | L0 | **W1–W3 已合并（`859773a`）；W4–W7 已随 PR #18 合并（merge `216c74e`）；PR #21 Draft 增量复核通过** | 合并后 244 passed；PR #21 分支 335 passed；IC-RESULTS-01 v1.0 冻结；E6/E10 Q 失败仍 Blocking；PR #18/#21 GitHub 状态仍 Draft/open |
+| M2-W1～W7 | 仿真内核与实验 | M2 | 见分派表 | 按依赖触发 | L0 | **W1–W3 已合并（`859773a`）；W4–W7 已随 PR #18 合并（`216c74e`）；PR #21 R7 Draft 复核通过** | 合并后 244 passed；PR #21 R7 分支 410 passed；IC-RESULTS-01 v1.0 冻结；E6/E10 Q 失败仍 Blocking；PR #18/#21 GitHub 状态仍 Draft/open |
 | M3-W1～W5 | 优化与决策算法 | M3 | 见分派表 | 按依赖触发 | L0 | **PR #15（最终 `cecaf51`）已合并**（NCR-G2-01 关闭）；PR #19、#20 已合并；**IC-GRAPH-01 已冻结** | W1/W2/W4/W5 入 main；W3 仍待 M2 内核/接口；B3 仅单轮；正式 MSA/W3 仍待 |
 
 ---
@@ -175,6 +176,7 @@
 | P-0058 | 2026-12-31 00:48 | L0 | 复核/合并 | M3 | **PR #15 复核并合并**：最终 head `cecaf51`，NCR-G2-01 修复；`g2_m1.py` exit 0、G1 151/151、244 passed；4 个 G1 原文件恢复；merge `ac6fb05`；**NCR-G2-01 关闭**。M3 W1/W2/W4/W5 入 main，W3 仍待 M2 | `deliverables/G2/L0/G2_M3_PR15_PR17_合并与IC-GRAPH冻结_2026-12-31.md`、`G2-13_M3_PR15_*` |
 | P-0059 | 2026-12-31 00:48 | L0 | 合并 | M1 | **PR #17 合并**：head `7ff6803`，docs-only（`G2数据说明.md` + `M3输入核对_2026-12-24.txt`）；G1 151/151、244 passed；merge `85c6d67`。其 M3 输入核对为 `2083cc1` 历史快照（最终输入 `34196b23…`），已登记 R37 待 M1 补记 | `deliverables/G2/L0/G2_M3_PR15_PR17_合并与IC-GRAPH冻结_2026-12-31.md` |
 | P-0060 | 2026-12-31 00:48 | L0 | 冻结 | M1/M2/M3 | **IC-GRAPH-01 v1.0 冻结**：契约 `6de28d15…`、字典 `8962eec5…`；M1 签、M2/M3 确认、L0 批准；merge `ac6fb05`、`85c6d67`；三份 G2 契约均 v1.0 | `deliverables/G2/L0/G2_M3_PR15_PR17_合并与IC-GRAPH冻结_2026-12-31.md` |
+| P-0061 | 2026-12-31 01:08 | L0 | 增量复核 | M2 | **PR #21 R7.1–R7.4 复核通过**：head `0ece2db`、Draft；`g2_m1.py` exit 0（151/151）、全量 410 passed；R7 增量未改 G1/sim/proto/契约/config/data；IC-GRAPH/IC-RESULTS 摘要未变。接受为阶段材料；未在当前 main 重跑，M3 再求解证据与 M2 回放仍缺，门禁 #9 未满足；不合并 | `deliverables/G2/L0/G2_M2_PR21_R7增量复核_2026-12-31.md`、`G2-15_M2_PR21_R7_*` |
 
 ---
 
@@ -283,6 +285,7 @@
 | D055 | 2026-12-31 | PR #15 NCR-G2-01 修复合并与关闭 | PR #15 最终 head `cecaf51` 恢复 4 个 G1 冻结文件并迁移 G2 增量；L0 复验 G1 151/151、244 passed；merge `ac6fb05`；NCR-G2-01 于 2026-12-31 00:48 关闭 | 关闭仅覆盖 G1 文件恢复；不关闭 Q2/Q5/Q6、M3 W3、F5/F6 或现场取消限制 | M1/M2/M3 继续 W3/数据缺口；L0 继续门禁 | L0 已关闭 NCR |
 | D056 | 2026-12-31 | PR #17 合并与 M1 文档快照 | PR #17 docs-only 合并（merge `85c6d67`）；其 M3 输入核对绑定 PR #15 `2083cc1`，最终 PR #15 输入 SHA 为 `34196b23…`；数据说明中 IC-GRAPH 未冻结状态已被冻结时点取代 | 契约/字典摘要未变，不阻断 IC-GRAPH 冻结；M1 补记最终 head 的输入核对与冻结状态（R37） | M1 补记；L0 记录 | L0 已合并；M1 待补记 |
 | D057 | 2026-12-31 | IC-GRAPH-01 v1.0 冻结 | IC-GRAPH-01 v1.0 经 M1 签、M2/M3 确认、L0 批准，于 2026-12-31 00:48 冻结；契约 `6de28d15…`、字典 `8962eec5…`；M3 F5/R6 范围注记保留 | 冻结不等于 Q 失败关闭、数据已核或现场已测；F5/R5、F6/R6 仍属 IC-ASSIGN-01 未关闭数据项；G2 门禁未评审 | 全体；W5 仍需 Q/数据缺口处理 | L0 已冻结 |
+| D058 | 2026-12-31 | M2 PR #21 R7 Draft 增量复核 | PR #21 R7.1–R7.4（head `0ece2db`，Draft）经 L0 复核：151/151、410 passed；未改 G1/sim/proto/契约/config/data；B3 单轮交接/兼容性/成本对照接受为阶段材料。PR #21 保持 Draft、不合并；其复验基于 `a7a1031` + PR #15 `848f5db`，未在当前 main 重跑；M3 实际再求解与 M2 回放仍缺，门禁 #9 未满足 | 单轮联调不等于 MSA/门禁；R7.2 夹具不是候选方案；PR #21 未申请 Ready；当前 main 已冻结 IC-GRAPH，后续需 rebase/重跑 | M2 按当前 main 重跑后申请；M3 提供再求解证据；L0 继续门禁 | L0 已复核；PR #21 仍 Draft |
 
 ---
 
@@ -353,8 +356,9 @@
 16. **2026-12-30 17:45 更新**：M2 PR #21（head `4bf4eb7`，Draft）增量复核通过：`g2_m1.py` exit 0（151/151）、335 passed、`review_graph.py` exit 0；未改 G1/已冻结 IC-RESULTS 字节（摘要一致）；接受阶段增量，PR #21 保持 Draft、不合并；其 R6 引用 PR #15 `848f5db`（未处理）；Q 失败、现场取消与 NCR 状态不变。
 17. **2026-12-30 19:29 更新**：M3 PR #20（head `c6aafe6`）B3 标签修正已合并（merge `6713c57`）；G1 151/151，B3 结论不变；标签问题关闭。IC-RESULTS 冻结、PR #21 Draft、PR #15 `848f5db` 待处理、Q 失败与现场取消不变。
 18. **2026-12-31 00:48 更新**：PR #15（最终 `cecaf51`）与 PR #17（`7ff6803`）已合并；G1 151/151、244 passed；NCR-G2-01 关闭；IC-GRAPH-01 v1.0 冻结（契约 `6de28d15…`、字典 `8962eec5…`）。三份 G2 契约均 v1.0。PR #17 的 M3 输入核对为 `2083cc1` 历史快照（最终输入 `34196b23…`），M1 待补记（R37）；Q 失败、现场取消与 PR #21 Draft 不变。
+19. **2026-12-31 01:08 更新**：PR #21 R7.1–R7.4（head `0ece2db`，Draft）复核通过：G1 151/151、410 passed；R7 增量未改 G1/sim/proto/契约/config/data；已冻结契约摘要不变。接受为阶段材料，PR #21 不合并；未在当前 main 重跑；M3 再求解与 M2 回放仍缺，门禁 #9 未满足。
 
-**当前状态（截至 2026-12-31 00:48）**：
+**当前状态（截至 2026-12-31 01:08）**：
 
 | 项 | 状态 |
 |---|---|
@@ -365,7 +369,7 @@
 | W5 | 未开始（前置未满足）；`frozen/G2/` 未创建 |
 | 成员交付 | M1 PR #14 已合并（`74c1077`）；M1 `fae9160` 已合并；M1 PR #17 已合并（`85c6d67`）；现场实测取消；M2 PR #16 已合并（`859773a`）；M2 PR #18 已本地合并（`216c74e`）；M2 PR #21 Draft 增量复核通过（未合并）；M3 PR #15 已合并（`ac6fb05`，NCR-G2-01 关闭）；M3 PR #19、#20 已合并；IC-GRAPH-01、IC-RESULTS-01 已冻结；G2-01～05、L-01/L-02、L-17 仍开放/UNVERIFIED |
 
-**证据与文件**：`deliverables/G2/G2_门禁验收单.md`、`deliverables/G2/L0/G2_M3_PR15_PR17_合并与IC-GRAPH冻结_2026-12-31.md`、`deliverables/G2/L0/evidence/G2-13_M3_PR15_*`、`deliverables/G2/L0/evidence/G2-14_M3_PR15_PR17_merge_*`、`deliverables/G2/L0/G2_M3_PR20_B3标签修正_2026-12-30.md`、`deliverables/G2/L0/G2_M2_PR21_增量复核_2026-12-30.md`、`deliverables/G2/L0/evidence/G2-12_M2_PR21_*`、`deliverables/G2/L0/G2_M2_PR18_合并与IC-RESULTS冻结_2026-12-29.md`、`deliverables/G2/L0/evidence/G2-11_M2_PR18_merge_*`、`deliverables/G2/L0/G2_M3_PR19_评审交付复核_2026-12-29.md`、`deliverables/G2/L0/evidence/G2-10_M3_PR19_*`、`deliverables/G2/L0/G2_范围降级_取消现场实测_2026-12-29.md`、`deliverables/G2/L0/G2_M2_PR18_NCR-G2-02复验_2026-12-29.md`、`deliverables/G2/L0/evidence/G2-09_M2_PR18_recheck_*`、`deliverables/G2/L0/G2_M1_E6_E10封边与F2F5F6供数复核_2026-12-29.md`、`deliverables/G2/L0/evidence/G2-08_M1_incident_supply_*`、`deliverables/G2/M1/E6_E10复核与供数结论_2026-12-28.md`、`deliverables/G2/L0/G2_M2_PR18_预审与NCR-G2-02_2026-12-28.md`、`deliverables/G2/L0/evidence/G2-07_M2_PR18_*`、`deliverables/G2/L0/G2_M3_PR15_预审与NCR-G2-01_2026-12-28.md`、`deliverables/G2/L0/evidence/G2-06_M3_PR15_precheck_g1manifest_stderr.txt`、`deliverables/G2/L0/G2_M1_PR14_合并记录_2026-12-24.md`、`deliverables/G2/L0/evidence/G2-04_M1_PR14_merge_postcheck_stdout.txt`、`deliverables/G2/L0/G2_M2_PR16_合并记录_2026-12-24.md`、`deliverables/G2/L0/evidence/G2-05_M2_PR16_*`、`deliverables/G2/L0/G2_M1_PR14_edebf04_现场复验_2026-12-23.md`、`deliverables/G2/L0/evidence/G2-02_M1_PR14_edebf04_g2_m1_stdout.txt`、`deliverables/G2/L0/G2_M2_PR16_评审确认_2026-12-23.md`、`deliverables/G2/L0/G2_预检一_M2_PR16_通过_2026-12-23.md`、`deliverables/G2/L0/evidence/G2-03_M2_PR16_*`、`deliverables/G2/L0/G2_IC-GRAPH-01_v1.0_消费方评审请求_2026-12-23.md`、`deliverables/G2/L0/G2_任务分派表.md`、`deliverables/G2/L0/G2_预检记录.md`、`deliverables/G2/L0/G2_变更登记表.md`、`deliverables/G2/L0/G2_M1_PR14_阶段性预审_2026-12-22.md`、`docs/INTERFACE_CONTRACTS_G2.md` §2/§4。
+**证据与文件**：`deliverables/G2/G2_门禁验收单.md`、`deliverables/G2/L0/G2_M2_PR21_R7增量复核_2026-12-31.md`、`deliverables/G2/L0/evidence/G2-15_M2_PR21_R7_*`、`deliverables/G2/L0/G2_M3_PR15_PR17_合并与IC-GRAPH冻结_2026-12-31.md`、`deliverables/G2/L0/evidence/G2-13_M3_PR15_*`、`deliverables/G2/L0/evidence/G2-14_M3_PR15_PR17_merge_*`、`deliverables/G2/L0/G2_M3_PR20_B3标签修正_2026-12-30.md`、`deliverables/G2/L0/G2_M2_PR21_增量复核_2026-12-30.md`、`deliverables/G2/L0/evidence/G2-12_M2_PR21_*`、`deliverables/G2/L0/G2_M2_PR18_合并与IC-RESULTS冻结_2026-12-29.md`、`deliverables/G2/L0/evidence/G2-11_M2_PR18_merge_*`、`deliverables/G2/L0/G2_M3_PR19_评审交付复核_2026-12-29.md`、`deliverables/G2/L0/evidence/G2-10_M3_PR19_*`、`deliverables/G2/L0/G2_范围降级_取消现场实测_2026-12-29.md`、`deliverables/G2/L0/G2_M2_PR18_NCR-G2-02复验_2026-12-29.md`、`deliverables/G2/L0/evidence/G2-09_M2_PR18_recheck_*`、`deliverables/G2/L0/G2_M1_E6_E10封边与F2F5F6供数复核_2026-12-29.md`、`deliverables/G2/L0/evidence/G2-08_M1_incident_supply_*`、`deliverables/G2/M1/E6_E10复核与供数结论_2026-12-28.md`、`deliverables/G2/L0/G2_M2_PR18_预审与NCR-G2-02_2026-12-28.md`、`deliverables/G2/L0/evidence/G2-07_M2_PR18_*`、`deliverables/G2/L0/G2_M3_PR15_预审与NCR-G2-01_2026-12-28.md`、`deliverables/G2/L0/evidence/G2-06_M3_PR15_precheck_g1manifest_stderr.txt`、`deliverables/G2/L0/G2_M1_PR14_合并记录_2026-12-24.md`、`deliverables/G2/L0/evidence/G2-04_M1_PR14_merge_postcheck_stdout.txt`、`deliverables/G2/L0/G2_M2_PR16_合并记录_2026-12-24.md`、`deliverables/G2/L0/evidence/G2-05_M2_PR16_*`、`deliverables/G2/L0/G2_M1_PR14_edebf04_现场复验_2026-12-23.md`、`deliverables/G2/L0/evidence/G2-02_M1_PR14_edebf04_g2_m1_stdout.txt`、`deliverables/G2/L0/G2_M2_PR16_评审确认_2026-12-23.md`、`deliverables/G2/L0/G2_预检一_M2_PR16_通过_2026-12-23.md`、`deliverables/G2/L0/evidence/G2-03_M2_PR16_*`、`deliverables/G2/L0/G2_IC-GRAPH-01_v1.0_消费方评审请求_2026-12-23.md`、`deliverables/G2/L0/G2_任务分派表.md`、`deliverables/G2/L0/G2_预检记录.md`、`deliverables/G2/L0/G2_变更登记表.md`、`deliverables/G2/L0/G2_M1_PR14_阶段性预审_2026-12-22.md`、`docs/INTERFACE_CONTRACTS_G2.md` §2/§4。
 
 **环境附注**：L0 现场 `pytest` 受 DSH Windows 沙箱临时目录权限限制（70 passed / 53 errors，多为 tmp_path）；W1 哈希结论不受影响，W5 前须在可写临时目录/非沙箱环境重跑并留证（R29）。
 
