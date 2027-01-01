@@ -1,0 +1,7 @@
+run S0_B3_s1_t7200_90cf23d9489b-dry assign_hash 0e07ac54285a76dba6a85037851e4a1324714d0f0931262f4bc19c97b23c0e36
+edge file SHA-256 78801fb7eeb20ccbf389cea8c1e1aef5e849d216c7ae6066f2c172ca340d6e2f
+windows 240 edges/window 335 null rows 78267 completed traversals 120311
+whole-round free-flow fallbacks 199
+zone_gate_walk 64 keys readable, range_s 376.26 977.992
+gate_sink_walk 20 keys readable, range_s 822.704 1743.466
+M2 readback PASS / UNVERIFIED / no official MSA
