@@ -1,0 +1,31 @@
+{
+  "candidate_assign_id": "ASG-S0-20270101T225738-9ecfa663",
+  "candidate_assign_hash": "0e07ac54285a76dba6a85037851e4a1324714d0f0931262f4bc19c97b23c0e36",
+  "candidate_file_sha256": "45d44f5fa986e0a5d23781c04ed79f47f0d6d84e1654fe0a45bedea574cbd4ae",
+  "candidate_input_sha256": "34196b23db5681f02869948aeb0a0a67e2b39129b0019da6491d8672ffa8bb94",
+  "first_assign_hash": "1459217837e10d822b27d27053b7c83c2fa93eb27722a10f580aa7bed8037cb6",
+  "same_records_as_first": false,
+  "solver_backend": "builtin-simplex",
+  "solver_status": "OPTIMAL",
+  "solver_objective": 20530904.696754605,
+  "constraints": "baseline input F4/F5/default paths; C1-C4 unchanged",
+  "queue_cost": 0.0,
+  "integer_repairs": [
+    {
+      "zone_id": "Z05",
+      "from": [
+        "Z05",
+        "G_INNER_1",
+        "PENDING_METRO"
+      ],
+      "to": [
+        "Z05",
+        "G_NORTH",
+        "PENDING_WALK_HOME"
+      ],
+      "reason": "C2/C3 integer-cap repair"
+    }
+  ],
+  "impedance_iteration": 1,
+  "m2_replay_required": true
+}

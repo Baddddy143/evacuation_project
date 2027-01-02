@@ -1,0 +1,9 @@
+tag=resolve
+cwd=D:\dsh\evacuation_project
+cmd=python -B proto/g2_b3_resolve.py --out-dir deliverables/G2/M3/B3_resolve_20270101
+exit=0
+
+tag=check_assign
+cwd=D:\dsh\evacuation_project
+cmd=python -B proto/check_assign.py --input deliverables/G2/M3/B3_resolve_20270101/assign_inputs_S0.json --assign deliverables/G2/M3/B3_resolve_20270101/assign_S0.json
+exit=0
