@@ -2,8 +2,8 @@
 
 | 项 | 内容 |
 |---|---|
-| 版本 | **G2-REG-v0.13（2026-12-31 更新）** |
-| 最近更新 | 2026-12-31：PR #15、PR #17 已合并；NCR-G2-01 关闭；IC-GRAPH-01 v1.0 于 **2026-12-31 00:48** 冻结；IC-RESULTS-01、IC-ASSIGN-01、IC-GRAPH-01 三份 G2 契约均为 v1.0 |
+| 版本 | **G2-REG-v0.14（2027-01-02 更新）** |
+| 最近更新 | 2027-01-02：PR #22（R37）与 PR #23（M3 首轮 B3 再求解）合并；三份 G2 契约保持 v1.0 冻结、正文/附件未改；门禁 #9 待 M2 独立回放 |
 | 维护人 | L0 组长（唯一可写人） |
 | 与 G1 的关系 | G1 冻结快照为 `docs/INTERFACE_CONTRACTS.md`（SHA-256 `f33182353bda7aacef6b7aa1dc3cee12629d5739a4e1374b39525f8a58c4f41c`，在 `frozen/G1/SHA256SUMS.txt` 内）；**该文件的冻结字面不得再改**。本文件是 G2 续册，承载 G2 的契约状态、冻结审计与变更登记，不改变 G1 快照。 |
 | 适用 | G2 内核打通期至结项；G2 结束时 IC-GRAPH-01、IC-RESULTS-01 必须冻结为 v1.0（IC-ASSIGN-01 已冻结）。 |
@@ -121,5 +121,6 @@
 - 2026-12-27 M3 邓佩：按 L0 边界确认，IC-GRAPH-01 v1.0（`edebf04`）只定义图/节点/边/zones/zones_mapping/sinks/F4/guide_points；F5/R5 `gate_sink_walktimes.csv` 与 F6/R6 `default_paths.csv` 属于 IC-ASSIGN-01 v1.0，字段定义已冻结，R5/R6 数据供给/取证未关闭。M3 的 G2 派生 F5/默认汇点不纳入 IC-GRAPH 冻结，保留 UNVERIFIED/DEGRADED 并单独登记于 `deliverables/G2/M3/G2_联调派生输入登记_20261227.md`；未来纳入需重新送审，`edebf04` 摘要对失效。
 - 2026-12-28 M3 邓佩：按 NCR-G2-01 恢复 `docs/assign_contract.md`、`docs/assign_model.md`、`proto/README.md`、`proto/assign_proto.py` 四个 G1 冻结文件的 G1 原字面；G2 增量迁至 `proto/G2_README.md`、`proto/g2_assign.py` 及 `deliverables/G2/M3/` 新文件。IC-ASSIGN-01 的冻结元数据不在 G1 文件内改写，G2 续册记录其状态；`g2_m1.py` exit 0、工作树/归档 151/151、exceptions 均为空，见 `deliverables/G2/M3/NCR-G2-01_修复说明_20261228.md`。
 - 2026-12-31 00:48 L0：PR #15（最终 head `cecaf51`，NCR-G2-01 修复）经复验后合并（merge `ac6fb05`）；PR #17（head `7ff6803`，M1 docs-only）合并（merge `85c6d67`）；合并后 `g2_m1.py` exit 0、G1 151/151、全量 244 passed。NCR-G2-01 于 2026-12-31 00:48 关闭。**IC-GRAPH-01 v1.0 经 M1 签、M2/M3 确认、L0 批准，于 2026-12-31 00:48 冻结**（契约正文 `6de28d15…`；字典 `8962eec5…`；M2 确认件 `ad818cb0…`；M3 回复 `7c157e22…`）。PR #17 的 M3 输入核对是 2083cc1 历史快照（输入 SHA `ec5b65df…`），PR #15 最终输入 SHA 已为 `34196b23…`；M1 文档待补记（R37），不改变契约/字典摘要，不阻断冻结。
+- 2027-01-02 L0：PR #22（R37 补记）合并（merge `4c62067`）；PR #23（M3 首轮 B3 阻抗再求解）合并（merge `e6720d9`）。三份契约的冻结正文/附件均未改；R37 关闭；门禁 #9 仍待 M2 独立回放；Q2/Q5/Q6 失败、现场取消与 W5 未启动不变。
 
 *本续册由 L0 维护；成员可在 PR 中追加本人确认行，不得改写 L0 既有行。*
