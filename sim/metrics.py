@@ -3,6 +3,7 @@
 from collections.abc import Mapping
 from typing import Any, TypedDict
 
+from .config import DT_S
 from .validation import integer, number
 
 
@@ -29,8 +30,19 @@ def step_observations(state):
 
 def compute_metrics(state: Mapping[str, Any]) -> Metrics:
     """以汇点完成服务为准。每个指标独立判断缺测，终点不贡献区间量。"""
+    return _aggregate(state, DT_S)
+
+
+def synthetic_metrics(state: Mapping[str, Any], config) -> Metrics:
+    """仅供合成夹具验证自定义配置，观测步长仍须与加载的配置一致。"""
+    return _aggregate(state, config.dt_s)
+
+
+def _aggregate(state: Mapping[str, Any], expected_dt: int) -> Metrics:
     n = integer(state["population"], "population")
     dt = integer(state["dt_s"], "dt_s", positive=True)
+    if dt != expected_dt:
+        raise ValueError(f"指标步长必须为 {expected_dt} s")
     end = integer(state["duration_s"], "duration_s")
     if end % dt or end > 7200:
         raise ValueError("截止时间非法")
@@ -56,6 +68,7 @@ def compute_metrics(state: Mapping[str, Any]) -> Metrics:
 
     # 先按边汇总，空样本与观测为零分别处理。
     peaks = [0.0] * (steps + 1)
+    occupied = [0] * (steps + 1)
     missing = set()
     person_steps = {}
     for key, edge in edges.items():
@@ -70,11 +83,16 @@ def compute_metrics(state: Mapping[str, Any]) -> Metrics:
             elif type(count) is not int or not 0 <= count <= n:
                 raise ValueError(f"{key} 占用人数非法")
             elif count:
+                occupied[i] += count
                 peaks[i] = max(peaks[i], count / area)
                 if i < steps:
                     total += count
         if total:
             person_steps[key] = total
+    # 只累加已知人数。队列不占边，缺测时不推算缺少的人数。
+    for i, (on_edges, absorbed) in enumerate(zip(occupied, served)):
+        if on_edges > n or (absorbed is not None and on_edges + absorbed > n):
+            raise ValueError(f"{i * dt} s 已知占边人数与已吸收人数合计超过总人口")
     peak = min(5.4, max(peaks)) if edges and not missing else None
     risk = shares = None
     if steps and edges and not any(i < steps for i in missing):

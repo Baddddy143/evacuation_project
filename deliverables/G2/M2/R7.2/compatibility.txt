@@ -1,0 +1,28 @@
+M2 TEST ONLY / UNVERIFIED / no re-solve, no official MSA, no field measurements
+first exit 0 PASS
+first S0_B3_s1_t7200_e311677153bc-dry Q1-Q7 7/7 assign_hash 1459217837e10d822b27d27053b7c83c2fa93eb27722a10f580aa7bed8037cb6
+run S0_B3_s1_t7200_e311677153bc-dry assign_hash 1459217837e10d822b27d27053b7c83c2fa93eb27722a10f580aa7bed8037cb6
+edge file SHA-256 5e79ea921947d762b637eb1c5a3fc198dda77016042cfceb4ca1fe5bac6c48c1
+windows 240 edges/window 335 null rows 78102 completed traversals 125109
+whole-round free-flow fallbacks 198
+zone_gate_walk 64 keys readable, range_s 337.36 939.975
+gate_sink_walk 20 keys readable, range_s 866.656 1715.374
+M2 readback PASS / UNVERIFIED / no official MSA
+legacy exit 0 PASS
+FIXTURE_ONLY exit 0 PASS
+FIXTURE_ONLY S0_B3_s1_t7200_48b5a3440217-dry Q1-Q7 7/7 assign_hash cafb93a5e36f0443029576c26a0d7875da88aff9313bcda149298ea77d181daa
+run S0_B3_s1_t7200_48b5a3440217-dry assign_hash cafb93a5e36f0443029576c26a0d7875da88aff9313bcda149298ea77d181daa
+edge file SHA-256 7f917a6ff61536686c896459af914f8dc1b577ca3596599a6de2065a407625ba
+windows 240 edges/window 335 null rows 78103 completed traversals 125122
+whole-round free-flow fallbacks 195
+zone_gate_walk 64 keys readable, range_s 341.084 940.317
+gate_sink_walk 20 keys readable, range_s 880.893 1765.444
+M2 readback PASS / UNVERIFIED / no official MSA
+Z11 TEST ONLY metro -100 home +100 / 16 zone totals unchanged / traces and snapshots differ
+stale_plan exit 2 expected rejection: V15 记录与方案摘要不匹配
+partial_pair exit 2 expected rejection: 必须成对提供
+stale_snapshot exit 2 expected rejection: 阻抗 run_id 不匹配
+bad_costs exit 2 expected rejection: gate_sink_walktimes 缺少键
+substituted_costs exit 2 expected rejection: inputs.sha256 与方案或成本表原件不匹配
+no_overwrite exit 2 expected rejection: 输出目录已经存在
+archive 5/5 byte-identical before and after / 6/6 expected rejections / TEST ONLY PASS

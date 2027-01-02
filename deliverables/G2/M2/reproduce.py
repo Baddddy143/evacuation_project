@@ -77,10 +77,10 @@ def main():
             raise ValueError("未核记录未标记")
         iteration = path.parent / f"iter_{record['iterations']}/realized_edge_times.json"
         trace, diag = path.with_name("trace.jsonl"), path.with_name("run.log")
-        hashes = tuple(map(digest, (path, trace, iteration)))
+        hashes = tuple(map(digest, (path, trace, iteration, diag)))
         log(f"{tag} {path.relative_to(ROOT).as_posix()} schema=PASS T95_s={record['T95_s']} "
             f"T100_s={record['T100_s']} served={sum(record['served_by_mode'].values())}")
-        log("SHA256 record trace impedance " + " ".join(hashes))
+        log("SHA256 record trace impedance log " + " ".join(hashes))
         if not mini:
             timing.append(elapsed)
             (out / f"{tag}.draft.json").write_bytes(path.read_bytes())
@@ -112,15 +112,15 @@ def main():
             issues.append("G1 " + str(base.relative_to(ROOT)) + " " + ",".join(bad))
     paths = {}
     paths["mini"] = run("E1", mini=True)[0]
-    for group in ("E1", "E2"):
+    for group in ("E1", "E2", "E4", "E6", "E10"):
         path, proof = run(group)
-        if proof != run(group)[1]:
-            raise ValueError(group + " 重复运行字节不一致")
-        log(group + " same-seed record/trace/impedance byte replay PASS")
+        if group != "E4":
+            if proof != run(group)[1]:
+                raise ValueError(group + " 重复运行字节不一致")
+            log(group + " same-seed record/trace/impedance/log byte replay PASS")
         paths[group] = path
-        run(group, seed=2)
-    for group in ("E4", "E6", "E10"):
-        paths[group] = run(group)[0]
+        if group in ("E1", "E2"):
+            run(group, seed=2)
     if m3:
         log("M3 worktree " + subprocess.check_output(["git","rev-parse","HEAD"], cwd=m3, text=True).strip())
         log(execute(["proto/check_assign.py"], cwd=m3)[0])

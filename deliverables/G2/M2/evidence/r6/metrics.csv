@@ -1,0 +1,73 @@
+run,metric,unit,observed,recomputed,matched
+mini,T95_s,s,280,280,True
+mini,T100_s,s,285,285,True
+mini,peak_density,人/m²,4.444444444444445,4.444444444444445,True
+mini,high_risk_duration_s,s,150,150,True
+mini,bottleneck_top3,边 ID、无量纲占比,"[{""edge_id"": ""aisle"", ""travel_time_share"": 0.7407407407407407}, {""edge_id"": ""n_bus"", ""travel_time_share"": 0.11946050096339114}, {""edge_id"": ""s_home"", ""travel_time_share"": 0.06379790194819096}]","[{""edge_id"": ""aisle"", ""travel_time_share"": 0.7407407407407407}, {""edge_id"": ""n_bus"", ""travel_time_share"": 0.11946050096339114}, {""edge_id"": ""s_home"", ""travel_time_share"": 0.06379790194819096}]",True
+mini,gate_gini,无量纲,0.2,0.2,True
+mini,guide_coverage,无量纲,0.0,0.0,True
+mini,effective_compliance,无量纲,0.3,0.3,True
+E1_s1,T95_s,s,3420,3420,True
+E1_s1,T100_s,s,3630,3630,True
+E1_s1,peak_density,人/m²,5.4,5.4,True
+E1_s1,high_risk_duration_s,s,3490,3490,True
+E1_s1,bottleneck_top3,边 ID、无量纲占比,"[{""edge_id"": ""OSM_W300389370_6_P1_F"", ""travel_time_share"": 0.07415518051757711}, {""edge_id"": ""OSM_W936347796_1_R"", ""travel_time_share"": 0.06428083547697715}, {""edge_id"": ""IND_PLAZA_G_NORTH_F"", ""travel_time_share"": 0.038375353382866746}]","[{""edge_id"": ""OSM_W300389370_6_P1_F"", ""travel_time_share"": 0.07415518051757711}, {""edge_id"": ""OSM_W936347796_1_R"", ""travel_time_share"": 0.06428083547697715}, {""edge_id"": ""IND_PLAZA_G_NORTH_F"", ""travel_time_share"": 0.038375353382866746}]",True
+E1_s1,gate_gini,无量纲,0.08575,0.08575,True
+E1_s1,guide_coverage,无量纲,0.0,0.0,True
+E1_s1,effective_compliance,无量纲,0.3,0.3,True
+E1_s2,T95_s,s,3900,3900,True
+E1_s2,T100_s,s,4540,4540,True
+E1_s2,peak_density,人/m²,5.4,5.4,True
+E1_s2,high_risk_duration_s,s,3910,3910,True
+E1_s2,bottleneck_top3,边 ID、无量纲占比,"[{""edge_id"": ""OSM_W936347796_1_R"", ""travel_time_share"": 0.08023126266175874}, {""edge_id"": ""OSM_W300389370_6_P1_F"", ""travel_time_share"": 0.063615814263097}, {""edge_id"": ""OSM_W936347796_3_F"", ""travel_time_share"": 0.05819350512168915}]","[{""edge_id"": ""OSM_W936347796_1_R"", ""travel_time_share"": 0.08023126266175874}, {""edge_id"": ""OSM_W300389370_6_P1_F"", ""travel_time_share"": 0.063615814263097}, {""edge_id"": ""OSM_W936347796_3_F"", ""travel_time_share"": 0.05819350512168915}]",True
+E1_s2,gate_gini,无量纲,0.03275,0.03275,True
+E1_s2,guide_coverage,无量纲,0.0,0.0,True
+E1_s2,effective_compliance,无量纲,0.3,0.3,True
+E2_s1,T95_s,s,3600,3600,True
+E2_s1,T100_s,s,3720,3720,True
+E2_s1,peak_density,人/m²,5.4,5.4,True
+E2_s1,high_risk_duration_s,s,3660,3660,True
+E2_s1,bottleneck_top3,边 ID、无量纲占比,"[{""edge_id"": ""OSM_W936347796_1_R"", ""travel_time_share"": 0.10281502514089717}, {""edge_id"": ""IND_PLAZA_G_NORTH_F"", ""travel_time_share"": 0.07115285905819058}, {""edge_id"": ""OSM_W300389370_6_P1_F"", ""travel_time_share"": 0.07088162233891887}]","[{""edge_id"": ""OSM_W936347796_1_R"", ""travel_time_share"": 0.10281502514089717}, {""edge_id"": ""IND_PLAZA_G_NORTH_F"", ""travel_time_share"": 0.07115285905819058}, {""edge_id"": ""OSM_W300389370_6_P1_F"", ""travel_time_share"": 0.07088162233891887}]",True
+E2_s1,gate_gini,无量纲,0.24125,0.24125,True
+E2_s1,guide_coverage,无量纲,0.0,0.0,True
+E2_s1,effective_compliance,无量纲,0.3,0.3,True
+E2_s2,T95_s,s,3495,3495,True
+E2_s2,T100_s,s,3725,3725,True
+E2_s2,peak_density,人/m²,5.4,5.4,True
+E2_s2,high_risk_duration_s,s,3530,3530,True
+E2_s2,bottleneck_top3,边 ID、无量纲占比,"[{""edge_id"": ""OSM_W936347796_1_R"", ""travel_time_share"": 0.0773958026359743}, {""edge_id"": ""OSM_W300389370_6_P1_F"", ""travel_time_share"": 0.06700882250483295}, {""edge_id"": ""OSM_W936347796_3_F"", ""travel_time_share"": 0.0563792447320537}]","[{""edge_id"": ""OSM_W936347796_1_R"", ""travel_time_share"": 0.0773958026359743}, {""edge_id"": ""OSM_W300389370_6_P1_F"", ""travel_time_share"": 0.06700882250483295}, {""edge_id"": ""OSM_W936347796_3_F"", ""travel_time_share"": 0.0563792447320537}]",True
+E2_s2,gate_gini,无量纲,0.0845,0.0845,True
+E2_s2,guide_coverage,无量纲,0.0,0.0,True
+E2_s2,effective_compliance,无量纲,0.3,0.3,True
+E4_s1,T95_s,s,5100,5100,True
+E4_s1,T100_s,s,5400,5400,True
+E4_s1,peak_density,人/m²,5.4,5.4,True
+E4_s1,high_risk_duration_s,s,5100,5100,True
+E4_s1,bottleneck_top3,边 ID、无量纲占比,"[{""edge_id"": ""OSM_W936347796_3_F"", ""travel_time_share"": 0.14973386028824504}, {""edge_id"": ""OSM_W936347796_1_R"", ""travel_time_share"": 0.1014532260474675}, {""edge_id"": ""OSM_W936347795_3_F"", ""travel_time_share"": 0.08843354801476878}]","[{""edge_id"": ""OSM_W936347796_3_F"", ""travel_time_share"": 0.14973386028824504}, {""edge_id"": ""OSM_W936347796_1_R"", ""travel_time_share"": 0.1014532260474675}, {""edge_id"": ""OSM_W936347795_3_F"", ""travel_time_share"": 0.08843354801476878}]",True
+E4_s1,gate_gini,无量纲,0.30885,0.30885,True
+E4_s1,guide_coverage,无量纲,0.0,0.0,True
+E4_s1,effective_compliance,无量纲,0.3,0.3,True
+E6_s1,T95_s,s,null,null,True
+E6_s1,T100_s,s,null,null,True
+E6_s1,peak_density,人/m²,5.4,5.4,True
+E6_s1,high_risk_duration_s,s,7200,7200,True
+E6_s1,bottleneck_top3,边 ID、无量纲占比,"[{""edge_id"": ""IND_STAND_Z05_F"", ""travel_time_share"": 0.16045130793072188}, {""edge_id"": ""IND_STAND_Z09_F"", ""travel_time_share"": 0.14975455406867375}, {""edge_id"": ""IND_STAND_Z15_F"", ""travel_time_share"": 0.1283610463445775}]","[{""edge_id"": ""IND_STAND_Z05_F"", ""travel_time_share"": 0.16045130793072188}, {""edge_id"": ""IND_STAND_Z09_F"", ""travel_time_share"": 0.14975455406867375}, {""edge_id"": ""IND_STAND_Z15_F"", ""travel_time_share"": 0.1283610463445775}]",True
+E6_s1,gate_gini,无量纲,0.2949685534591195,0.2949685534591195,True
+E6_s1,guide_coverage,无量纲,0.0,0.0,True
+E6_s1,effective_compliance,无量纲,0.3,0.3,True
+E10_s1,T95_s,s,null,null,True
+E10_s1,T100_s,s,null,null,True
+E10_s1,peak_density,人/m²,5.4,5.4,True
+E10_s1,high_risk_duration_s,s,7200,7200,True
+E10_s1,bottleneck_top3,边 ID、无量纲占比,"[{""edge_id"": ""IND_STAND_Z08_F"", ""travel_time_share"": 0.1355967953957355}, {""edge_id"": ""IND_STAND_Z03_F"", ""travel_time_share"": 0.12655700903601977}, {""edge_id"": ""IND_STAND_Z07_F"", ""travel_time_share"": 0.12655700903601977}]","[{""edge_id"": ""IND_STAND_Z08_F"", ""travel_time_share"": 0.1355967953957355}, {""edge_id"": ""IND_STAND_Z03_F"", ""travel_time_share"": 0.12655700903601977}, {""edge_id"": ""IND_STAND_Z07_F"", ""travel_time_share"": 0.12655700903601977}]",True
+E10_s1,gate_gini,无量纲,0.5496825396825397,0.5496825396825397,True
+E10_s1,guide_coverage,无量纲,0.0,0.0,True
+E10_s1,effective_compliance,无量纲,0.3,0.3,True
+B3_s1,T95_s,s,3300,3300,True
+B3_s1,T100_s,s,3600,3600,True
+B3_s1,peak_density,人/m²,5.4,5.4,True
+B3_s1,high_risk_duration_s,s,3355,3355,True
+B3_s1,bottleneck_top3,边 ID、无量纲占比,"[{""edge_id"": ""OSM_W936347796_1_R"", ""travel_time_share"": 0.1442859568089918}, {""edge_id"": ""OSM_W300389370_6_P1_F"", ""travel_time_share"": 0.06067693650124862}, {""edge_id"": ""IND_PLAZA_G_NORTH_F"", ""travel_time_share"": 0.05324922131807255}]","[{""edge_id"": ""OSM_W936347796_1_R"", ""travel_time_share"": 0.1442859568089918}, {""edge_id"": ""OSM_W300389370_6_P1_F"", ""travel_time_share"": 0.06067693650124862}, {""edge_id"": ""IND_PLAZA_G_NORTH_F"", ""travel_time_share"": 0.05324922131807255}]",True
+B3_s1,gate_gini,无量纲,0.1242,0.1242,True
+B3_s1,guide_coverage,无量纲,0.0,0.0,True
+B3_s1,effective_compliance,无量纲,0.3,0.3,True

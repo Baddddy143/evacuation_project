@@ -1,0 +1,11 @@
+E6 Z05 outdegree=1 IND_STAND_Z05_F closed_s 75 held 750
+E6 Z09 outdegree=1 IND_STAND_Z09_F closed_s 75 held 700
+E6 Z15 outdegree=1 IND_STAND_Z15_F closed_s 95 held 600
+E6 held 2050 served 7950
+E10 Z02 outdegree=1 IND_STAND_Z02_F closed_s 75 held 400
+E10 Z03 outdegree=1 IND_STAND_Z03_F closed_s 60 held 700
+E10 Z07 outdegree=1 IND_STAND_Z07_F closed_s 95 held 700
+E10 Z08 outdegree=1 IND_STAND_Z08_F closed_s 90 held 750
+E10 Z10 outdegree=1 IND_STAND_Z10_F closed_s 65 held 550
+E10 Z14 outdegree=1 IND_STAND_Z14_F closed_s 95 held 600
+E10 held 3700 served 6300
